@@ -1,0 +1,57 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {databaseClient} from '../lib/database-env';
+import {ensureSocialUser,readCommunity,writeCommunity,socialActionSchema,socialAnalysisLink} from '../lib/community-store';
+process.env.TURSO_DATABASE_URL='file::memory:';
+
+test('community persists conversations, isolates private actions and enforces ownership, blocks and moderation',async()=>{
+ try{
+  await ensureSocialUser('alice','Alice');await ensureSocialUser('bob','bob@example.com');await ensureSocialUser('mod','Moderador');
+  const own=await readCommunity('alice',{view:'feed'});assert.equal(own.me?.name,'Alice');
+  assert.equal((await readCommunity('bob',{view:'feed'})).me?.name,'Miembro NBA');
+  assert.equal(socialActionSchema.safeParse({action:'post',body:'Hola',admin:true}).success,false);
+  assert.equal(socialActionSchema.safeParse({action:'post',body:'<script>'}).success,false);
+  assert.throws(()=>socialAnalysisLink('https://example.com/jugadores/alice'));
+  await writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Alice NBA',bio:'Análisis con contexto'});
+  await assert.rejects(writeCommunity('bob',{action:'profile',handle:'alice_nba',name:'Bob',bio:''}),{status:409});
+  await writeCommunity('alice',{action:'post',body:'Mi lectura del partido'});
+  const post=(await readCommunity('bob',{view:'feed'})).entries![0];assert.equal(post.body,'Mi lectura del partido');
+  for(let i=0;i<2;i++)await writeCommunity('bob',{action:'reaction',entryId:post.id,kind:'save',enabled:true});
+  assert.equal((await readCommunity('bob',{view:'saved'})).entries?.length,1);
+  assert.equal((await readCommunity('alice',{view:'saved'})).entries?.length,0);
+  for(let i=0;i<2;i++)await writeCommunity('bob',{action:'follow',target:'alice',enabled:true});
+  assert.equal((await readCommunity('alice',{view:'profile'})).profile?.followers,1);
+  await writeCommunity('bob',{action:'reaction',entryId:post.id,kind:'like',enabled:true});
+  await writeCommunity('bob',{action:'comment',entryId:post.id,body:'Gracias por el contexto'});
+  assert.equal((await readCommunity('alice',{view:'thread',entryId:post.id})).entries?.length,1);
+  assert.equal((await readCommunity('alice',{view:'activity'})).activity?.length,3);
+  await assert.rejects(writeCommunity('bob',{action:'edit',entryId:post.id,body:'Suplantación'}),{status:403});
+  await assert.rejects(writeCommunity('bob',{action:'delete',entryId:post.id}),{status:403});
+  await writeCommunity('bob',{action:'report',entryId:post.id,reason:'Solicito revisión'});
+  await assert.rejects(readCommunity('bob',{view:'moderation'}),{status:403});
+  assert.equal((await readCommunity('mod',{view:'moderation'},true)).reports?.length,1);
+  await writeCommunity('alice',{action:'chat',channel:'general',body:'Hola comunidad'});
+  assert.equal((await readCommunity('bob',{view:'chat',channel:'nba'})).entries?.length,0);
+  assert.equal((await readCommunity('bob',{view:'chat',channel:'general'})).entries?.length,1);
+  await writeCommunity('bob',{action:'block',target:'alice',enabled:true});
+  for(const viewer of ['alice','bob'])assert.equal((await readCommunity(viewer,{view:'feed'})).entries?.some(e=>e.author.id===(viewer==='alice'?'bob':'alice')),false);
+  assert.equal((await readCommunity('bob',{view:'saved'})).entries?.length,0);
+  assert.equal((await readCommunity('bob',{view:'chat',channel:'general'})).entries?.length,0);
+  assert.equal((await readCommunity('bob',{view:'blocked'})).blocked?.length,1);
+  await assert.rejects(readCommunity('bob',{view:'profile',handle:'alice_nba'}),{status:404});
+  await assert.rejects(writeCommunity('alice',{action:'follow',target:'bob',enabled:true}),{status:404});
+  await writeCommunity('bob',{action:'block',target:'alice',enabled:false});
+  assert.equal((await readCommunity('alice',{view:'profile'})).profile?.followers,0);
+  await assert.rejects(writeCommunity('bob',{action:'mute',target:'alice',enabled:true}),{status:403});
+  await writeCommunity('mod',{action:'mute',target:'alice',enabled:true},true);
+  await assert.rejects(writeCommunity('alice',{action:'post',body:'No permitido'}),{status:403});
+  await writeCommunity('mod',{action:'mute',target:'alice',enabled:false},true);
+  await writeCommunity('alice',{action:'delete',entryId:post.id});
+  assert.equal((await readCommunity('bob',{view:'feed'})).entries?.length,0);
+  await assert.rejects(readCommunity('bob',{view:'thread',entryId:post.id}),{status:404});
+  for(let i=0;i<32;i++)await writeCommunity('bob',{action:'chat',channel:'nba',body:'Mensaje '+i});
+  const latest=await readCommunity('alice',{view:'chat',channel:'nba'});assert.equal(latest.entries?.length,30);assert.ok(latest.next);
+  const older=await readCommunity('alice',{view:'chat',channel:'nba',before:latest.next!});assert.equal(older.entries?.length,2);
+  assert.ok(older.entries![1].id<latest.entries![0].id);assert.equal(latest.entries![29].body,'Mensaje 31');
+ }finally{databaseClient().close();}
+});
