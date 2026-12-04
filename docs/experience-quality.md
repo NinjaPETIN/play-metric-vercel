@@ -21,5 +21,10 @@ Antes de publicar cambios de interfaz, revisar en escritorio y en un ancho móvi
 | Buscar desde la cabecera | Agrupa jugadores, equipos, partidos y publicaciones; flechas, Enter y Escape; publicaciones requieren sesión y respetan permisos |
 | Abrir un análisis compartido | Resume línea, muestra y filtros; conservar respeta la selección, empezar un análisis propio limpia los filtros |
 | Descargar con paleta alternativa | Vista previa y archivo usan la misma paleta; cambiarla invalida el archivo anterior |
+| Navegar el gráfico completo | Una entrada por teclado a las barras; flechas y Home/End consultan resultados; fecha real, línea y período legibles |
+| Abrir filtros con el chat visible | Suspende el chat mientras se usan filtros o diálogos de cuenta, conservando tamaño, borrador y estado previo |
+| Enfocar un control detrás del chat | En escritorio minimiza el chat para dejar visible el control, sin robar el foco |
+| Escribir con teclado móvil | El chat adapta su altura al viewport visible y mantiene el campo y enviar alcanzables |
+| Revisar una muestra vacía | Mensaje breve, causa y una acción principal; datos ausentes se distinguen de cero y carga de error |
 
 Revisar ambos temas, navegación con teclado, foco visible y movimiento reducido. Las capturas o cuentas de prueba no se incorporan a producción. La prueba HTTP no sustituye la revisión visual responsive.

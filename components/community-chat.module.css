@@ -2,3 +2,24 @@
 .channels button{min-height:40px;padding:8px 14px;border-radius:11px;font-weight:600;transition:background-color .16s ease,border-color .16s ease,color .16s ease}.channels button[aria-pressed=true]{background:linear-gradient(180deg,#777bf5,#6268df);border-color:#9699ff55;box-shadow:inset 0 1px #ffffff1c}.composer button,.dialog form>button,.confirmDelete button{min-height:44px;border:1px solid #9699ff45;border-radius:11px;background:linear-gradient(180deg,#777bf5,#6268df);box-shadow:inset 0 1px #ffffff1c;font-weight:600}.icon{min-height:38px;min-width:36px;border-radius:10px}.older{min-height:38px;padding:8px 13px;border:1px solid var(--border);border-radius:11px;background:var(--panel)}.compact .channels button{min-height:38px;font-size:11px}.compact .composer button{min-height:42px}.actions a,.actions button{min-height:46px;border:1px solid transparent}.actions a:hover,.actions button:hover{border-color:var(--border)}.chat button:disabled,.dialog button:disabled{opacity:.44;cursor:not-allowed;box-shadow:none}.chat :is(button,a,textarea):focus-visible,.dialog :is(button,a,textarea):focus-visible{outline:2px solid #a3a6ff;outline-offset:3px}@media(hover:hover){.composer button:not(:disabled):hover,.confirmDelete button:not(:disabled):hover,.dialog form>button:not(:disabled):hover{background:linear-gradient(180deg,#878bfc,#7177ec);border-color:#aaaaff77}.channels button:not([aria-pressed=true]):hover,.older:hover{background:var(--soft);border-color:#8c90ed77;color:var(--text)}}@media(max-width:700px){.icon{min-width:40px;min-height:42px}.compact .channels button{min-height:40px}.compact .composer button{min-height:44px}.channels button{font-size:12px}}@media(prefers-reduced-motion:reduce){.chat button{transition:none}}
 
 .muteChannel{display:flex;align-items:center;justify-content:center;gap:7px;align-self:flex-start;min-height:36px;margin:4px 16px 8px;padding:6px 10px;border:1px solid var(--border);border-radius:8px;background:var(--panel);color:var(--muted);font:inherit;font-size:10px;cursor:pointer}.muteChannel[aria-pressed=true]{color:var(--text);background:var(--soft)}.muteChannel:disabled{cursor:not-allowed}.muteChannel:focus-visible{outline:2px solid #a5a8ff;outline-offset:2px}
+
+.empty {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:32px 22px;text-align:center;}
+.empty>svg {box-sizing:content-box;padding:12px;border:1px solid var(--border);border-radius:14px;color:var(--social-accent,#7475f5);background:var(--panel);}
+.empty>strong {font-size:14px;color:var(--text);font-weight:600;line-height:1.5;}
+.empty>p {max-width:32ch;margin:0;font-size:12px;line-height:1.8;}
+.log {scroll-padding-block:16px;}
+.message p {line-height:1.8;}
+.message header time {font-variant-numeric:tabular-nums;}
+.composer textarea {transition:border-color .15s ease;line-height:1.6;}
+.composer textarea:focus {border-color:var(--social-accent,#7475f5);}
+.composer button {font-size:13px;}
+@media(max-width:700px) {
+ .chat .log {min-height:0;}
+ .compact .channels {padding-block:8px;}
+ .compact .context {padding-block:6px;}
+ .compact .composer textarea {min-height:56px;max-height:110px;}
+ .compact .composer {padding-block:10px;padding-bottom:max(10px,env(safe-area-inset-bottom));}
+ .compact .empty {padding:20px 16px;}
+ .icon {min-width:44px;min-height:44px;}
+}
+@media(prefers-reduced-motion:reduce) {.composer textarea {transition:none;}}

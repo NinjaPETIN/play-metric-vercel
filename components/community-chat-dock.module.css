@@ -3,3 +3,13 @@
 .panel>header>button,.panel>header>a{min-height:40px;min-width:40px;border:1px solid transparent;border-radius:11px;transition:background-color .16s ease,border-color .16s ease,color .16s ease}.panel>header>button:hover,.panel>header>a:hover{border-color:var(--border)}.launcher{min-height:48px;border-color:#a3a6ff66;background:linear-gradient(180deg,#777bf5,#6268df);box-shadow:inset 0 1px #ffffff1c,0 8px 28px #0004}.launcher:hover{background:linear-gradient(180deg,#878bfc,#7177ec)}.signin>a:not(.explore){border:1px solid #9699ff45;border-radius:11px;min-height:44px;background:linear-gradient(180deg,#777bf5,#6268df);font-weight:600}@media(max-width:700px){.panel>header>button,.panel>header>a{min-height:44px;min-width:40px}}@media(prefers-reduced-motion:reduce){.panel>header>button,.panel>header>a{transition:none}}
 
 .launcher{width:52px;height:52px;min-height:52px;padding:0;border-radius:50%;overflow:visible}.launcherLabel{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}.unread{position:absolute;right:-4px;top:-5px;display:grid;place-items:center;min-width:23px;height:23px;padding:0 5px;border:2px solid var(--bg);border-radius:14px;background:#ececff;color:#333468;font-size:10px;font-weight:700}.panel{max-height:calc(100dvh - var(--dock-space,80px) - 36px);max-width:calc(100vw - 40px)}.resizeHandle{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;min-height:24px;padding:0;border:0;background:transparent;color:var(--muted);cursor:nw-resize;touch-action:none;z-index:2;opacity:.65}.resizeHandle:hover,.resizeHandle:focus-visible{opacity:1;background:var(--soft)}@media(max-width:700px){.panel{max-width:none;max-height:780px}.launcher{width:48px;height:48px;min-height:48px;padding:0}.resizeHandle{display:none}}
+
+/* Keep the composer reachable when the mobile keyboard reduces the viewport. */
+.panel {max-height:calc(var(--chat-visible-height,100dvh) - var(--dock-space,80px) - 36px);}
+@media(max-width:700px) {
+ .panel {inset:var(--chat-visible-top,10px) 10px auto;margin:0 auto;height:calc(var(--chat-visible-height,100dvh) - 20px);max-height:min(780px,calc(var(--chat-visible-height,100dvh) - 20px));}
+ .panel>header {min-height:64px;padding-block:10px;}
+}
+@media(max-width:700px) and (max-height:540px) {
+ .panel>header small {display:none;}
+}
