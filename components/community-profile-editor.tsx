@@ -5,9 +5,12 @@ import {Camera,ImagePlus,Trash2,Check,LoaderCircle} from 'lucide-react';
 import {profileCrop} from '../lib/community-image-crop';
 import type {CommunityResponse,SocialProfile} from '../lib/community-types';
 import styles from './community.module.css';
+import {teamNames} from '../lib/team-overview';
+import {profileSpecialties,type ProfileSpecialty} from '../lib/community-profile';
 type Slot='avatar'|'banner';
 type Selection={slot:Slot;bitmap:ImageBitmap};
 export default function CommunityProfileEditor({profile,onSaved}:{profile:SocialProfile;onSaved:(result:CommunityResponse)=>void}){
+ const [favoriteTeam,setFavoriteTeam]=useState(profile.favoriteTeam??''),[specialties,setSpecialties]=useState<ProfileSpecialty[]>(profile.specialties??[]);
  const [name,setName]=useState(profile.name),[handle,setHandle]=useState(profile.handle),[bio,setBio]=useState(profile.bio),[draft,setDraft]=useState<Partial<Record<Slot,string|null>>>({}),[selection,setSelection]=useState<Selection|null>(null),[pending,setPending]=useState(false),[error,setError]=useState('');
  const fileInput=useRef<HTMLInputElement>(null),target=useRef<Slot>('avatar');
  useEffect(()=>()=>selection?.bitmap.close(),[selection]);
@@ -25,7 +28,7 @@ export default function CommunityProfileEditor({profile,onSaved}:{profile:Social
  async function save(e:React.FormEvent){
   e.preventDefault();if(pending||selection)return;setPending(true);setError('');
   try{
-   const response=await fetch('/api/community/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,handle:handle.toLowerCase(),bio,...draft})});
+   const response=await fetch('/api/community/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,handle:handle.toLowerCase(),bio,favoriteTeam:favoriteTeam||null,specialties,...draft})});
    const data=await response.json() as CommunityResponse&{error?:string};if(!response.ok)throw Error(data.error??'No pudimos guardar tu perfil.');onSaved(data);
   }catch(e){setError(e instanceof Error?e.message:'No pudimos guardar tu perfil.');}finally{setPending(false);}
  }
@@ -40,6 +43,8 @@ export default function CommunityProfileEditor({profile,onSaved}:{profile:Social
   <label>Nombre visible<input value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={60} required autoComplete="nickname"/><small>{name.length}/60</small></label>
   <label>Nombre de usuario<span className={styles.handleInput}><span>@</span><input value={handle} onChange={e=>setHandle(e.target.value.toLowerCase())} minLength={3} maxLength={24} pattern="[a-z][a-z0-9_]{2,23}" required autoCapitalize="none" autoCorrect="off" spellCheck={false}/></span><small>3–24 caracteres: letras, números y guion bajo.</small></label>
   <label>Biografía<textarea value={bio} onChange={e=>setBio(e.target.value)} maxLength={180} rows={3} placeholder="Tu equipo, tus estadísticas favoritas, tu forma de ver el juego…"/><small>{bio.length}/180</small></label>
+  <label>Equipo favorito<select value={favoriteTeam} onChange={e=>setFavoriteTeam(e.target.value)}><option value="">Sin elegir</option>{Object.entries(teamNames).map(([code,name])=><option value={code} key={code}>{name}</option>)}</select></label>
+  <fieldset className={styles.specialtyPicker}><legend>Tus especialidades <small>Elegí hasta 4</small></legend>{(Object.keys(profileSpecialties) as ProfileSpecialty[]).map(key=><label key={key}><input type="checkbox" checked={specialties.includes(key)} disabled={!specialties.includes(key)&&specialties.length>=4} onChange={e=>setSpecialties(old=>e.target.checked?[...old,key]:old.filter(s=>s!==key))}/>{profileSpecialties[key]}</label>)}</fieldset>
   {error&&<p className={styles.editorError} role="alert">{error}</p>}
   <div className={styles.editorFooter}><small>Tu perfil es público para la comunidad. Tu correo permanece privado.</small><button className={styles.primary} disabled={pending||!!selection}>{pending?<LoaderCircle size={17}/>:<Check size={17}/>} {pending?'Guardando…':'Guardar perfil'}</button></div>
  </form>;

@@ -1,5 +1,7 @@
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
+import {teamNames} from './team-overview';
+import {profileSpecialties,type ProfileSpecialty,type ProfileSection} from './community-profile';
 import type {InValue} from '@libsql/client';
 import {database,databaseClient} from './database-env';
 import {isAccountAdmin} from './account-plan';
@@ -19,6 +21,8 @@ export async function communitySchema(){
  CREATE INDEX IF NOT EXISTS social_edges_target ON social_edges(target,kind);
  CREATE TABLE IF NOT EXISTS social_reactions(actor TEXT NOT NULL,entry_id INTEGER NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('like','save')),created INTEGER NOT NULL,PRIMARY KEY(actor,entry_id,kind));
  CREATE INDEX IF NOT EXISTS social_reactions_entry ON social_reactions(entry_id,kind);
+ CREATE TABLE IF NOT EXISTS social_profile_details(user_id TEXT PRIMARY KEY,favorite_team TEXT,specialties TEXT NOT NULL DEFAULT '[]');
+ CREATE TABLE IF NOT EXISTS social_pins(owner TEXT PRIMARY KEY,entry_id INTEGER NOT NULL);
  CREATE TABLE IF NOT EXISTS social_media(owner TEXT NOT NULL,slot TEXT NOT NULL CHECK(slot IN ('avatar','banner')),revision TEXT NOT NULL,payload BLOB NOT NULL,PRIMARY KEY(owner,slot));
  CREATE INDEX IF NOT EXISTS social_media_revision ON social_media(revision);
  CREATE TABLE IF NOT EXISTS social_roles(user_id TEXT NOT NULL,role TEXT NOT NULL CHECK(role IN ('moderator','tipster')),granted_by TEXT NOT NULL,granted_at INTEGER NOT NULL,PRIMARY KEY(user_id,role));
@@ -32,10 +36,11 @@ const text=(max:number,min=1)=>z.string().trim().min(min).max(max).refine(s=>!/[
 const id=z.number().int().positive().max(Number.MAX_SAFE_INTEGER),target=z.string().min(1).max(128);
 const handle=z.string().regex(/^[a-z][a-z0-9_]{2,23}$/).refine(v=>!['admin','statlane','soporte','moderador','support','staff'].includes(v),'Nombre de usuario reservado.');
 export const socialActionSchema=z.discriminatedUnion('action',[
- z.object({action:z.literal('profile'),name:text(60,2),bio:text(180,0),handle,avatar:z.string().max(300000).nullable().optional(),banner:z.string().max(700000).nullable().optional()}).strict(),
+ z.object({action:z.literal('profile'),name:text(60,2),bio:text(180,0),handle,favoriteTeam:z.string().refine(v=>Object.hasOwn(teamNames,v)).nullable().optional(),specialties:z.array(z.enum(Object.keys(profileSpecialties) as [ProfileSpecialty,...ProfileSpecialty[]])).max(4).refine(v=>new Set(v).size===v.length).optional(),avatar:z.string().max(300000).nullable().optional(),banner:z.string().max(700000).nullable().optional()}).strict(),
  z.object({action:z.literal('post'),body:text(600),link:z.string().max(2000).optional()}).strict(),
  z.object({action:z.literal('comment'),entryId:id,body:text(300)}).strict(),
  z.object({action:z.literal('chat'),channel:z.enum(['general','nba','ayuda']),body:text(400)}).strict(),
+ z.object({action:z.literal('pin'),entryId:id,enabled:z.boolean()}).strict(),
  z.object({action:z.literal('reaction'),entryId:id,kind:z.enum(['like','save']),enabled:z.boolean()}).strict(),
  z.object({action:z.literal('follow'),target,enabled:z.boolean()}).strict(),
  z.object({action:z.literal('block'),target,enabled:z.boolean()}).strict(),
@@ -51,18 +56,25 @@ type ProfileRow={user_id:string;handle:string;name:string;bio:string;joined:numb
 export async function ensureSocialUser(userId:string,name:string){await communitySchema();const safeName=name.includes('@')?'Miembro NBA':name.trim().normalize('NFC').replace(/[<>\u0000-\u001f]/g,'').slice(0,60)||'Miembro NBA';const generated='u_'+createHash('sha256').update(userId).digest('hex').slice(0,16);await run('INSERT INTO social_profiles(user_id,handle,name,joined) VALUES (?,?,?,?) ON CONFLICT(user_id) DO NOTHING',[userId,generated,safeName,Date.now()]);}
 const blockSql=(author:string)=>`NOT EXISTS(SELECT 1 FROM social_edges b WHERE b.kind='block' AND ((b.actor=? AND b.target=${author}) OR (b.target=? AND b.actor=${author})))`;
 async function profile(viewer:string,userId:string):Promise<SocialProfile>{
- const r=await rows<ProfileRow&{posts:number;followers:number;following:number;followed:number;blocked:number;granted_roles:string;avatar:string|null;banner:string|null}>(`SELECT p.*,(SELECT group_concat(role) FROM social_roles WHERE user_id=p.user_id) granted_roles,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='avatar') avatar,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='banner') banner, (SELECT count(*) FROM social_entries WHERE author=p.user_id AND kind='post' AND deleted=0) posts,(SELECT count(*) FROM social_edges WHERE target=p.user_id AND kind='follow') followers,(SELECT count(*) FROM social_edges WHERE actor=p.user_id AND kind='follow') following,EXISTS(SELECT 1 FROM social_edges WHERE actor=? AND target=p.user_id AND kind='follow') followed,EXISTS(SELECT 1 FROM social_edges WHERE actor=? AND target=p.user_id AND kind='block') blocked FROM social_profiles p WHERE user_id=?`,[viewer,viewer,userId]);
- const p=r[0];if(!p)throw new CommunityError(404,'Perfil no encontrado.');return {id:p.user_id,handle:p.handle,name:p.name,bio:p.bio,badges:publicBadges(p.user_id,p.granted_roles),avatar:mediaPath(p.avatar),banner:mediaPath(p.banner),joined:p.joined,posts:p.posts,followers:p.followers,following:p.following,followed:!!p.followed,blocked:!!p.blocked};
+ const r=await rows<ProfileRow&{posts:number;followers:number;following:number;followed:number;blocked:number;granted_roles:string;avatar:string|null;banner:string|null;favorite_team:string|null;specialties:string|null}>(`SELECT p.*,d.favorite_team,d.specialties,(SELECT group_concat(role) FROM social_roles WHERE user_id=p.user_id) granted_roles,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='avatar') avatar,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='banner') banner, (SELECT count(*) FROM social_entries WHERE author=p.user_id AND kind='post' AND deleted=0) posts,(SELECT count(*) FROM social_edges WHERE target=p.user_id AND kind='follow') followers,(SELECT count(*) FROM social_edges WHERE actor=p.user_id AND kind='follow') following,EXISTS(SELECT 1 FROM social_edges WHERE actor=? AND target=p.user_id AND kind='follow') followed,EXISTS(SELECT 1 FROM social_edges WHERE actor=? AND target=p.user_id AND kind='block') blocked FROM social_profiles p LEFT JOIN social_profile_details d ON d.user_id=p.user_id WHERE p.user_id=?`,[viewer,viewer,userId]);
+ const p=r[0];if(!p)throw new CommunityError(404,'Perfil no encontrado.');return {id:p.user_id,handle:p.handle,name:p.name,bio:p.bio,favoriteTeam:p.favorite_team??null,specialties:p.specialties?JSON.parse(p.specialties) as ProfileSpecialty[]:[],badges:publicBadges(p.user_id,p.granted_roles),avatar:mediaPath(p.avatar),banner:mediaPath(p.banner),joined:p.joined,posts:p.posts,followers:p.followers,following:p.following,followed:!!p.followed,blocked:!!p.blocked};
 }
-type EntryRow={id:number;kind:SocialEntry['kind'];body:string;link:string|null;created:number;author:string;handle:string;name:string;granted_roles:string;avatar:string|null;likes:number;comments:number;liked:number;saved:number};
+type EntryRow={id:number;parent:number|null;kind:SocialEntry['kind'];body:string;link:string|null;created:number;author:string;handle:string;name:string;granted_roles:string;avatar:string|null;likes:number;comments:number;liked:number;saved:number};
 async function entries(viewer:string,where:string,args:InValue[],before=0){
- const found=await rows<EntryRow>(`SELECT e.id,e.kind,e.body,e.link,e.created,e.author,p.handle,p.name,(SELECT group_concat(role) FROM social_roles WHERE user_id=p.user_id) granted_roles,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='avatar') avatar,(SELECT count(*) FROM social_reactions WHERE entry_id=e.id AND kind='like') likes,(SELECT count(*) FROM social_entries WHERE parent=e.id AND kind='comment' AND deleted=0) comments,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='like') liked,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='save') saved FROM social_entries e JOIN social_profiles p ON p.user_id=e.author WHERE e.deleted=0 AND ${blockSql('e.author')} AND (${where}) ${before?'AND e.id<?':''} ORDER BY e.id DESC LIMIT 31`,[viewer,viewer,viewer,viewer,...args,...(before?[before]:[])]);
- const next=found.length>30?found[29].id:null;return {entries:found.slice(0,30).map(r=>({id:r.id,kind:r.kind,body:r.body,link:r.link,created:r.created,author:{id:r.author,handle:r.handle,name:r.name,badges:publicBadges(r.author,r.granted_roles),avatar:mediaPath(r.avatar)},likes:r.likes,comments:r.comments,liked:!!r.liked,saved:!!r.saved})),next};
+ const found=await rows<EntryRow>(`SELECT e.id,e.parent,e.kind,e.body,e.link,e.created,e.author,p.handle,p.name,(SELECT group_concat(role) FROM social_roles WHERE user_id=p.user_id) granted_roles,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='avatar') avatar,(SELECT count(*) FROM social_reactions WHERE entry_id=e.id AND kind='like') likes,(SELECT count(*) FROM social_entries WHERE parent=e.id AND kind='comment' AND deleted=0) comments,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='like') liked,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='save') saved FROM social_entries e JOIN social_profiles p ON p.user_id=e.author WHERE e.deleted=0 AND ${blockSql('e.author')} AND (${where}) ${before?'AND e.id<?':''} ORDER BY e.id DESC LIMIT 31`,[viewer,viewer,viewer,viewer,...args,...(before?[before]:[])]);
+ const next=found.length>30?found[29].id:null;return {entries:found.slice(0,30).map(r=>({id:r.id,parentId:r.parent,kind:r.kind,body:r.body,link:r.link,created:r.created,author:{id:r.author,handle:r.handle,name:r.name,badges:publicBadges(r.author,r.granted_roles),avatar:mediaPath(r.avatar)},likes:r.likes,comments:r.comments,liked:!!r.liked,saved:!!r.saved})),next};
 }
 async function visibleEntry(viewer:string,entryId:number){const r=await rows<{id:number;author:string;kind:string}>(`SELECT e.id,e.author,e.kind FROM social_entries e WHERE e.id=? AND e.deleted=0 AND ${blockSql('e.author')}`,[entryId,viewer,viewer]);if(!r[0])throw new CommunityError(404,'La publicación ya no está disponible.');return r[0];}
 async function allowedTarget(viewer:string,targetId:string){if(viewer===targetId)throw new CommunityError(400,'Elegí otro usuario.');const p=await rows(`SELECT user_id FROM social_profiles WHERE user_id=? AND ${blockSql('user_id')}`,[targetId,viewer,viewer]);if(!p.length)throw new CommunityError(404,'Perfil no disponible.');}
-export async function readCommunity(viewer:string,options:{view:string;handle?:string;channel?:string;entryId?:number;before?:number;search?:string}):Promise<CommunityResponse>{
+export async function readCommunity(viewer:string,options:{view:string;handle?:string;channel?:string;entryId?:number;before?:number;search?:string;section?:ProfileSection;after?:number}):Promise<CommunityResponse>{
  await communitySchema();const {view,handle:requested,entryId,before=0}=options;
+ if(view==='chat-status'){
+  const channel=options.channel??'general',after=options.after??0;
+  if(!['general','nba','ayuda'].includes(channel)||!Number.isSafeInteger(after)||after<0)throw new CommunityError(400,'Consulta no válida.');
+  const result=await rows<{latest:number;unread:number}>(`SELECT coalesce(max(e.id),0) latest,coalesce(sum(CASE WHEN e.id>? AND e.author<>? THEN 1 ELSE 0 END),0) unread FROM social_entries e WHERE e.kind='chat' AND e.channel=? AND e.deleted=0 AND ${blockSql('e.author')}`,[after,viewer,channel,viewer,viewer]);
+  return {latest:result[0]?.latest??0,unread:options.after===undefined?0:result[0]?.unread??0};
+ }
+ if(view==='post'){if(!entryId)throw new CommunityError(400,'Publicación no válida.');return entries(viewer,"e.kind='post' AND e.id=?",[entryId]);}
  if(view==='chat'){
   const channel=['general','nba','ayuda'].includes(options.channel??'')?options.channel!:'general';await run('UPDATE social_profiles SET last_seen=? WHERE user_id=? AND last_seen<?',[Date.now(),viewer,Date.now()-60000]);
   const result=await entries(viewer,"e.kind='chat' AND e.channel=?",[channel],before);const active=await rows<{n:number;muted:number}>(`SELECT count(*) n,(SELECT muted FROM social_profiles WHERE user_id=?) muted FROM social_profiles WHERE last_seen>? AND ${blockSql('user_id')}`,[viewer,Date.now()-120000,viewer,viewer]);return {...result,entries:result.entries.reverse(),active:active[0]?.n??0,canPost:!active[0]?.muted,canModerate:(await communityPermissions(viewer)).canModerate};
@@ -89,7 +101,10 @@ export async function readCommunity(viewer:string,options:{view:string;handle?:s
  const me=await profile(viewer,viewer),own=await rows<{muted:number}>('SELECT muted FROM social_profiles WHERE user_id=?',[viewer]);
  if(view==='profile'){
   const p=requested==='me'||!requested?me:(await rows<{user_id:string}>(`SELECT user_id FROM social_profiles WHERE handle=? AND ${blockSql('user_id')}`,[requested,viewer,viewer]))[0];
-  const who='id' in (p??{})?(p as SocialProfile).id:(p as {user_id:string}|undefined)?.user_id;if(!who)throw new CommunityError(404,'Perfil no disponible.');return {me:{...me,admin,canModerate,muted:!!own[0]?.muted},profile:await profile(viewer,who),...await entries(viewer,"e.kind='post' AND e.author=?",[who],before)};
+  const who='id' in (p??{})?(p as SocialProfile).id:(p as {user_id:string}|undefined)?.user_id;if(!who)throw new CommunityError(404,'Perfil no disponible.');const section=options.section??'posts';if(!['posts','analysis','activity'].includes(section))throw new CommunityError(400,'Sección no válida.');
+  const condition=section==='activity'?`e.author=? AND (e.kind='chat' OR (e.kind='comment' AND EXISTS(SELECT 1 FROM social_entries parent WHERE parent.id=e.parent AND parent.kind='post' AND parent.deleted=0 AND ${blockSql('parent.author')})))`:"e.kind='post' AND e.author=?"+(section==='analysis'?' AND e.link IS NOT NULL':'');
+  const pin=section==='activity'?null:(await entries(viewer,"e.kind='post' AND e.author=? AND e.id=(SELECT entry_id FROM social_pins WHERE owner=?)"+(section==='analysis'?' AND e.link IS NOT NULL':''),[who,who])).entries[0]??null;
+  return {me:{...me,admin,canModerate,muted:!!own[0]?.muted},profile:await profile(viewer,who),pinned:pin,...await entries(viewer,condition,section==='activity'?[who,viewer,viewer]:[who],before)};
  }
  if(view==='people'||view==='followers'||view==='following'){
   let ids:{user_id:string}[];
@@ -111,10 +126,11 @@ export async function writeCommunity(viewer:string,input:unknown){
    database.prepare('INSERT INTO social_role_audit(actor,target,role,enabled,created) VALUES (?,?,?,?,?)').bind(viewer,a.target,a.role,a.enabled?1:0,now)
   ]);return;
  }
- if(['post','comment','chat','edit','profile'].includes(a.action)){const p=await rows<{muted:number}>('SELECT muted FROM social_profiles WHERE user_id=?',[viewer]);if(p[0]?.muted)throw new CommunityError(403,'Tu cuenta no puede publicar por una decisión de moderación.');}
+ if(['post','comment','chat','edit','profile','pin'].includes(a.action)){const p=await rows<{muted:number}>('SELECT muted FROM social_profiles WHERE user_id=?',[viewer]);if(p[0]?.muted)throw new CommunityError(403,'Tu cuenta no puede publicar por una decisión de moderación.');}
  if(a.action==='profile'){
   const existing=await rows('SELECT user_id FROM social_profiles WHERE handle=? AND user_id<>?',[a.handle,viewer]);if(existing.length)throw new CommunityError(409,'Ese nombre de usuario ya está en uso.');
   const changes=[database.prepare('UPDATE social_profiles SET name=?,bio=?,handle=? WHERE user_id=?').bind(a.name,a.bio,a.handle,viewer)];
+  if(a.favoriteTeam!==undefined||a.specialties!==undefined){const previous=(await rows<{favorite_team:string|null;specialties:string}>('SELECT favorite_team,specialties FROM social_profile_details WHERE user_id=?',[viewer]))[0];changes.push(database.prepare('INSERT INTO social_profile_details(user_id,favorite_team,specialties) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET favorite_team=excluded.favorite_team,specialties=excluded.specialties').bind(viewer,a.favoriteTeam===undefined?previous?.favorite_team??null:a.favoriteTeam,a.specialties===undefined?previous?.specialties??'[]':JSON.stringify(a.specialties)));}
   for(const slot of ['avatar','banner'] as const){
    if(a[slot]===undefined)continue;
    if(a[slot]===null){changes.push(database.prepare('DELETE FROM social_media WHERE owner=? AND slot=?').bind(viewer,slot));continue;}
@@ -126,6 +142,10 @@ export async function writeCommunity(viewer:string,input:unknown){
  if(a.action==='post'||a.action==='chat'||a.action==='comment'){
   if(a.action==='comment'){const p=await visibleEntry(viewer,a.entryId);if(p.kind!=='post')throw new CommunityError(400,'Elegí una publicación.');}
   await run('INSERT INTO social_entries(author,kind,body,link,parent,channel,created) VALUES (?,?,?,?,?,?,?)',[viewer,a.action==='post'?'post':a.action==='chat'?'chat':'comment',a.body,a.action==='post'?socialAnalysisLink(a.link):null,a.action==='comment'?a.entryId:null,a.action==='chat'?a.channel:null,now]);return;
+ }
+ if(a.action==='pin'){
+  const p=await visibleEntry(viewer,a.entryId);if(p.author!==viewer||p.kind!=='post')throw new CommunityError(403,'Solo podés fijar tus propias publicaciones.');
+  if(a.enabled)await run('INSERT INTO social_pins(owner,entry_id) VALUES (?,?) ON CONFLICT(owner) DO UPDATE SET entry_id=excluded.entry_id',[viewer,a.entryId]);else await run('DELETE FROM social_pins WHERE owner=? AND entry_id=?',[viewer,a.entryId]);return;
  }
  if(a.action==='reaction'){const p=await visibleEntry(viewer,a.entryId);if(p.kind!=='post')throw new CommunityError(400,'Elegí una publicación.');if(a.enabled)await run('INSERT INTO social_reactions(actor,entry_id,kind,created) VALUES (?,?,?,?) ON CONFLICT DO NOTHING',[viewer,a.entryId,a.kind,now]);else await run('DELETE FROM social_reactions WHERE actor=? AND entry_id=? AND kind=?',[viewer,a.entryId,a.kind]);return;}
  if(a.action==='follow'){await allowedTarget(viewer,a.target);if(a.enabled)await run("INSERT INTO social_edges(actor,target,kind,created) VALUES (?,?,'follow',?) ON CONFLICT DO NOTHING",[viewer,a.target,now]);else await run("DELETE FROM social_edges WHERE actor=? AND target=? AND kind='follow'",[viewer,a.target]);return;}
