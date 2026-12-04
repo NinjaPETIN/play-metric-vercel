@@ -65,7 +65,7 @@ export async function readCommunity(viewer:string,options:{view:string;handle?:s
  await communitySchema();const {view,handle:requested,entryId,before=0}=options;
  if(view==='chat'){
   const channel=['general','nba','ayuda'].includes(options.channel??'')?options.channel!:'general';await run('UPDATE social_profiles SET last_seen=? WHERE user_id=? AND last_seen<?',[Date.now(),viewer,Date.now()-60000]);
-  const result=await entries(viewer,"e.kind='chat' AND e.channel=?",[channel],before);const active=await rows<{n:number}>(`SELECT count(*) n FROM social_profiles WHERE last_seen>? AND ${blockSql('user_id')}`,[Date.now()-120000,viewer,viewer]);return {...result,entries:result.entries.reverse(),active:active[0]?.n??0};
+  const result=await entries(viewer,"e.kind='chat' AND e.channel=?",[channel],before);const active=await rows<{n:number;muted:number}>(`SELECT count(*) n,(SELECT muted FROM social_profiles WHERE user_id=?) muted FROM social_profiles WHERE last_seen>? AND ${blockSql('user_id')}`,[viewer,Date.now()-120000,viewer,viewer]);return {...result,entries:result.entries.reverse(),active:active[0]?.n??0,canPost:!active[0]?.muted,canModerate:(await communityPermissions(viewer)).canModerate};
  }
  if(view==='thread'){if(!entryId)throw new CommunityError(400,'Publicación no válida.');const p=await visibleEntry(viewer,entryId);if(p.kind!=='post')throw new CommunityError(400,'Elegí una publicación.');const result=await entries(viewer,"e.kind='comment' AND e.parent=?",[entryId],before);return {...result,entries:result.entries.reverse()};}
  if(view==='moderation'){

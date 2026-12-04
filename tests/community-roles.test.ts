@@ -19,7 +19,7 @@ test('community badges follow server roles, only the owner grants them and revoc
   assert.deepEqual(await communityPermissions('tipster'),{owner:false,canModerate:false});
   assert.deepEqual(await communityPermissions('moderator'),{owner:false,canModerate:true});
   assert.equal((await readCommunity('moderator',{view:'feed'})).me?.admin,false);
-  assert.equal((await readCommunity('moderator',{view:'feed'})).me?.canModerate,true);
+  assert.equal((await readCommunity('moderator',{view:'feed'})).me?.canModerate,true);assert.equal((await readCommunity('moderator',{view:'chat',channel:'general'})).canModerate,true);
   await assert.rejects(writeCommunity('moderator',{action:'role',target:'member',role:'tipster',enabled:true}),{status:403});
   await assert.rejects(readCommunity('moderator',{view:'roles'}),{status:403});
   await assert.rejects(writeCommunity('owner',{action:'role',target:'owner',role:'moderator',enabled:true}),{status:400});
@@ -34,7 +34,7 @@ test('community badges follow server roles, only the owner grants them and revoc
   await assert.rejects(writeCommunity('moderator',{action:'mute',target:'owner',enabled:true}),{status:403});
   await writeCommunity('moderator',{action:'delete',entryId:post.id});
   await writeCommunity('owner',{action:'role',target:'moderator',role:'moderator',enabled:false});
-  assert.deepEqual(await communityPermissions('moderator'),{owner:false,canModerate:false});
+  assert.deepEqual(await communityPermissions('moderator'),{owner:false,canModerate:false});assert.equal((await readCommunity('moderator',{view:'chat',channel:'general'})).canModerate,false);
   await assert.rejects(readCommunity('moderator',{view:'moderation'}),{status:403});
   await assert.rejects(writeCommunity('moderator',{action:'mute',target:'member',enabled:true}),{status:403});
   await writeCommunity('owner',{action:'role',target:'tipster',role:'tipster',enabled:false});assert.deepEqual((await readCommunity('tipster',{view:'profile'})).profile?.badges,[]);
