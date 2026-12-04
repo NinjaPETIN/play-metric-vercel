@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import {databaseClient} from '../lib/database-env';
-import {ensureSocialUser,readCommunity,writeCommunity,socialActionSchema,socialAnalysisLink} from '../lib/community-store';
+import {ensureSocialUser,readCommunity,writeCommunity,readSocialMedia,socialActionSchema,socialAnalysisLink} from '../lib/community-store';
 process.env.TURSO_DATABASE_URL='file::memory:';
 
 test('community persists conversations, isolates private actions and enforces ownership, blocks and moderation',async()=>{
@@ -14,6 +15,11 @@ test('community persists conversations, isolates private actions and enforces ow
   assert.throws(()=>socialAnalysisLink('https://example.com/jugadores/alice'));
   await writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Alice NBA',bio:'Análisis con contexto'});
   await assert.rejects(writeCommunity('bob',{action:'profile',handle:'alice_nba',name:'Bob',bio:''}),{status:409});
+  const avatar='data:image/png;base64,'+(await sharp({create:{width:100,height:100,channels:3,background:'red'}}).png().toBuffer()).toString('base64');
+  await writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Alice NBA',bio:'Análisis con contexto',avatar,banner:avatar});
+  const mediaProfile=(await readCommunity('alice',{view:'profile'})).profile!;assert.match(mediaProfile.avatar!,/^\/api\/community\/media\/[a-f0-9]{64}$/);assert.ok(mediaProfile.banner);const revision=mediaProfile.avatar!.split('/').pop()!;
+  assert.ok((await readSocialMedia('bob',revision))!.length>0);assert.equal((await readCommunity('bob',{view:'profile'})).profile?.avatar,null);
+  await assert.rejects(writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Unwanted change',bio:'',avatar:'invalid'}),{status:400});assert.equal((await readCommunity('alice',{view:'profile'})).profile?.name,'Alice NBA');
   await writeCommunity('alice',{action:'post',body:'Mi lectura del partido'});
   const post=(await readCommunity('bob',{view:'feed'})).entries![0];assert.equal(post.body,'Mi lectura del partido');
   for(let i=0;i<2;i++)await writeCommunity('bob',{action:'reaction',entryId:post.id,kind:'save',enabled:true});
@@ -37,11 +43,11 @@ test('community persists conversations, isolates private actions and enforces ow
   for(const viewer of ['alice','bob'])assert.equal((await readCommunity(viewer,{view:'feed'})).entries?.some(e=>e.author.id===(viewer==='alice'?'bob':'alice')),false);
   assert.equal((await readCommunity('bob',{view:'saved'})).entries?.length,0);
   assert.equal((await readCommunity('bob',{view:'chat',channel:'general'})).entries?.length,0);
-  assert.equal((await readCommunity('bob',{view:'blocked'})).blocked?.length,1);
+  assert.equal((await readCommunity('bob',{view:'blocked'})).blocked?.length,1);assert.equal(await readSocialMedia('bob',revision),null);
   await assert.rejects(readCommunity('bob',{view:'profile',handle:'alice_nba'}),{status:404});
   await assert.rejects(writeCommunity('alice',{action:'follow',target:'bob',enabled:true}),{status:404});
   await writeCommunity('bob',{action:'block',target:'alice',enabled:false});
-  assert.equal((await readCommunity('alice',{view:'profile'})).profile?.followers,0);
+  assert.equal((await readCommunity('alice',{view:'profile'})).profile?.followers,0);await writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Alice NBA',bio:'',avatar:null});assert.equal((await readCommunity('alice',{view:'profile'})).profile?.avatar,null);assert.ok((await readCommunity('alice',{view:'profile'})).profile?.banner);assert.equal(await readSocialMedia('alice',revision),null);
   await assert.rejects(writeCommunity('bob',{action:'mute',target:'alice',enabled:true}),{status:403});
   await writeCommunity('mod',{action:'mute',target:'alice',enabled:true},true);
   await assert.rejects(writeCommunity('alice',{action:'post',body:'No permitido'}),{status:403});

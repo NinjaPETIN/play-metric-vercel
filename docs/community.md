@@ -10,6 +10,6 @@ La identidad proviene exclusivamente de la sesión del servidor. Las escrituras 
 
 El administrador definido por `ADMIN_USER_ID` ve el panel de moderación: revisar reportes, ocultar contenido y restringir o habilitar publicaciones. Los autores pueden editar sus publicaciones y eliminar su contenido. La eliminación es lógica, incluyendo comentarios de una publicación eliminada.
 
-Las imágenes de perfil usan iniciales; la carga de fotos no está incluida. La presencia indica actividad reciente, no una conexión permanente. El chat usa consultas periódicas, no WebSockets.
+Los perfiles admiten foto y portada JPG, PNG o WebP, con recorte y vista previa antes de guardar. Las imágenes se normalizan a WebP sin metadatos y se guardan en `social_media`; la foto se entrega a 480 × 480 y la portada a 1500 × 500. Las lecturas de imágenes requieren sesión y respetan bloqueos; los JSON de perfiles solo incluyen sus enlaces. Los cambios de identidad e imágenes se guardan en una transacción. El menú usa navegación inferior en celular y ventanas centradas para las acciones. La presencia indica actividad reciente, no una conexión permanente. El chat usa consultas periódicas, no WebSockets.
 
 Validación: `npm run check`. `tests/community-store.test.ts` comprueba persistencia, propiedad, aislamiento de guardados, bloqueos, canales, paginación y moderación usando SQLite en memoria.

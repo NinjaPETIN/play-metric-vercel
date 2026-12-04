@@ -1,5 +1,5 @@
-export type SocialProfile={id:string;handle:string;name:string;bio:string;joined:number;posts:number;followers:number;following:number;followed:boolean;blocked:boolean};
-export type SocialEntry={id:number;kind:'post'|'comment'|'chat';body:string;link:string|null;created:number;author:{id:string;handle:string;name:string};likes:number;comments:number;liked:boolean;saved:boolean};
+export type SocialProfile={id:string;handle:string;name:string;bio:string;avatar:string|null;banner:string|null;joined:number;posts:number;followers:number;following:number;followed:boolean;blocked:boolean};
+export type SocialEntry={id:number;kind:'post'|'comment'|'chat';body:string;link:string|null;created:number;author:{id:string;handle:string;name:string;avatar?:string|null};likes:number;comments:number;liked:boolean;saved:boolean};
 export type SocialReport={id:number;entryId:number;body:string;reason:string;authorId:string;authorName:string;state:string;created:number};
 export type SocialActivity={id:string;handle:string;text:string;created:number;entryId:number|null};
 export type CommunityResponse={me?:SocialProfile&{admin:boolean;muted:boolean};profile?:SocialProfile;people?:SocialProfile[];entries?:SocialEntry[];reports?:SocialReport[];blocked?:SocialProfile[];activity?:SocialActivity[];active?:number;next?:number|null};
