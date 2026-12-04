@@ -1,0 +1,45 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {database,databaseClient} from '../lib/database-env';
+import {ensureSocialUser,readCommunity,writeCommunity,communityPermissions,socialActionSchema} from '../lib/community-store';
+process.env.TURSO_DATABASE_URL='file::memory:';process.env.ADMIN_USER_ID='owner';
+test('community badges follow server roles, only the owner grants them and revocation immediately removes permissions',async()=>{
+ try{
+  for(const id of ['owner','moderator','tipster','member'])await ensureSocialUser(id,id);
+  assert.deepEqual((await readCommunity('owner',{view:'profile'})).profile?.badges,['ceo']);
+  assert.deepEqual((await readCommunity('member',{view:'profile'})).profile?.badges,[]);
+  assert.equal(socialActionSchema.safeParse({action:'role',target:'member',role:'ceo',enabled:true}).success,false);
+  assert.equal(socialActionSchema.safeParse({action:'profile',name:'CEO',handle:'fake_owner',bio:'',badges:['ceo']}).success,false);
+  await assert.rejects(writeCommunity('member',{action:'role',target:'member',role:'moderator',enabled:true}),{status:403});
+  await assert.rejects(readCommunity('member',{view:'roles'}),{status:403});
+  await writeCommunity('owner',{action:'role',target:'moderator',role:'moderator',enabled:true});
+  await writeCommunity('owner',{action:'role',target:'tipster',role:'tipster',enabled:true});
+  await writeCommunity('owner',{action:'role',target:'tipster',role:'tipster',enabled:true});
+  assert.deepEqual((await readCommunity('tipster',{view:'profile'})).profile?.badges,['tipster']);
+  assert.deepEqual(await communityPermissions('tipster'),{owner:false,canModerate:false});
+  assert.deepEqual(await communityPermissions('moderator'),{owner:false,canModerate:true});
+  assert.equal((await readCommunity('moderator',{view:'feed'})).me?.admin,false);
+  assert.equal((await readCommunity('moderator',{view:'feed'})).me?.canModerate,true);
+  await assert.rejects(writeCommunity('moderator',{action:'role',target:'member',role:'tipster',enabled:true}),{status:403});
+  await assert.rejects(readCommunity('moderator',{view:'roles'}),{status:403});
+  await assert.rejects(writeCommunity('owner',{action:'role',target:'owner',role:'moderator',enabled:true}),{status:400});
+  await writeCommunity('tipster',{action:'post',body:'Un análisis con contexto'});
+  const post=(await readCommunity('member',{view:'feed'})).entries![0];assert.deepEqual(post.author.badges,['tipster']);
+  await writeCommunity('member',{action:'report',entryId:post.id,reason:'Revisar por favor'});
+  const report=(await readCommunity('moderator',{view:'moderation'})).reports![0];
+  await assert.rejects(readCommunity('tipster',{view:'moderation'}),{status:403});
+  await writeCommunity('moderator',{action:'resolve',reportId:report.id});
+  await writeCommunity('owner',{action:'post',body:'Comunicado oficial'});const ownerPost=(await readCommunity('member',{view:'feed'})).entries![0];assert.deepEqual(ownerPost.author.badges,['ceo']);
+  await assert.rejects(writeCommunity('moderator',{action:'delete',entryId:ownerPost.id}),{status:403});
+  await assert.rejects(writeCommunity('moderator',{action:'mute',target:'owner',enabled:true}),{status:403});
+  await writeCommunity('moderator',{action:'delete',entryId:post.id});
+  await writeCommunity('owner',{action:'role',target:'moderator',role:'moderator',enabled:false});
+  assert.deepEqual(await communityPermissions('moderator'),{owner:false,canModerate:false});
+  await assert.rejects(readCommunity('moderator',{view:'moderation'}),{status:403});
+  await assert.rejects(writeCommunity('moderator',{action:'mute',target:'member',enabled:true}),{status:403});
+  await writeCommunity('owner',{action:'role',target:'tipster',role:'tipster',enabled:false});assert.deepEqual((await readCommunity('tipster',{view:'profile'})).profile?.badges,[]);
+  const search=await readCommunity('owner',{view:'roles',search:'tipster'});assert.equal(search.people?.length,1);assert.equal(search.people?.[0].name,'tipster');
+  const literalSearch=await readCommunity('owner',{view:'roles',search:'%'});assert.equal(literalSearch.people?.length,0);
+  const audit=await database.prepare('SELECT count(*) n FROM social_role_audit').first<{n:number}>();assert.equal(audit?.n,5);
+ }finally{databaseClient().close();}
+});

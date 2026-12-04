@@ -1,6 +1,6 @@
 import {getChatGPTUser} from '../../../chatgpt-auth';
 import {accountJson} from '../../../../lib/account-security';
-import {isAccountAdmin,PlanError} from '../../../../lib/account-plan';
+import {PlanError} from '../../../../lib/account-plan';
 import {consumeBudget} from '../../../../lib/metrics-budget';
 import {CommunityError,ensureSocialUser,readCommunity,writeCommunity} from '../../../../lib/community-store';
 export const runtime='nodejs';
@@ -13,6 +13,6 @@ export async function POST(req:Request){
   if(!await consumeBudget('social-profile:'+user.userId,6,60000))throw new CommunityError(429,'Esperá un minuto antes de volver a guardar.');
   await ensureSocialUser(user.userId,user.fullName??user.displayName);
   await writeCommunity(user.userId,{...body,action:'profile'});
-  return reply(await readCommunity(user.userId,{view:'profile'},isAccountAdmin(user.userId)));
+  return reply(await readCommunity(user.userId,{view:'profile'}));
  }catch(e){return reply({error:e instanceof CommunityError||e instanceof PlanError?e.message:'No pudimos guardar tu perfil. Volvé a intentar.'},e instanceof CommunityError||e instanceof PlanError?e.status:503);}
 }

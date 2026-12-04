@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import {databaseClient} from '../lib/database-env';
 import {ensureSocialUser,readCommunity,writeCommunity,readSocialMedia,socialActionSchema,socialAnalysisLink} from '../lib/community-store';
-process.env.TURSO_DATABASE_URL='file::memory:';
+process.env.TURSO_DATABASE_URL='file::memory:';process.env.ADMIN_USER_ID='mod';
 
 test('community persists conversations, isolates private actions and enforces ownership, blocks and moderation',async()=>{
  try{
@@ -35,7 +35,7 @@ test('community persists conversations, isolates private actions and enforces ow
   await assert.rejects(writeCommunity('bob',{action:'delete',entryId:post.id}),{status:403});
   await writeCommunity('bob',{action:'report',entryId:post.id,reason:'Solicito revisión'});
   await assert.rejects(readCommunity('bob',{view:'moderation'}),{status:403});
-  assert.equal((await readCommunity('mod',{view:'moderation'},true)).reports?.length,1);
+  assert.equal((await readCommunity('mod',{view:'moderation'})).reports?.length,1);
   await writeCommunity('alice',{action:'chat',channel:'general',body:'Hola comunidad'});
   assert.equal((await readCommunity('bob',{view:'chat',channel:'nba'})).entries?.length,0);
   assert.equal((await readCommunity('bob',{view:'chat',channel:'general'})).entries?.length,1);
@@ -49,9 +49,9 @@ test('community persists conversations, isolates private actions and enforces ow
   await writeCommunity('bob',{action:'block',target:'alice',enabled:false});
   assert.equal((await readCommunity('alice',{view:'profile'})).profile?.followers,0);await writeCommunity('alice',{action:'profile',handle:'alice_nba',name:'Alice NBA',bio:'',avatar:null});assert.equal((await readCommunity('alice',{view:'profile'})).profile?.avatar,null);assert.ok((await readCommunity('alice',{view:'profile'})).profile?.banner);assert.equal(await readSocialMedia('alice',revision),null);
   await assert.rejects(writeCommunity('bob',{action:'mute',target:'alice',enabled:true}),{status:403});
-  await writeCommunity('mod',{action:'mute',target:'alice',enabled:true},true);
+  await writeCommunity('mod',{action:'mute',target:'alice',enabled:true});
   await assert.rejects(writeCommunity('alice',{action:'post',body:'No permitido'}),{status:403});
-  await writeCommunity('mod',{action:'mute',target:'alice',enabled:false},true);
+  await writeCommunity('mod',{action:'mute',target:'alice',enabled:false});
   await writeCommunity('alice',{action:'delete',entryId:post.id});
   assert.equal((await readCommunity('bob',{view:'feed'})).entries?.length,0);
   await assert.rejects(readCommunity('bob',{view:'thread',entryId:post.id}),{status:404});
