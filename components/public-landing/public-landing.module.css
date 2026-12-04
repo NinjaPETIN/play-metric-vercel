@@ -229,3 +229,4 @@
   .group { min-width: 0; width: 100%; flex-wrap: wrap; white-space: normal; gap: .5rem 1.25rem; }
   .group[aria-hidden], .pause { display: none; }
 }
+.page{background:radial-gradient(ellipse at 78% 5%,#4d63dc24,transparent 38%),#09111f}.header{border-bottom:1px solid #8096cc24;backdrop-filter:blur(16px)}.heroInner h1{font-weight:600;letter-spacing:-.055em}.heroInner p{line-height:1.85}.primary{box-shadow:inset 0 1px #ffffff33,0 8px 24px #344ca52b;border-radius:12px}.secondary{border-radius:12px}.features article,.example,.game{border-radius:18px;box-shadow:0 12px 36px #01071633}.features h2{font-weight:500;letter-spacing:-.035em}

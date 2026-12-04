@@ -41,7 +41,7 @@ export function drawAnalysisCard(canvas: HTMLCanvasElement, format: CardFormat, 
  if (!context) return;
  const ctx = context;
  const { pad, content, ink, muted, accent, highlight, border, label: text, tile, teamGlow, masthead } = socialCardStyle(ctx, format, light, width, height);
- const red = light ? '#af3a51' : '#ff8796';
+ const red = canvas.dataset?.palette==='accessible'?(light?'#a65708':'#ffbc68'):light ? '#af3a51' : '#ff8796';
  teamGlow(data.teamCode ?? '', width * .82);
  masthead();
  text('NBA  /  ' + data.season + '/' + String(data.season + 1).slice(-2), width - pad, 85, 25, muted, 600, content / 2, 'right');
@@ -158,7 +158,7 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
  const ctx = canvas.getContext('2d');
  if (!ctx) return;
  const {pad,content,ink,muted,accent,highlight,border,label,tile,teamGlow,masthead} = socialCardStyle(ctx,'vertical',light,width,height);
- const red = light ? '#aa3956' : '#ff7489';
+ const red = canvas.dataset?.palette==='accessible'?(light?'#a65708':'#ffbc68'):light ? '#aa3956' : '#ff7489';
  const games = data.games.filter(game=>game.played && game.minutes > 0);
  const summarize = (rows:Game[]) => summarizeGames(rows,data.market,data.line,data.side);
  const window=data.windowGames??games,include=(rows:Game[])=>rows.filter(game=>!data.excluded?.includes(gameKey(game)));

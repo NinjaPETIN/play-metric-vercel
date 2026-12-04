@@ -26,7 +26,7 @@ export function socialCardStyle(ctx: CanvasRenderingContext2D, format: CardForma
  const ink = light ? '#172039' : '#f3f5ff';
  const muted = light ? '#455473' : '#b2bed7';
  const accent = light ? '#423ab0' : '#a9a6ff';
- const highlight = light ? '#076955' : '#61e1b9';
+ const highlight = ctx.canvas?.dataset?.palette==='accessible'?(light?'#135ea5':'#62baff'):light ? '#076955' : '#61e1b9';
  const panel = light ? '#f8faff' : '#18243b';
  const border = light ? '#cbd4e7' : '#354463';
  function label(value: string, x: number, y: number, size: number, color = ink, weight = 700, maxWidth = content, align: CanvasTextAlign = 'left') {

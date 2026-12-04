@@ -14,5 +14,12 @@ Antes de publicar cambios de interfaz, revisar en escritorio y en un ancho móvi
 | Compartir una estadística | El PNG descargado coincide con la imagen de la vista previa; cambiar formato o tema invalida la descarga anterior |
 | Buscar en comunidad | Publicaciones, análisis y personas diferenciados; respeta bloqueos y contenido eliminado |
 | Silenciar un canal | Conserva lectura y escritura, elimina sus avisos y mantiene los demás canales independientes |
+| Cambiar densidad y recargar | Conserva vista completa o compacta por cuenta en ese navegador, sin quitar datos ni acciones |
+| Personalizar el inicio | Reordena y oculta jornada, seguimiento, tendencias y noticias; permite restaurar la selección |
+| Cambiar opciones de lectura | Texto ampliado y paleta azul/naranja; símbolos y etiquetas permiten entender resultados sin depender del color |
+| Consultar una barra del catálogo | Línea numérica dentro del gráfico, resultado y navegación con flechas; distingue empate y dato ausente |
+| Buscar desde la cabecera | Agrupa jugadores, equipos, partidos y publicaciones; flechas, Enter y Escape; publicaciones requieren sesión y respetan permisos |
+| Abrir un análisis compartido | Resume línea, muestra y filtros; conservar respeta la selección, empezar un análisis propio limpia los filtros |
+| Descargar con paleta alternativa | Vista previa y archivo usan la misma paleta; cambiarla invalida el archivo anterior |
 
 Revisar ambos temas, navegación con teclado, foco visible y movimiento reducido. Las capturas o cuentas de prueba no se incorporan a producción. La prueba HTTP no sustituye la revisión visual responsive.

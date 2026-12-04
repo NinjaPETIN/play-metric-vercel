@@ -7,20 +7,23 @@ import {arenaSchedule} from '../lib/arena-schedule';
 import {loadCachedData} from '../lib/client-data-cache';
 import TeamLogo from './team-logo';
 import LiveScoreStrip from './live-score-strip';
+import {usePresentation} from './presentation-preferences';
 
-export default function ArenaHome({guest=false}:{guest?:boolean}){
+export default function ArenaHome({guest=false,hideSchedule=false,scheduleOnly=false}:{guest?:boolean;hideSchedule?:boolean;scheduleOnly?:boolean}){
+ const {preferences}=usePresentation();
  const [calendar,setCalendar]=useState<Calendar|null>(null),[now,setNow]=useState<string|null>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{
+  if(hideSchedule)return;
   const update=()=>setNow(new Date().toISOString());
   const initial=setTimeout(update,0),timer=setInterval(update,60000);
   let active=true;
   loadCachedData<unknown>('/api/nba/calendar').then(raw=>{if(active)setCalendar(calendarSchema.parse(raw));}).catch(()=>{if(active)setFailed(true);});
   return()=>{active=false;clearTimeout(initial);clearInterval(timer);};
- },[]);
+ },[hideSchedule]);
  const selection=calendar&&now?arenaSchedule(calendar,now):null;
  const day=selection?.day?new Date(selection.day+'T12:00:00Z').toLocaleDateString('es-AR',{day:'numeric',month:'short'}):null;
  return <div className="arena-opening">
-  <LiveScoreStrip><section className="arena-schedule" aria-label="Partidos NBA del calendario">
+  {!hideSchedule&&<LiveScoreStrip><section className="arena-schedule" aria-label="Partidos NBA del calendario">
    <div className="arena-schedule-label"><CalendarDays size={17}/><strong>{selection?.today?'Partidos del día':'Próxima jornada'}</strong><small>{day??'Calendario NBA'}</small></div>
    <div className="arena-match-strip" tabIndex={0} aria-label="Deslizar para ver partidos">
     {!selection&&!failed&&<p role="status">Consultando calendario…</p>}
@@ -34,10 +37,11 @@ export default function ArenaHome({guest=false}:{guest?:boolean}){
    </div>
    <Link className="arena-calendar-link" href="/?view=calendar">Ver calendario<ChevronRight size={15}/></Link>
   </section>
-  </LiveScoreStrip>
-  <section className="arena-hero" aria-labelledby="arena-title">
-   <div className="arena-hero-content"><span className="arena-eyebrow">NBA · EL JUEGO, EN DATOS</span><h1 id="arena-title">El juego, en contexto<span>.</span></h1><p>Estadísticas, tendencias y noticias para entender más que el resultado.</p><div className="arena-hero-links"><a className="arena-context-link" href="#news-context">Noticias y contexto<ArrowUpRight size={16}/></a>{guest&&<Link className="arena-join-link" href="/login?return_to=%2F">Crear cuenta gratis<ChevronRight size={14}/></Link>}</div></div>
+  </LiveScoreStrip>}
+  {!scheduleOnly&&<section className="arena-hero" aria-labelledby="arena-title">
+   <div className="arena-hero-content"><span className="arena-eyebrow">NBA · EL JUEGO, EN DATOS</span><h1 id="arena-title">El juego, en contexto<span>.</span></h1><p>Estadísticas, tendencias y noticias para entender más que el resultado.</p><div className="arena-hero-links">{!preferences.hidden.includes('news')&&<a className="arena-context-link" href="#news-context">Noticias y contexto<ArrowUpRight size={16}/></a>}{guest&&<Link className="arena-join-link" href="/login?return_to=%2F">Crear cuenta gratis<ChevronRight size={14}/></Link>}</div></div>
    <span className="arena-hero-mark" aria-hidden="true">STAT<br/>LANE</span>
-  </section>
+  </section>}
  </div>;
 }
+

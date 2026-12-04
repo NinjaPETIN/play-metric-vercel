@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import NextImage from 'next/image';
+import {usePresentation} from './presentation-preferences';
 import { Copy, Download, Link, Share2, X } from 'lucide-react';
 import { cardSizes, type CardFormat } from '../lib/performance-card';
 
@@ -34,13 +35,14 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  controls?: ReactNode;
  initialFormat?: CardFormat;
 }) {
+ const {preferences}=usePresentation();
  const [format, setFormat] = useState<CardFormat>(initialFormat);
  const [light, setLight] = useState(false);
  const [message, setMessage] = useState('');
  const [draft,setDraft]=useState<{base:string;text:string}|null>(null);
  const [assetRevision, setAssetRevision] = useState(0);
  const [loadedAssets, setImages] = useState<{ key: string; images: Record<string, HTMLImageElement | undefined> } | null>(null);
- const [rendered, setSharedFile] = useState<{ file: File; draw: typeof draw; name: string; light: boolean } | null>(null);
+ const [rendered, setSharedFile] = useState<{ file: File; draw: typeof draw; name: string; light: boolean;palette:string } | null>(null);
  const [downloadAsset,setDownloadAsset]=useState<{file:File;url:string}|null>(null);
  const dialog = useRef<HTMLDialogElement>(null);
  const canvas = useRef<HTMLCanvasElement>(null);
@@ -49,7 +51,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  const images = loadedAssets?.key === assetsKey ? loadedAssets.images : null;
  const [width, height] = cardSizes[format];
  const fileName = filename + '-' + format + '.png';
- const sharedFile = images && rendered?.draw === draw && rendered.name === fileName && rendered.light === light ? rendered.file : null;
+ const sharedFile = images && rendered?.draw === draw && rendered.name === fileName && rendered.light === light && rendered.palette===preferences.palette ? rendered.file : null;
  const downloadUrl=downloadAsset?.file===sharedFile?downloadAsset?.url:null;
  useEffect(()=>{
   if(!sharedFile)return;
@@ -87,14 +89,14 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
    const [expectedWidth,expectedHeight]=cardSizes[format];if(canvas.current.width!==expectedWidth||canvas.current.height!==expectedHeight)throw Error('Tamaño de imagen no válido');
    canvas.current.toBlob(blob => {
     if (!active) return;
-    if (blob) setSharedFile({ file: new File([blob], fileName, { type: 'image/png' }), draw, name: fileName, light });
+    if (blob) setSharedFile({ file: new File([blob], fileName, { type: 'image/png' }), draw, name: fileName, light,palette:preferences.palette });
     else setMessage('No pudimos preparar la imagen.');
    }, 'image/png');
   } catch {
    queueMicrotask(() => { if (active) setMessage('No pudimos preparar la imagen.'); });
   }
   return () => { active = false; };
- }, [draw, fileName, format, images, light]);
+ }, [draw, fileName, format, images, light,preferences.palette]);
 
  async function copy(value: string, success: string) {
   try {
@@ -132,7 +134,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  }}>
   <button type="button" className="icon sl-dialog-close" aria-label="Cerrar tarjeta para compartir" onClick={onClose}><X size={20}/></button>
   <div className="sl-share-preview">
-   <canvas ref={canvas} width={width} height={height} hidden aria-hidden="true"/>
+   <canvas data-palette={preferences.palette} ref={canvas} width={width} height={height} hidden aria-hidden="true"/>
    {downloadUrl?<NextImage className="share-png-preview" unoptimized src={downloadUrl} width={width} height={height} alt={triggerLabel}/>:<div className="share-preview-loading" style={{aspectRatio:`${width}/${height}`}} role="status">Preparando vista previa…</div>}
    {downloadUrl&&<p className="share-ready">Vista previa y PNG · {width} × {height} px</p>}
   </div>
