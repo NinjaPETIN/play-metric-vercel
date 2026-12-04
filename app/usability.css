@@ -4,7 +4,7 @@ html[data-theme=light] .app {--muted:#52617a;}
 .calendar-card-actions {display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
 .calendar-card-actions>.button {min-height:44px;white-space:normal;}
 .filter-drawer-backdrop {position:fixed;inset:0;z-index:119;background:#050c19a8;backdrop-filter:blur(3px);cursor:default;}
-.app .right-panel.is-filters {position:fixed!important;inset:0 0 0 auto!important;width:min(410px,100vw)!important;height:100dvh;max-height:100dvh;z-index:120!important;display:block!important;background:var(--panel)!important;overflow-y:auto;overscroll-behavior:contain;padding:22px!important;box-shadow:-20px 0 70px #0005;}
+.app .right-panel.is-filters {position:fixed!important;inset:0 0 0 auto;width:min(410px,100vw);height:100dvh;max-height:100dvh;z-index:120!important;display:block!important;background:var(--panel)!important;overflow-y:auto;overscroll-behavior:contain;padding:22px;box-shadow:-20px 0 70px #0005;}
 .right-panel.is-filters .right-heading {position:sticky;top:-22px;z-index:2;background:var(--panel);padding:14px 0;border-bottom:1px solid var(--border);}
 .app .right-panel.is-filters .filter-panel {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:16px;}
 .app .right-panel.is-filters .filter-panel label {display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;gap:6px;padding:0 0 12px;position:relative;min-height:0;height:auto;}

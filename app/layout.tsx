@@ -1,3 +1,4 @@
+import {FocusModeProvider} from '../components/focus-mode';
 import {ReadingPreferencesProvider} from '../components/reading-preferences';
 import {WatchlistProvider} from '../components/watchlist-provider';
 import type {Metadata} from 'next';
@@ -28,8 +29,9 @@ import './research-context.css';
 import './analysis-experience.css';
 import './research-upgrade.css';
 import './control-quality.css';
+import './product-polish.css';
 import {WorkspaceTheme} from '../components/workspace-theme';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={metadataBase:new URL(process.env.APP_URL??'https://play-metric-vercel.vercel.app'),openGraph:{title:'Statlane — Estadísticas NBA con contexto',description:'Tendencias, minutos e históricos de jugadores NBA en español.',locale:'es_AR',type:'website'},title:'Statlane — El deporte, en contexto',description:'Entendé las estadísticas NBA: tendencias, minutos, históricos y seguimiento de jugadores en español.',icons:{icon:'/favicon.svg'}};
-export default async function RootLayout({children}:{children:React.ReactNode}){const [requestHeaders,user]=await Promise.all([headers(),getChatGPTUser()]);const nonce=requestHeaders.get('x-nonce')??undefined;return <html lang="es" suppressHydrationWarning><head><link nonce={nonce} rel="preload" href="/fonts/poppins-400.woff" as="font" type="font/woff" crossOrigin="anonymous"/><link nonce={nonce} rel="preload" href="/fonts/poppins-800.woff" as="font" type="font/woff" crossOrigin="anonymous"/></head><body><WorkspaceTheme nonce={nonce}><ReadingPreferencesProvider key={user?.userId??'guest'}><WatchlistProvider>{children}</WatchlistProvider></ReadingPreferencesProvider></WorkspaceTheme></body></html>;}
+export default async function RootLayout({children}:{children:React.ReactNode}){const [requestHeaders,user]=await Promise.all([headers(),getChatGPTUser()]);const nonce=requestHeaders.get('x-nonce')??undefined;return <html lang="es" suppressHydrationWarning><head><link nonce={nonce} rel="preload" href="/fonts/poppins-400.woff" as="font" type="font/woff" crossOrigin="anonymous"/><link nonce={nonce} rel="preload" href="/fonts/poppins-800.woff" as="font" type="font/woff" crossOrigin="anonymous"/></head><body><WorkspaceTheme nonce={nonce}><ReadingPreferencesProvider key={user?.userId??'guest'}><FocusModeProvider key={user?.userId??'guest'} scope={user?.userId??'guest'}><WatchlistProvider>{children}</WatchlistProvider></FocusModeProvider></ReadingPreferencesProvider></WorkspaceTheme></body></html>;}
 

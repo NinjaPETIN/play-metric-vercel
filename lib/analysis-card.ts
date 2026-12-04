@@ -1,3 +1,4 @@
+import {wrapCardText} from './card-text';
 import {referenceLabel,type AnalysisReference} from './market-reference';
 import {gameKey} from './analysis-selection';
 import { markets, summarizeGames, value, type Game, type Market } from './analytics';
@@ -103,7 +104,9 @@ export function drawAnalysisCard(canvas: HTMLCanvasElement, format: CardFormat, 
  const left = pad + 77;
  const right = width - pad;
  const top = heroEnd + 172;
- const bottom = height - 220;
+ ctx.font='600 18px Poppins, Arial, sans-serif';
+ const contextLines=wrapCardText(data.competition+(reduced?'':' · '+data.filters),content,s=>ctx.measureText(s).width),footerHeight=Math.max(164,contextLines.length*22+100);
+ const bottom = height - footerHeight - 78;
  const step = (right - left) / Math.max(1, entries.length);
  const y = (stat: number) => bottom - (bottom - top) * stat / max;
  text(entries.length + ' PARTIDOS RECIENTES DE LA MUESTRA', pad, top - 28, 21, muted, 700);
@@ -132,9 +135,9 @@ export function drawAnalysisCard(canvas: HTMLCanvasElement, format: CardFormat, 
  text(number.format(data.line), pad, y(data.line) + 7, 21, accent, 800, 69);
  }
  ctx.fillStyle = border;
- ctx.fillRect(pad, height - 128, content, 2);
- if(!reduced){const origin=data.reference;const source=referenceLabel(origin??{kind:'automatic'})+(origin?.kind==='market'?' · Cuota '+origin.price.toLocaleString('es-AR',{maximumFractionDigits:2})+' · '+new Date(origin.updatedAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG':'');text(source,pad,height-137,16,accent,600);}
- text(data.competition + (reduced ? '' : ' · ' + data.filters), pad, height - 86, 20, ink, 600);
+ ctx.fillRect(pad,height-footerHeight+12,content,2);
+ if(!reduced){const origin=data.reference;const source=referenceLabel(origin??{kind:'automatic'})+(origin?.kind==='market'?' · Cuota '+origin.price.toLocaleString('es-AR',{maximumFractionDigits:2})+' · '+new Date(origin.updatedAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG':'');text(source,pad,height-footerHeight,16,accent,600);}
+ contextLines.forEach((line,index)=>text(line,pad,height-80-(contextLines.length-1-index)*22,18,ink,600));
  if (reduced) return;
  text(rival ? 'Cruce según defensa de equipo' : 'Frecuencia histórica', pad, height - 48, 22, muted, 600, content - 440);
  const legend = [['Cumple', highlight], ['No cumple', red], ['Iguala', accent]] as const;
@@ -251,11 +254,13 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
  ctx.lineTo(width-pad-25,y(data.line));
  ctx.stroke();
  ctx.setLineDash([]);
- label(data.name+' cumplió la línea en '+sample.hits+' de '+sample.n+' partidos de la muestra.',pad,1225,28,ink,700);
+ label('Referencia cumplida en '+sample.hits+' de '+sample.n+' partidos de la muestra.',pad,1203,26,ink,700);
  const source=data.reference?.kind==='market'?data.reference.book+' · Cuota '+data.reference.price.toLocaleString('es-AR',{maximumFractionDigits:2})+' · '+new Date(data.reference.updatedAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG':referenceLabel(data.reference??{kind:'automatic'});
- label(source,pad,1253,18,accent,600);
- label(data.competition+' · '+data.filters,pad,1282,18,muted,600);
- label('Frecuencia histórica · Statlane',pad,1310,21,muted,600);
+ label(source,pad,1230,17,accent,600);
+ ctx.font='600 17px Poppins, Arial, sans-serif';
+ const contextLines=wrapCardText(data.competition+' · '+data.filters,content,s=>ctx.measureText(s).width);
+ contextLines.forEach((line,index)=>label(line,pad,1260+index*21,17,muted,600));
+ label('Frecuencia histórica · Statlane',pad,1330,18,muted,600);
 }
 
 export function drawDefenseCard(canvas: HTMLCanvasElement, format: CardFormat, light: boolean, data: {
@@ -314,3 +319,5 @@ export function drawDefenseCard(canvas: HTMLCanvasElement, format: CardFormat, l
  ctx.restore();
  label('STATLANE', width - pad, height - 54, 31, ink, 800, 174, 'right');
 }
+
+

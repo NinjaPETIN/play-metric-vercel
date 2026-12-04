@@ -15,6 +15,7 @@
     "lint": "eslint . --max-warnings=0",
     "lint:strict": "eslint . --max-warnings=0",
     "check": "npm run lint && npm run typecheck && npm test",
+    "check:experience": "node scripts/verify-experience.mjs",
     "audit:production": "npm audit --omit=dev --audit-level=moderate"
   },
   "dependencies": {
@@ -45,3 +46,4 @@
   },
   "type": "module"
 }
+

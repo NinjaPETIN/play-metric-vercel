@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import NextImage from 'next/image';
 import { Copy, Download, Link, Share2, X } from 'lucide-react';
 import { cardSizes, type CardFormat } from '../lib/performance-card';
 
@@ -83,6 +84,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
   let active = true;
   try {
    draw(canvas.current, format, light, images);
+   const [expectedWidth,expectedHeight]=cardSizes[format];if(canvas.current.width!==expectedWidth||canvas.current.height!==expectedHeight)throw Error('Tamaño de imagen no válido');
    canvas.current.toBlob(blob => {
     if (!active) return;
     if (blob) setSharedFile({ file: new File([blob], fileName, { type: 'image/png' }), draw, name: fileName, light });
@@ -130,9 +132,9 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  }}>
   <button type="button" className="icon sl-dialog-close" aria-label="Cerrar tarjeta para compartir" onClick={onClose}><X size={20}/></button>
   <div className="sl-share-preview">
-   <canvas ref={canvas} width={width} height={height} aria-label={triggerLabel} hidden={!images}/>
-   {!images && <p role="status">Preparando vista previa…</p>}
-   {sharedFile&&<p className="share-ready">Vista previa y PNG · {width} × {height} px</p>}
+   <canvas ref={canvas} width={width} height={height} hidden aria-hidden="true"/>
+   {downloadUrl?<NextImage className="share-png-preview" unoptimized src={downloadUrl} width={width} height={height} alt={triggerLabel}/>:<div className="share-preview-loading" style={{aspectRatio:`${width}/${height}`}} role="status">Preparando vista previa…</div>}
+   {downloadUrl&&<p className="share-ready">Vista previa y PNG · {width} × {height} px</p>}
   </div>
   <div className="sl-share-options">
    <h2 id={heading}>{title}</h2>{controls}
@@ -161,3 +163,4 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
   </div>
  </dialog>;
 }
+

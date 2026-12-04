@@ -44,5 +44,7 @@ jobs:
         run: npm run audit:production
       - name: Compilar aplicación
         run: npm run build
+      - name: Verificar recorridos y estilos de producción
+        run: npm run check:experience
       - name: Verificar importaciones con base sintética local
         run: node scripts/verify-update.mjs

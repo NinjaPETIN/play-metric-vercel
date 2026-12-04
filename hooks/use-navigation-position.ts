@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,type RefObject} from 'react';
-type Position={windowY:number;mainY:number;at:number};
+import {readNavigationPosition,type NavigationPosition} from '../lib/navigation-position';
 export function useNavigationPosition(ref:RefObject<HTMLElement|null>,ready:boolean,scope:string){
  useEffect(()=>{
   if(!ready)return;
@@ -9,16 +9,16 @@ export function useNavigationPosition(ref:RefObject<HTMLElement|null>,ready:bool
   let writeFrame=0,frame=0,attempts=0,restored=false,stopped=false,leaving=false;
   const prior=history.scrollRestoration;
   history.scrollRestoration='manual';
-  let saved:Position|null=null;
-  try{const raw=JSON.parse(sessionStorage.getItem(key)??'null');if(raw&&[raw.windowY,raw.mainY,raw.at].every(Number.isFinite)&&raw.windowY>=0&&raw.mainY>=0&&raw.windowY<1e7&&raw.mainY<1e7&&Date.now()-raw.at<86400000)saved=raw;}catch{}
-  function save(){if(!restored||leaving)return;try{sessionStorage.setItem(key,JSON.stringify({windowY:window.scrollY,mainY:main?.scrollTop??0,at:Date.now()}));}catch{}}
+  let saved:NavigationPosition|null=null;
+  try{saved=readNavigationPosition(sessionStorage.getItem(key));}catch{}
+  function save(){if(!restored||leaving)return;try{const internal=!!main&&main.scrollHeight>main.clientHeight+2&&/auto|scroll/.test(getComputedStyle(main).overflowY),top=internal?main!.getBoundingClientRect().top:0,bottom=internal?main!.getBoundingClientRect().bottom:innerHeight;const card=Array.from(main?.querySelectorAll<HTMLElement>('[data-position-key]')??[]).find(el=>{const r=el.getBoundingClientRect();return r.bottom>top&&r.top<bottom;});sessionStorage.setItem(key,JSON.stringify({windowY:window.scrollY,mainY:main?.scrollTop??0,at:Date.now(),...(card?{anchor:card.dataset.positionKey,offset:card.getBoundingClientRect().top-top}:{})}));}catch{}}
   function rememberNavigation(){save();leaving=true;cancelAnimationFrame(writeFrame);}
   function captureClick(event:MouseEvent){save();const link=event.target instanceof Element?event.target.closest('a[href]'):null;if(link instanceof HTMLAnchorElement&&(!link.target||link.target==='_self')&&link.origin===location.origin&&link.pathname+link.search!==location.pathname+location.search)rememberNavigation();}
   function scheduleSave(){if(!writeFrame)writeFrame=requestAnimationFrame(()=>{writeFrame=0;save();});}
   function restore(){
    if(stopped)return;
    const enough=!saved||(document.documentElement.scrollHeight-innerHeight>=saved.windowY-2&&(main?.scrollHeight??0)-(main?.clientHeight??0)>=saved.mainY-2);
-   if(enough||attempts++>=180){if(saved){window.scrollTo({top:saved.windowY,behavior:'instant'});main?.scrollTo({top:saved.mainY,behavior:'instant'});}restored=true;return;}
+   if(enough||attempts++>=180){if(saved){window.scrollTo({top:saved.windowY,behavior:'instant'});main?.scrollTo({top:saved.mainY,behavior:'instant'});if(saved.anchor&&saved.offset!==undefined){const anchor=Array.from(main?.querySelectorAll<HTMLElement>('[data-position-key]')??[]).find(el=>el.dataset.positionKey===saved!.anchor);if(anchor){const internal=!!main&&main.scrollHeight>main.clientHeight+2&&/auto|scroll/.test(getComputedStyle(main).overflowY),delta=anchor.getBoundingClientRect().top-(internal?main!.getBoundingClientRect().top:0)-saved.offset;if(internal)main!.scrollBy({top:delta,behavior:'instant'});else window.scrollBy({top:delta,behavior:'instant'});}}}restored=true;return;}
    frame=requestAnimationFrame(restore);
   }
   function stop(){stopped=true;restored=true;cancelAnimationFrame(frame);}
