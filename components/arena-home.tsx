@@ -7,10 +7,8 @@ import {arenaSchedule} from '../lib/arena-schedule';
 import {loadCachedData} from '../lib/client-data-cache';
 import TeamLogo from './team-logo';
 import LiveScoreStrip from './live-score-strip';
-import {usePresentation} from './presentation-preferences';
 
 export default function ArenaHome({guest=false,hideSchedule=false,scheduleOnly=false}:{guest?:boolean;hideSchedule?:boolean;scheduleOnly?:boolean}){
- const {preferences}=usePresentation();
  const [calendar,setCalendar]=useState<Calendar|null>(null),[now,setNow]=useState<string|null>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{
   if(hideSchedule)return;
@@ -39,7 +37,7 @@ export default function ArenaHome({guest=false,hideSchedule=false,scheduleOnly=f
   </section>
   </LiveScoreStrip>}
   {!scheduleOnly&&<section className="arena-hero" aria-labelledby="arena-title">
-   <div className="arena-hero-content"><span className="arena-eyebrow">NBA · EL JUEGO, EN DATOS</span><h1 id="arena-title">El juego, en contexto<span>.</span></h1><p>Estadísticas, tendencias y noticias para entender más que el resultado.</p><div className="arena-hero-links">{!preferences.hidden.includes('news')&&<a className="arena-context-link" href="#news-context">Noticias y contexto<ArrowUpRight size={16}/></a>}{guest&&<Link className="arena-join-link" href="/login?return_to=%2F">Crear cuenta gratis<ChevronRight size={14}/></Link>}</div></div>
+   <div className="arena-hero-content"><span className="arena-eyebrow">NBA · EL JUEGO, EN DATOS</span><h1 id="arena-title">El juego, en contexto<span>.</span></h1><p>Estadísticas, tendencias y noticias para entender más que el resultado.</p><div className="arena-hero-links"><a className="arena-context-link" href="#news-context">Noticias y contexto<ArrowUpRight size={16}/></a>{guest&&<Link className="arena-join-link" href="/login?return_to=%2F">Crear cuenta gratis<ChevronRight size={14}/></Link>}</div></div>
    <span className="arena-hero-mark" aria-hidden="true">STAT<br/>LANE</span>
   </section>}
  </div>;

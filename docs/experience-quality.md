@@ -15,7 +15,7 @@ Antes de publicar cambios de interfaz, revisar en escritorio y en un ancho móvi
 | Buscar en comunidad | Publicaciones, análisis y personas diferenciados; respeta bloqueos y contenido eliminado |
 | Silenciar un canal | Conserva lectura y escritura, elimina sus avisos y mantiene los demás canales independientes |
 | Cambiar densidad y recargar | Conserva vista completa o compacta por cuenta en ese navegador, sin quitar datos ni acciones |
-| Personalizar el inicio | Reordena y oculta jornada, seguimiento, tendencias y noticias; permite restaurar la selección |
+| Ubicación del inicio | Jornada sobre la portada, seguimiento en la columna principal y noticias en la columna lateral; sin duplicarlos en un nuevo bloque |
 | Cambiar opciones de lectura | Texto ampliado y paleta azul/naranja; símbolos y etiquetas permiten entender resultados sin depender del color |
 | Consultar una barra del catálogo | Línea numérica dentro del gráfico, resultado y navegación con flechas; distingue empate y dato ausente |
 | Buscar desde la cabecera | Agrupa jugadores, equipos, partidos y publicaciones; flechas, Enter y Escape; publicaciones requieren sesión y respetan permisos |
