@@ -1,6 +1,7 @@
 import {markets,type Market} from './analytics';
 import {reportPath} from './report-context';
-export const homeViews={explore:'Jugadores',calendar:'Partidos',favorites:'Mi jornada',markets:'Estadísticas'} as const;
+import {navigationLabels} from './navigation-labels';
+export const homeViews={explore:navigationLabels.explore,calendar:navigationLabels.calendar,favorites:navigationLabels.favorites,markets:navigationLabels.markets} as const;
 export type HomeView=keyof typeof homeViews;
 export type RecentAnalysis={path:string;name:string;market:Market;summary:string;visitedAt:string};
 export type WorkspaceState={home:HomeView;recents:RecentAnalysis[]};

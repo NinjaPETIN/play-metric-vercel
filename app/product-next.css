@@ -389,3 +389,41 @@ html[data-theme] .app.editorial.statlane-next .catalog-selection>.research-panel
  body:has(.statlane-next .topbar input[role=combobox]:focus) [data-community-chat=closed]{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.statlane-next *,.statlane-next *::before,.statlane-next *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.catalog-active-filters{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:-6px 0 18px;padding:12px 0;border-bottom:1px solid var(--border)}
+.catalog-active-filters>span{font-size:12px;font-weight:600;color:var(--muted);flex:none}
+.catalog-active-filters>div{display:flex;flex:1;flex-wrap:wrap;gap:7px;min-width:0}
+.catalog-active-filters button{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;max-width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--brand-link);font-size:12px;text-align:left;line-height:1.5}
+.catalog-active-filters button>span{overflow-wrap:anywhere;min-width:0}
+.catalog-active-filters button>svg{flex:none}
+.catalog-active-filters .catalog-clear-filters{color:var(--muted);background:transparent}
+.catalog-history-context{font-size:12px;color:var(--muted);margin:10px 0}
+html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-average-cell{min-height:90px}
+html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-player strong{min-height:2.4em}
+html[data-theme] .app.editorial.statlane-next .catalog-player-cards.stat-cards-grid{align-items:stretch}
+html[data-theme] .app.editorial.statlane-next .stat-result-card{align-self:stretch}
+@supports(grid-template-rows:subgrid){
+ @media(min-width:761px){
+  html[data-theme] .app.editorial.statlane-next .stat-result-card{grid-row:span 4;grid-template-rows:subgrid;row-gap:16px}
+ }
+}
+.more-analysis-actions{position:relative;flex:none;align-self:start;margin-left:auto}
+.more-analysis-actions>summary{display:flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 15px;border:1px solid var(--border);border-radius:11px;background:var(--soft);color:var(--text);font-size:13px;list-style:none;cursor:pointer;white-space:nowrap}
+.more-analysis-actions>summary::-webkit-details-marker{display:none}
+.more-analysis-actions[open]>summary{border-color:var(--brand);color:var(--brand-link)}
+.more-analysis-actions[open]>summary>svg{transform:rotate(180deg)}
+.more-analysis-panel{position:absolute;top:calc(100% + 8px);right:0;z-index:44;display:grid;gap:10px;width:min(340px,calc(100vw - 56px));max-height:65dvh;overflow-y:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--panel);box-shadow:0 16px 40px #0003}
+.more-analysis-panel .button{width:100%;justify-content:flex-start;text-align:left;white-space:normal;min-height:46px;font-size:13px}
+.more-analysis-panel .game-reference-save{min-width:0;margin:0}
+.more-analysis-panel .game-reference-save>small{display:block;font-size:12px;line-height:1.6;margin-top:8px}
+.statlane-next .profile-analysis-head{align-items:flex-start}
+.statlane-next .analysis-selection-summary>div:first-child>strong{font-size:14px}
+@media(hover:hover){.catalog-active-filters button:hover,.more-analysis-actions>summary:hover{border-color:var(--brand);background:var(--soft)}}
+@media(max-width:760px){
+ .catalog-active-filters{gap:8px;margin-top:0}
+ .catalog-active-filters>span{flex-basis:100%}
+ .catalog-active-filters .catalog-clear-filters{margin-left:auto}
+ .more-analysis-panel{right:0}
+ html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-player strong{min-height:0}
+}
+
