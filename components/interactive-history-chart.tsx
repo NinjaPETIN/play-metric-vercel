@@ -1,20 +1,22 @@
 'use client';
-import { useState } from 'react';
+import {useChartSelection} from './local-continuity';
+import {selectionFingerprint} from '../lib/experience-continuity';
 import { markets, value, type Game, type Market } from '../lib/analytics';
 import { useReadingPreferences } from './reading-preferences';
 import type { TeamGame } from '../lib/nba-snapshot';
 const number = (n: number) => n.toLocaleString('es-AR', { maximumFractionDigits: 1 });
-export default function InteractiveHistoryChart({ games, market, line, side, teamGames = [], referenceKind = 'automatic', book,sharedMax }: {
+export default function InteractiveHistoryChart({ games, market, line, side, teamGames = [], referenceKind = 'automatic', book,sharedMax,selectionScope }: {
     games: Game[];
     market: Market;
     line: number;
     side: 'over' | 'under';
     teamGames?: TeamGame[];
     referenceKind?: 'automatic'|'custom'|'market';
-    book?:string;sharedMax?:number;
+    book?:string;sharedMax?:number;selectionScope?:string;
 }) {
     const { reduced } = useReadingPreferences();
-    const [selected, setSelected] = useState<string | null>(null);
+    const chartKey=selectionFingerprint(JSON.stringify([selectionScope,market,games.map(g=>[g.gameId??g.date,g.team,g.opponent,value(g,market)])]));
+    const [selected,setSelected]=useChartSelection(chartKey);
     const rows = [...games].filter(g => g.played && g.minutes > 0 && value(g, market) !== null).sort((a, b) => a.date.localeCompare(b.date));
     const max = sharedMax&&Number.isFinite(sharedMax)&&sharedMax>0?sharedMax:Math.max(1, line, ...rows.map(g => value(g, market)!)) * 1.15;
     const active = rows.find(g => (g.gameId ?? g.date) === selected);

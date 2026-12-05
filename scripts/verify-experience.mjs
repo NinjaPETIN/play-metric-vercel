@@ -24,7 +24,7 @@ try{
  assert.ok(styles.size,'Las páginas deben cargar sus estilos de producción.');
  await Promise.all([...styles].map(async path=>{const response=await request(path);assert.equal(response.status,200,'Estilos disponibles');assert.match(response.headers.get('content-type')??'',/text\/css/);}));
  for(const path of ['/comunidad','/perfil']){let response=await request(path);assert.ok([303,307,308].includes(response.status),path+' debe proteger la sesión');let location=response.headers.get('location')??'';if(path==='/perfil'){const destination=new URL(location,origin);assert.equal(destination.origin,origin);assert.equal(destination.pathname,'/comunidad');response=await request(destination.pathname+destination.search);assert.ok([303,307,308].includes(response.status));location=response.headers.get('location')??'';}assert.match(location,/\/login/);}
- for(const path of ['/api/community?view=search&search=NBA','/api/community?view=chat-status&channel=general&after=0'])assert.equal((await request(path)).status,401,'Las consultas de comunidad requieren sesión');
+ for(const path of ['/api/community?view=search&search=NBA','/api/community?view=chat-status&channel=general&after=0','/api/account/presentation'])assert.equal((await request(path)).status,401,'Las consultas de comunidad requieren sesión');
  const icon=await request('/favicon.svg');assert.equal(icon.status,200);assert.match(await icon.text(),/<svg/);
  console.log('✓ Estilos, acceso a comunidad y recursos de navegación');
 }catch(error){console.error(log);throw error;}finally{server.kill();await Promise.race([once(server,'exit'),new Promise(resolve=>setTimeout(resolve,5000))]);}

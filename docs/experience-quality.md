@@ -26,5 +26,11 @@ Antes de publicar cambios de interfaz, revisar en escritorio y en un ancho móvi
 | Enfocar un control detrás del chat | En escritorio minimiza el chat para dejar visible el control, sin robar el foco |
 | Escribir con teclado móvil | El chat adapta su altura al viewport visible y mantiene el campo y enviar alcanzables |
 | Revisar una muestra vacía | Mensaje breve, causa y una acción principal; datos ausentes se distinguen de cero y carga de error |
+| Volver de una ficha o partido | Recupera filtros y posición; el gráfico conserva el partido seleccionado para esa cuenta y muestra; abrir en otra pestaña no congela el desplazamiento de la original |
+| Quitar una estadística o limpiar filtros del catálogo | Aviso con Deshacer; restaura la selección anterior; los errores de guardado revierten el cambio optimista |
+| Escribir y cerrar un formulario social | Recupera borrador por cuenta, canal o publicación durante siete días en el mismo dispositivo; enviar limpia solo el texto enviado, descartar lo elimina; si no se puede guardar, lo informa |
+| Pedir ayuda de una métrica | Explica línea, muestra o frecuencia con un ejemplo; Escape cierra la ayuda; el cruce defensivo conserva su desglose real |
+| Igualar una comparación | Período común y cantidad igual son independientes; solo se cuentan datos válidos, nunca se completan valores ausentes con cero |
+| Sincronizar opciones visuales | Densidad, texto y paleta viajan con la cuenta; una actualización parcial no pisa los demás campos; cambios pendientes sobreviven desconexión y recarga cuando el navegador permite guardarlos |
 
 Revisar ambos temas, navegación con teclado, foco visible y movimiento reducido. Las capturas o cuentas de prueba no se incorporan a producción. La prueba HTTP no sustituye la revisión visual responsive.

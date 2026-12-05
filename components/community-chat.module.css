@@ -23,3 +23,12 @@
  .icon {min-width:44px;min-height:44px;}
 }
 @media(prefers-reduced-motion:reduce) {.composer textarea {transition:none;}}
+.composer :global(.draft-feedback) {margin-top:4px;gap:3px 8px;font-size:10px;}
+.composer :global(.draft-feedback)>button {display:inline;min-height:32px;border:0;box-shadow:none;background:transparent;color:var(--brand-link,#a4a4ff);padding:3px 0;font-size:10px;}
+@container community-dock (max-height:420px) {
+ .compact .context,.compact .muteChannel {display:none;}
+ .compact .channels {padding-block:6px;}
+ .compact .composer {padding-block:6px;}
+ .compact .composer textarea {min-height:44px;max-height:70px;}
+ .compact .composer :global(.draft-feedback)>span {max-width:24ch;}
+}
