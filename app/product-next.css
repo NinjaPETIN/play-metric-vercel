@@ -420,10 +420,10 @@ html[data-theme] .app.editorial.statlane-next .stat-result-card{align-self:stret
 .statlane-next .analysis-selection-summary>div:first-child>strong{font-size:14px}
 @media(hover:hover){.catalog-active-filters button:hover,.more-analysis-actions>summary:hover{border-color:var(--brand);background:var(--soft)}}
 @media(max-width:760px){
- .catalog-active-filters{gap:8px;margin-top:0}
- .catalog-active-filters>span{flex-basis:100%}
- .catalog-active-filters .catalog-clear-filters{margin-left:auto}
+ .catalog-active-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:0}
+ .catalog-active-filters>span{grid-column:1;grid-row:1;align-self:center}
+ .catalog-active-filters>div{grid-column:1/-1;grid-row:2}
+ .catalog-active-filters .catalog-clear-filters{grid-column:2;grid-row:1;margin-left:0}
  .more-analysis-panel{right:0}
  html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-player strong{min-height:0}
 }
-
