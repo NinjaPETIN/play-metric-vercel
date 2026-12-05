@@ -386,6 +386,6 @@ html[data-theme] .app.editorial.statlane-next .catalog-selection>.research-panel
  .statlane-next .live-score-dock .dock-games{scroll-snap-type:x proximity}
  .statlane-next .live-score-dock .dock-games>a{scroll-snap-align:start}
  .statlane-next:has(input:focus,textarea:focus) .live-score-dock{visibility:hidden;pointer-events:none}
- body:has(.statlane-next .sl-search-input:focus) [data-community-chat=closed]{visibility:hidden}
+ body:has(.statlane-next .topbar input[role=combobox]:focus) [data-community-chat=closed]{visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){.statlane-next *,.statlane-next *::before,.statlane-next *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
