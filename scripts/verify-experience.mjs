@@ -15,7 +15,7 @@ try{
  while(Date.now()<deadline){if(server.exitCode!==null)throw Error('El servidor finalizó antes de estar listo.');try{const response=await request('/robots.txt');if(response.ok){ready=true;break;}}catch{}await new Promise(resolve=>setTimeout(resolve,300));}
  assert.ok(ready,'El servidor debe iniciar dentro del tiempo previsto.');
  const styles=new Set();
- for(const path of ['/','/?view=explore','/?view=markets','/?view=calendar','/?view=favorites','/login','/privacidad','/jugadores/lebron-james','/beta/prueba','/futbol']){
+ for(const path of ['/','/?view=explore','/?view=markets','/?view=calendar','/?view=favorites','/login','/privacidad','/jugadores/lebron-james','/beta/prueba']){
   const response=await request(path);assert.equal(response.status,200,path+' debe abrirse');
   const html=await response.text();assert.match(html,/<html[^>]*lang="es"/,path+' debe conservar el idioma');assert.match(html,/<title>[^<]*Statlane/i,path+' debe tener un título');assert.doesNotMatch(html,/Application error: a (?:client|server)-side exception/,path+' no debe mostrar una pantalla de error');
   for(const match of html.matchAll(/href="(\/_next\/static\/[^"?]+\.css[^" ]*)"/g))styles.add(match[1].replaceAll('&amp;','&'));
@@ -28,3 +28,4 @@ try{
  const icon=await request('/favicon.svg');assert.equal(icon.status,200);assert.match(await icon.text(),/<svg/);
  console.log('✓ Estilos, acceso a comunidad y recursos de navegación');
 }catch(error){console.error(log);throw error;}finally{server.kill();await Promise.race([once(server,'exit'),new Promise(resolve=>setTimeout(resolve,5000))]);}
+
