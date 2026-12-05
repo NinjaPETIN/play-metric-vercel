@@ -27,3 +27,6 @@ No se cambia la suscripción necesaria para comparar jugadores, no se gastan con
 
 Validación local: 208 pruebas aprobadas, ESLint sin advertencias, TypeScript y compilación de producción correctos. La prueba HTTP comprobó portada, laboratorio, jornada, inicio de sesión, privacidad y ficha de ejemplo; también verificó estilos disponibles y acceso protegido a comunidad y preferencias. La revisión visual local incluyó portada y navegación en PC y celular, cierre con Escape y devolución del foco.
 
+
+La revisión del sitio publicado comprobó la ficha de ejemplo con una línea de 20,5 y cinco partidos, su actualización en gráfico y resumen, el menú móvil, el catálogo inicial de seis jugadores y el cambio entre seguimiento y contexto del calendario. No había una sesión iniciada disponible para verificar visualmente los formularios privados de comunidad y perfil; sus controles de acceso se verificaron mediante las pruebas existentes y la prueba HTTP.
+

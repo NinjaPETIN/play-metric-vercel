@@ -246,3 +246,9 @@ html[data-theme] .app.editorial.statlane-next.editorial-home .catalog-secondary 
 
 .edition-cover>img{max-width:none}@media(max-width:760px){.edition-cover{min-height:420px}.edition-cover>img{left:-65%;right:auto;bottom:-16%;width:230%;height:120%}.edition-cover>div{flex-direction:column;align-items:flex-start}.edition-cover h2{max-width:16ch}}
 
+
+html[data-theme] .app.editorial.statlane-next .calendar-match-card{padding:14px}
+.statlane-next .calendar-match-score>span{flex-direction:row;text-align:left}.statlane-next .calendar-match-score>span>b{min-height:0}.statlane-next .calendar-card-actions{grid-template-columns:minmax(0,1fr)}
+
+html[data-theme] .app.editorial.statlane-next.calendar-workspace .reference-season{display:none}@media(max-width:760px){html[data-theme] .app.editorial.statlane-next.calendar-workspace .topbar>.sl-global-search{grid-column:1/-1}}
+
