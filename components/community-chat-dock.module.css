@@ -14,3 +14,6 @@
  .panel>header small {display:none;}
 }
 .panel {container-type:size;container-name:community-dock;}
+:global(body:has(.live-score-dock)) .launcher {right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:66;width:44px;height:44px;min-height:44px;padding:0;}
+:global(body:has(.live-score-dock.is-collapsed)) .launcher {bottom:calc(6px + env(safe-area-inset-bottom));}
+:global(body:has(.live-score-dock.is-collapsed)) .root[data-community-chat=closed] {--dock-space:calc(56px + env(safe-area-inset-bottom));}

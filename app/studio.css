@@ -142,3 +142,10 @@ body:has(.presentation-root[data-palette=accessible]){--chart-hit:#62baff;--char
 .draft-feedback {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding-block:6px;color:var(--muted);font-size:11px;line-height:1.6;}
 .draft-feedback button {min-height:32px;border:0;background:transparent;color:var(--brand-link,#9da7ff);padding:4px 0;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer;}
 .draft-feedback button:focus-visible {outline:2px solid var(--control-ring,#9da7ff);outline-offset:3px;}
+/* The closed chat launcher occupies its own slot in the existing score dock. */
+body:has([data-community-chat=closed]) .live-score-dock {padding-right:76px;}
+body:has([data-community-chat=closed]) .live-score-dock.is-collapsed {height:calc(56px + env(safe-area-inset-bottom));}
+body:has([data-community-chat=closed]) .app.has-live-dock:has(.live-score-dock.is-collapsed) {--dock-space:calc(56px + env(safe-area-inset-bottom));}
+body:has([data-community-chat=closed]) .live-score-dock .dock-toggle {width:44px;height:44px;min-height:44px;bottom:calc(18px + env(safe-area-inset-bottom));}
+body:has([data-community-chat=closed]) .live-score-dock.is-collapsed .dock-toggle {bottom:calc(6px + env(safe-area-inset-bottom));}
+html:has([data-community-chat=closed]):has(.live-score-dock.is-collapsed) {scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom));}
