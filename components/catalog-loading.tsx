@@ -1,0 +1,3 @@
+export default function CatalogLoading(){
+ return <section className="loading-state catalog-loading" aria-busy="true" aria-label="Cargando estadísticas"><span className="sr-only" role="status">Preparando jugadores y estadísticas…</span><div className="catalog-loading-grid" aria-hidden="true">{Array.from({length:6},(_,i)=><div className="catalog-loading-card" key={i}><div className="catalog-loading-identity"><div className="skeleton"/><div><div className="skeleton"/><div className="skeleton"/><div className="skeleton"/></div></div><div className="skeleton catalog-loading-chart"/><div className="skeleton catalog-loading-average"/></div>)}</div></section>;
+}

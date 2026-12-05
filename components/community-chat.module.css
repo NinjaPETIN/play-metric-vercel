@@ -8,6 +8,8 @@
 .empty>strong {font-size:14px;color:var(--text);font-weight:600;line-height:1.5;}
 .empty>p {max-width:32ch;margin:0;font-size:12px;line-height:1.8;}
 .log {scroll-padding-block:16px;}
+.chat :is(button,a,textarea){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:700px){.chat .composer textarea,.dialog textarea{font-size:16px}.channels button,.compact .channels button{min-height:44px}.chat .muteChannel{min-height:44px}.message .icon{min-width:44px;min-height:44px}}
 .message p {line-height:1.8;}
 .message header time {font-variant-numeric:tabular-nums;}
 .composer textarea {transition:border-color .15s ease;line-height:1.6;}

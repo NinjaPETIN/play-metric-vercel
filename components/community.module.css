@@ -69,6 +69,29 @@
 .welcome p {font-size:14px;line-height:1.8;margin:16px 0;}
 .primary {border-radius:10px;min-height:46px;font-size:14px;}
 .dialog {font-size:15px;border-radius:18px;}
+.imageHelp{font-size:12px!important;color:var(--muted);line-height:1.6!important;margin-top:-8px!important}
+.saveState{display:block;color:var(--text);font-size:12px;line-height:1.5;margin-bottom:5px}
+.app button,.app a,.dialog button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.app :is(button,a),.dialog :is(button,input,select,textarea){transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.app :is(button,a,input,select,textarea,summary):focus-visible,.dialog :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--brand-link,var(--social-accent));outline-offset:3px}
+.app .iconButton,.dialog .iconButton,.app .optionsButton{min-width:44px;min-height:44px;border-radius:11px}
+.app .postActions button{min-height:44px;padding:8px;border-radius:10px}
+.app .postActions button[aria-pressed=true]{background:var(--soft);color:var(--brand-link,var(--social-accent))}
+.app .postHeader time{font-variant-numeric:tabular-nums}
+.app .postContent>p{overflow-wrap:anywhere;text-wrap:pretty}
+.app .profileTabs>button,.app .feedTabs>button{min-height:50px;line-height:1.4}
+.app .profileCounts button{min-height:44px;text-align:left}
+.app .avatar,.dialog .editorAvatar{overflow:hidden;isolation:isolate}
+.app .avatar img,.dialog .editorAvatar img{display:block;width:100%;height:100%;object-fit:cover}
+.dialog .editorIdentity>span{min-width:0;overflow-wrap:anywhere}
+.dialog .imageControls{gap:12px}
+.dialog .editForm :is(input,textarea,select){border-radius:10px;line-height:1.5}
+.dialog .editForm :is(input,textarea,select):disabled{opacity:.65;cursor:not-allowed}
+.dialog .editorFooter{gap:14px;align-items:center;border-top:1px solid var(--border);padding-top:14px}
+.dialog .editorFooter>.primary{flex:none}
+@media(hover:hover){.app .postActions button:hover{background:var(--soft);color:var(--text)}}
+@media(max-width:700px){.dialog .editorFooter{flex-wrap:wrap}.dialog .editorFooter>div{flex:1;min-width:150px}.dialog .editorFooter>.primary{min-height:46px}.app .postActions{gap:4px;flex-wrap:wrap}.app .postActions button{font-size:12px}.dialog .imageControls .outline{min-height:44px}.dialog .specialtyPicker label{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.app *,.dialog *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .dialog input,.dialog select,.dialog textarea {font-size:15px;min-height:44px;}
 @media(max-width:1250px){.app{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr) 280px;gap:0 26px}.sidebar{grid-template-columns:auto minmax(0,1fr) 44px;gap:18px}.publishButton{grid-column:1;grid-row:2;justify-self:start}.sidebar>.me{grid-column:3;grid-row:1}.sidebar nav{grid-column:2;grid-row:1}.sidebar nav button{padding-inline:10px}.sidebar nav button>span{display:none}.sidebar .publishButton{display:none}}
 @media(max-width:900px){.app{grid-template-columns:minmax(0,1fr);width:calc(100% - 32px);padding-bottom:82px}.sidebar{position:sticky;top:0;grid-template-columns:minmax(0,1fr) 44px;min-height:72px;padding:14px 0;gap:12px}.brand{grid-column:1;grid-row:1;font-size:23px}.sidebar>.me{grid-column:2;grid-row:1}.sidebar nav{grid-column:1/-1;grid-row:2;gap:6px}.sidebar nav button{padding:9px 12px;min-width:44px}.sidebar nav button>span{display:inline;font-size:12px}.sidebar nav button svg{width:17px}.main{grid-column:1;grid-row:2;padding-top:22px}.rightbar{display:none}.top{padding-bottom:22px}.top h1{font-size:30px}.post{padding:22px 0}.postContent>p{font-size:15px}.postHeader{gap:5px 8px}.mobileBrand{display:none}.mobileNav{display:none}.dialog input,.dialog select,.dialog textarea{font-size:16px}}

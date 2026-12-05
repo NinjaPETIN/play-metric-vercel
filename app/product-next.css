@@ -330,3 +330,62 @@ html[data-theme] .app.editorial.statlane-next .catalog-table-heading>span{font-s
 html[data-theme] .app.editorial.statlane-next .catalog-table>.research-panel:not([open]){padding:0 18px;margin:16px 0;min-height:0}
 html[data-theme] .app.editorial.statlane-next .catalog-table>.research-panel>summary{padding:16px 0;min-height:56px}
 @media(min-width:761px){html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-trend svg{height:160px}}
+
+/* Finish controls and reading states without changing the workspace composition. */
+.statlane-next :is(button,a,input,select,textarea,summary){-webkit-tap-highlight-color:transparent}
+.statlane-next :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid var(--control-ring);outline-offset:3px}
+.statlane-next :is(button,a,input,select,textarea,summary){scroll-margin-block:130px 110px}
+.statlane-next :is(.button,.icon,.catalog-details-toggle,.market-arrow,.segmented button,.market-nav button,.product-navigation a){transition:background-color .16s ease,border-color .16s ease,color .16s ease;touch-action:manipulation}
+.statlane-next :is(.button,.icon,.market-arrow){border-radius:11px}
+.statlane-next :is(.button,.icon):disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.statlane-next .icon{min-width:44px;min-height:44px}
+.statlane-next .segmented{padding:4px;gap:3px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.statlane-next .segmented button{min-height:40px;border:1px solid transparent;border-radius:8px;color:var(--muted);font-size:12px}
+.statlane-next .segmented button[aria-pressed=true],.statlane-next .segmented button.selected{background:var(--soft);border-color:var(--border);color:var(--brand-link);font-weight:600}
+.statlane-next :is(input,select,textarea){accent-color:var(--brand-action)}
+.statlane-next :is(input,select,textarea):disabled{opacity:.65;cursor:not-allowed}
+.statlane-next .filter-panel label{gap:8px;line-height:1.5}
+.statlane-next .filter-panel :is(input[type=number],select){border-radius:10px;min-height:46px;padding:10px 12px}
+.statlane-next .error-banner{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:16px 18px;border:1px solid var(--border);border-left:3px solid var(--chart-miss);border-radius:12px;background:var(--panel);color:var(--text);font-size:14px}
+.statlane-next .error-banner>span{flex:1;min-width:160px}
+.statlane-next .error-banner small{display:block;color:var(--muted);margin-top:4px}
+.statlane-next .error-banner button{min-height:44px;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--brand-link);font-weight:600}
+.statlane-next :is(.read-update-status,.saved-read-status){padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--muted);font-size:13px;line-height:1.6}
+.statlane-next .dataset-meta{min-height:28px;line-height:1.6;gap:8px 20px}
+.statlane-next .catalog-secondary-content[hidden]{display:none!important}
+.statlane-next .catalog-details-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;color:var(--muted);border-radius:8px}
+.statlane-next .catalog-details-toggle[aria-expanded=true]{color:var(--brand-link)}
+.statlane-next .sl-trend-readout{overflow-wrap:anywhere}
+.statlane-next .catalog-trend [role=button]:focus-visible{outline:none}
+.statlane-next .catalog-trend [role=button]:focus-visible .sl-trend-hit{stroke:var(--control-ring);stroke-width:2}
+html[data-theme] .app.editorial.statlane-next .catalog-selection>.research-panel:not([open]){padding:0 18px;min-height:0;margin:16px 0}
+html[data-theme] .app.editorial.statlane-next .catalog-selection>.research-panel>summary{padding:16px 0;min-height:56px}
+.catalog-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.catalog-loading-card{padding:20px;border:1px solid var(--border);border-radius:18px;background:var(--panel)}
+.catalog-loading-identity{display:flex;gap:14px;align-items:center;margin-bottom:20px}
+.catalog-loading-identity>.skeleton{width:76px;height:96px;flex:none;border-radius:12px}
+.catalog-loading-identity>div:last-child{flex:1;min-width:0;display:grid;gap:12px}
+.catalog-loading-identity>div:last-child>.skeleton{width:85%;height:17px;border-radius:5px}
+.catalog-loading-identity>div:last-child>.skeleton:last-child{width:65%}
+.catalog-loading-chart{height:160px;border-radius:10px;margin-bottom:20px}
+.catalog-loading-average{height:48px;width:50%;border-radius:8px}
+@media(min-width:1400px){.editorial-home .catalog-loading-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1900px){.statlane-next .catalog-loading-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(hover:hover){.statlane-next :is(.button.subtle,.icon,.catalog-details-toggle):not(:disabled):hover{background:var(--soft);border-color:var(--brand)}.statlane-next .stat-result-card:focus-within{border-color:var(--brand)}}
+@media(max-width:760px){
+ .statlane-next :is(input[type=text],input[type=search],input[type=number],select,textarea){font-size:16px}
+ .statlane-next .segmented button{min-height:44px}
+ .statlane-next .filter-actions{gap:10px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+ .statlane-next .filter-actions .button{flex:1;min-width:100px}
+ .statlane-next .filter-panel{padding-bottom:12px}
+ .statlane-next .catalog-photo{align-self:flex-start}
+ .catalog-loading-grid{grid-template-columns:minmax(0,1fr);gap:16px}
+ .catalog-loading-card{padding:18px}
+ .catalog-loading-chart{height:128px}
+ .catalog-loading-identity>.skeleton{width:62px;height:82px}
+ .statlane-next .live-score-dock .dock-games{scroll-snap-type:x proximity}
+ .statlane-next .live-score-dock .dock-games>a{scroll-snap-align:start}
+ .statlane-next:has(input:focus,textarea:focus) .live-score-dock{visibility:hidden;pointer-events:none}
+ body:has(.statlane-next .sl-search-input:focus) [data-community-chat=closed]{visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){.statlane-next *,.statlane-next *::before,.statlane-next *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
