@@ -1,92 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowRight, BarChart3, Radio, Users} from 'lucide-react';
+import {ChartNoAxesCombined,Users,Radio} from 'lucide-react';
 import AnnouncementBar from './announcement-bar';
 import {activeAnnouncements} from './announcements';
 import LandingGames from './landing-games';
 import styles from './public-landing.module.css';
-
-const explore = '/?view=explore';
-const calendar = '/?view=calendar';
-const news = explore + '#news-context';
-
-const features = [
-  {title: 'Jugadores y tendencias', text: 'Explorá el rendimiento reciente y el historial de cada jugador.', href: explore, icon: BarChart3},
-  {title: 'Partidos en vivo', text: 'Seguí el marcador, las jugadas y las estadísticas del partido.', href: calendar, icon: Radio},
-  {title: 'Comparar jugadores', text: 'Poné dos jugadores lado a lado con Statlane Pro.', href: '/planes', icon: Users},
-];
-
-const exampleGames = [28, 22, 31, 27, 20, 26, 23, 21, 29, 32];
-const exampleLine = 24.5;
-const chartY = (points: number) => 196 - (points - 12) * 7.5;
-
-export default function PublicLanding() {
-  return (
-    <div className={styles.page}>
-      <AnnouncementBar items={activeAnnouncements()} />
-      <header className={styles.header}>
-        <div className={styles.nav}>
-          <Link href="/" className={styles.brand}>
-            <Image src="/statlane-mark.svg" width={25} height={27} alt="" /> STATLANE
-          </Link>
-          <nav aria-label="Navegación de la portada">
-            <a href={explore}>Jugadores</a>
-            <a href={calendar}>Partidos</a>
-            <a href={news}>Noticias</a>
-          </nav>
-          <a className={styles.secondary} href="/login?return_to=%2F%3Fview%3Dexplore">Ingresar</a>
-        </div>
-      </header>
-      <main>
-        <section className={styles.hero}>
-          <div className={styles.heroInner}>
-            <div>
-              <h1>La NBA, en números y en contexto</h1>
-              <p>Explorá estadísticas, compará jugadores y seguí cada partido.</p>
-              <div className={styles.actions}>
-                <a className={styles.primary} href={explore}>Explorar jugadores</a>
-                <a className={styles.secondary} href={calendar}>Ver partidos</a>
-              </div>
-            </div>
-            <figure className={styles.example}>
-              <figcaption><strong>Puntos por partido</strong><small>Ejemplo ilustrativo</small></figcaption>
-              <p>Últimos 10 · Línea 24,5 PTS</p>
-              <svg className={styles.chart} viewBox="0 0 560 220" role="img"
-                aria-label={`Puntos en los últimos diez partidos: ${exampleGames.join(', ')}. Línea 24,5 puntos.`}>
-                {[12, 16, 20, 24, 28, 32, 36].map(value => <g key={value} className={styles.chartGrid}>
-                  <line x1="34" x2="547" y1={chartY(value)} y2={chartY(value)}/>
-                  <text x="27" y={chartY(value) + 4} textAnchor="end">{value}</text>
-                </g>)}
-                {exampleGames.map((points, index) => {
-                  const x = 44 + index * 46;
-                  return <g key={index}>
-                    <rect x={x} y={chartY(points)} width="36" height={196 - chartY(points)} rx="2" fill={points > exampleLine ? '#2ed2ae' : '#f47a83'}/>
-                    <text x={x + 18} y={chartY(points) - 6} textAnchor="middle">{points},0</text>
-                    <text x={x + 18} y="215" textAnchor="middle">{index + 1}</text>
-                  </g>;
-                })}
-                <line x1="34" x2="547" y1={chartY(exampleLine)} y2={chartY(exampleLine)} stroke="#e3ddff" strokeDasharray="6 5"/>
-                <g className={styles.chartThreshold}>
-                  <rect x="466" y={chartY(exampleLine) - 12} width="88" height="24" rx="5"/>
-                  <text x="510" y={chartY(exampleLine) + 4} textAnchor="middle">Línea 24,5</text>
-                </g>
-              </svg>
-            </figure>
-          </div>
-        </section>
-        <LandingGames />
-        <section className={styles.features} aria-label="Herramientas de Statlane">
-          <div className={styles.cards}>
-            {features.map(({title, text, href, icon: Icon}) => (
-              <a key={title} href={href}>
-                <Icon size={27} aria-hidden="true" />
-                <div><h3>{title}</h3><p>{text}</p></div>
-                <ArrowRight size={20} aria-hidden="true" />
-              </a>
-            ))}
-          </div>
-        </section>
-      </main>
-    </div>
-  );
-}
+const example=[28,22,31,27,20,26,23,21,29,32];
+const tools=[{title:'Tu laboratorio',text:'Una línea, una muestra y todos los detalles para construir tu lectura.',href:'/?view=markets',icon:ChartNoAxesCombined},{title:'El partido, completo',text:'Marcadores, estadísticas y jugadas en el mismo recorrido.',href:'/?view=calendar',icon:Radio},{title:'Otra mirada suma',text:'Compartí análisis y conversá con la comunidad.',href:'/comunidad',icon:Users}];
+export default function PublicLanding(){return <div className={styles.page}>
+ <header className={styles.header}><div className={styles.nav}><Link className={styles.brand} href="/"><Image src="/statlane-mark.svg" alt="" width={30} height={32}/>STATLANE</Link><nav aria-label="Navegación de la portada"><Link href="/?view=explore">Jugadores</Link><Link href="/?view=markets">Laboratorio</Link><Link href="/?view=calendar">Jornada</Link><Link href="/comunidad">Comunidad</Link></nav><Link className={styles.secondary} href="/login?return_to=%2F%3Fview%3Dexplore">Ingresar</Link></div></header>
+ <main><section className={styles.editorial}><div className={styles.edition}><span>NBA · ESTADÍSTICAS EN CONTEXTO</span><span>Tu propia lectura del juego</span></div><h1>Cada número cuenta <em>una historia.</em></h1>
+ <div className={styles.spread}><div className={styles.cover}><span className={styles.coverLetters} aria-hidden="true">NBA</span><Image src="https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png" width={1040} height={760} sizes="(max-width:760px) 100vw, 62vw" loading="eager" alt="Shai Gilgeous-Alexander"/><div className={styles.coverCaption}><div><small>EL PULSO DE LA NBA</small><h2>Mirar el juego.<br/>Entender los detalles.</h2></div><Link className={styles.primary} href="/?view=explore">Explorar jugadores</Link></div></div>
+ <div className={styles.stories}><section><span className={styles.kicker}>MÁS ALLÁ DEL PROMEDIO</span><h2>Una cifra.<br/>Muchas noches.</h2><p>La distribución muestra lo habitual y lo excepcional. Revisá cada partido, además del promedio.</p><svg viewBox="0 0 400 110" role="img" aria-label="Ejemplo ilustrativo de diez resultados, de 20 a 32 puntos"><line x1="20" y1="70" x2="380" y2="70" stroke="currentColor" opacity=".25"/>{example.map((n,i)=><circle key={i} cx={20+(n-16)/20*360} cy={i%2?50:36} r="5" fill="currentColor"/>)}{[20,25,30,35].map(n=><text key={n} x={20+(n-16)/20*360} y="100" textAnchor="middle">{n}</text>)}</svg><small className={styles.caption}>Ejemplo de lectura · puntos por partido</small><Link href="/?view=markets">Abrir el laboratorio</Link></section>
+ <section><span className={styles.kicker}>LA JORNADA CONTINÚA</span><h2>Del dato a la conversación.</h2><p>Seguí los partidos y contrastá tu mirada con otras personas. Tus estadísticas y tu comunidad, conectadas.</p><Link href="/comunidad">Conocer la comunidad</Link></section></div></div></section>
+ <LandingGames/>
+ <section className={styles.features} aria-label="Herramientas de Statlane"><header><span className={styles.kicker}>UN ESPACIO PARA CADA LECTURA</span><h2>Elegí cómo entrar al juego.</h2></header><div className={styles.cards}>{tools.map(({title,text,href,icon:Icon})=><Link href={href} key={title}><Icon size={26}/><h3>{title}</h3><p>{text}</p><span>Abrir {title.toLowerCase()}</span></Link>)}</div></section>
+ <section className={styles.questions}><h2>Antes de empezar</h2><details><summary>¿Puedo explorar sin una cuenta?</summary><p>Podés recorrer jugadores y partidos, y probar una ficha de ejemplo. Ingresá para guardar tu seguimiento y participar en la comunidad.</p><Link href="/jugadores/lebron-james">Probar la ficha de ejemplo</Link></details><details><summary>¿Qué significa cumplir una línea?</summary><p>La frecuencia compara resultados del historial con una referencia. Podés ajustar línea, dirección y muestra. El historial describe lo que pasó; no garantiza el próximo resultado.</p></details><details><summary>¿Qué incluye la comparación de jugadores?</summary><p>Con Statlane Pro podés comparar jugadores con la misma línea, revisar sus distribuciones e igualar el período y la cantidad de partidos.</p><Link href="/planes">Ver planes</Link></details></section>
+ </main><AnnouncementBar items={activeAnnouncements()}/><footer className={styles.footer}><Link href="/">STATLANE</Link><span>Estadísticas · Contexto · Comunidad</span><Link href="/privacidad">Privacidad</Link></footer>
+ </div>;}

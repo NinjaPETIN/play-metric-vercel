@@ -14,12 +14,12 @@ import type {Competition} from '../lib/competitions';
 const number=(n:number|null|undefined)=>n==null?'—':n.toLocaleString('es-AR',{maximumFractionDigits:1});
 function Rate({stat}:{stat?:CatalogWindow}){return <span className={'catalog-rate '+(stat?.rate==null?'':stat.rate>=.6?'positive':stat.rate<.4?'negative':'neutral')} title={stat?`${stat.n} partidos en la muestra`:undefined}>{stat?.rate==null?'—':Math.round(stat.rate*100)+'%'}<small>{stat?.n?stat.n+' PJ':''}</small>{!!stat?.n&&stat.n<10&&<small className="small-sample" title={`Un partido cambia la frecuencia aproximadamente ${Math.round(100/stat.n)} puntos porcentuales`}>Muestra pequeña</small>}</span>;}
 type Settings={sort:string;minGames:number;minRate:number;minLine:number;maxLine:number;side:'over'|'under';venue:string;opponent:string;minMinutes:number};
-export default function CollectionCatalog({players,favorites,following,market,windowSize,settings,onMinimumGames,onClearFilters,onRetry,onOpen,favorite,competition='regular',season}:{competition?:Competition;season?:number;players:Player[];favorites:string[];following:boolean;market:Market|'all';windowSize:number;settings:Settings;onMinimumGames:()=>void;onClearFilters:()=>void;onRetry:()=>void;onOpen:(p:Player,m:Market)=>void;favorite:(p:Player,m:Market)=>ReactNode}){
+export default function CollectionCatalog({players,favorites,following,market,windowSize,settings,onMinimumGames,onClearFilters,onRetry,onOpen,favorite,competition='regular',season,initialLimit=50}:{initialLimit?:number;competition?:Competition;season?:number;players:Player[];favorites:string[];following:boolean;market:Market|'all';windowSize:number;settings:Settings;onMinimumGames:()=>void;onClearFilters:()=>void;onRetry:()=>void;onOpen:(p:Player,m:Market)=>void;favorite:(p:Player,m:Market)=>ReactNode}){
  const {reduced}=useReadingPreferences();
  const selection=reduced?{...settings,sort:'name',minRate:0,minLine:0,maxLine:Infinity}:settings;
- const [limit,setLimit]=useState(50);
- const limitKey='statlane:catalog-size:'+JSON.stringify([competition,season,market,windowSize,following,settings]);
- useEffect(()=>{let active=true;queueMicrotask(()=>{if(!active)return;try{const saved=Number(sessionStorage.getItem(limitKey));setLimit(Number.isInteger(saved)&&saved>=50&&saved<=1000?saved:50);}catch{setLimit(50);}});return()=>{active=false;};},[limitKey]);
+ const [limit,setLimit]=useState(initialLimit);
+ const limitKey='statlane:catalog-size:'+JSON.stringify([competition,season,market,windowSize,following,settings,initialLimit]);
+ useEffect(()=>{let active=true;queueMicrotask(()=>{if(!active)return;try{const saved=Number(sessionStorage.getItem(limitKey));setLimit(Number.isInteger(saved)&&saved>=initialLimit&&saved<=1000?saved:initialLimit);}catch{setLimit(initialLimit);}});return()=>{active=false;};},[limitKey,initialLimit]);
  function more(){const next=Math.min(1000,limit+50);setLimit(next);try{sessionStorage.setItem(limitKey,String(next));}catch{}}
  const available=catalogRows(players,market,{...selection,minGames:1});
  const maxGames=Math.max(0,...available.map(r=>r.a.n));

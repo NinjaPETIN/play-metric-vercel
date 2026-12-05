@@ -35,7 +35,7 @@ export default function LandingGames() {
       game.live?.state === 'live' && !game.live.stale)).slice(0, 3);
 
   return <section className={styles.jornada} aria-labelledby="landing-jornada">
-    <header><h2 id="landing-jornada">Jornada NBA</h2><Link href="/?view=calendar">Ver jornada →</Link></header>
+    <header><h2 id="landing-jornada">Jornada NBA</h2><Link href="/?view=calendar">Ver jornada</Link></header>
     {games.length ? <div className={styles.games}>{games.map(game => {
       const status = game.status === 2 ? 'En vivo' : game.status === 3 ? 'Final' : 'Por jugar';
       const detail = game.status === 2 && game.live && !game.live.stale ? game.live.detail :
