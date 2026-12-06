@@ -8,4 +8,4 @@ export function analysisTabPath(raw:string){
 export function readAnalysisTabs(raw:string|null,now=Date.now()):AnalysisTab[]{
  try{if(!raw||raw.length>100000)return [];const rows=JSON.parse(raw);if(!Array.isArray(rows))return [];const seen=new Set<string>();return rows.slice(-8).flatMap(row=>{if(!row||typeof row.id!=='string'||!/^\d{1,10}$/.test(row.id)||seen.has(row.id)||typeof row.name!=='string'||!row.name.trim()||row.name.length>100||typeof row.market!=='string'||!Object.hasOwn(markets,row.market)||typeof row.path!=='string'||!Number.isFinite(row.at)||row.at>now+60000||now-row.at>7*86400000)return [];const path=analysisTabPath(row.path);if(!path||new URL(path,'https://statlane.invalid').searchParams.get('stat')!==row.market)return [];seen.add(row.id);return [{id:row.id,name:row.name,market:row.market as Market,path,at:row.at}];});}catch{return [];}
 }
-export function rememberAnalysisTab(tabs:AnalysisTab[],tab:AnalysisTab){return [...tabs.filter(row=>row.id!==tab.id),tab].slice(-8);}
+export function rememberAnalysisTab(tabs:AnalysisTab[],tab:AnalysisTab){return tabs.some(row=>row.id===tab.id)?tabs.map(row=>row.id===tab.id?tab:row):[...tabs,tab].slice(-8);}
