@@ -1,16 +1,24 @@
 import {LIVE_CACHE_MS,LIVE_LEASE_MS} from './live-refresh';
 import {database} from './database-env';
-import {boxFeed,normalizeLiveBoxscore,type BoxData} from './live-boxscore';
+import {boxFeed,boxDataSchema,normalizeLiveBoxscore,type BoxData} from './live-boxscore';
 import type {LiveGame} from './live-scores';
 import {linkLiveCalendar} from './live-scores';
 import {readLiveScores} from './live-scores-store';
 import type {Calendar} from './nba-snapshot';
 export async function readRecentNbaBoxscore(id:string,calendar:Calendar|null){
- const match=calendar?.games.find(g=>g.id===id);
- if(!match||Math.abs(Date.parse(match.startsAt??match.date)-Date.now())>48*3600000)return null;
- const feed=await readLiveScores(),game=linkLiveCalendar(feed.games,calendar).find(g=>g.nbaId===id);
- return game?readLiveBoxscore(game):null;
+ const match=calendar?.games.find(g=>g.id===id);if(!match)return null;
+ // A verified final is historical data, not a live reading that should disappear.
+ const stored=async()=>{
+  const row=await database.prepare("select payload from provider_cache where key like 'pm:box:v1:%' and json_extract(payload,'$.data.game.nbaId')=? order by json_extract(payload,'$.fetchedAt') desc limit 1").bind(id).first<{payload:string}>();
+  if(!row)return null;const saved=JSON.parse(row.payload) as Saved,parsed=boxDataSchema.safeParse(saved.data);
+  if(!parsed.success||parsed.data.game.state!=='final'||parsed.data.game.nbaId!==id||parsed.data.game.home!==match.home||parsed.data.game.away!==match.away||!saved.fetchedAt||!Number.isFinite(Date.parse(saved.fetchedAt)))return null;
+  return boxFeed({...saved,data:parsed.data,failed:true});
+ };
+ if(Math.abs(Date.parse(match.startsAt??match.date)-Date.now())>48*3600000)return stored();
+ const feed=await readLiveScores().catch(()=>null),game=linkLiveCalendar(feed?.games??[],calendar).find(g=>g.nbaId===id);
+ return game?readLiveBoxscore(game):stored();
 }
+
 type Saved={data:BoxData|null;fetchedAt:string|null;checkedAt:string|null;failed:boolean};
 export async function readLiveBoxscore(game:LiveGame){
  const key='pm:box:v1:'+game.id,lease=key+':lease';

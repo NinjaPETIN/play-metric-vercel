@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState} from 'react';
+import {useEffect,useState,type ReactNode} from 'react';
 import {Flag,ArrowRightLeft,CircleX,Pause} from 'lucide-react';
 import {boxFeedSchema,type BoxFeed,type BoxData} from '../lib/live-boxscore';
 import type {ScheduledGame} from './calendar-panel';
@@ -30,7 +30,8 @@ const fields=['points','rebounds','assists','fieldGoals','threes','freeThrows','
 const headings=['PTS','REB','AST','TC','3P','TL','FAL','MIN','ROB','BLQ','PÉR','+/−'];
 const compactFields=['points','rebounds','assists','minutes','fouls'] as const;
 type StatField=typeof fields[number];
-export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlayers,onCompare,identities=[]}:{identities?:Array<{id:string;name:string}>;match:ScheduledGame;initialFeed?:BoxFeed|null;onHistorical?:()=>void;onPlayers?:()=>void;onCompare?:(id:string)=>void}){
+export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlayers,onCompare,identities=[],historicalFallback}:{historicalFallback?:ReactNode;identities?:Array<{id:string;name:string}>;match:ScheduledGame;initialFeed?:BoxFeed|null;onHistorical?:()=>void;onPlayers?:()=>void;onCompare?:(id:string)=>void}){
+ const [retry,setRetry]=useState(0);
  const [selectedPlayer,setSelectedPlayer]=useState<string|null>(null);
  const [focusedPlay,setFocusedPlay]=useState<string|null>(null);
  const [period,setPeriod]=useState<number|null>(null);
@@ -48,13 +49,13 @@ export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlay
   }
   const first=setTimeout(()=>void update(),0),timer=setInterval(()=>void update(),LIVE_POLL_MS),resume=()=>{if(document.visibilityState==='visible')void update();};document.addEventListener('visibilitychange',resume);
   return()=>{active=false;controller?.abort();clearTimeout(first);clearInterval(timer);document.removeEventListener('visibilitychange',resume);};
- },[match.id]);
- const age=feed?.fetchedAt?now-Date.parse(feed.fetchedAt):Infinity,data=age>=-5000&&age<300000&&feed?.data?.game.nbaId===match.id?feed.data:null,stale=failed||feed?.status!=='ready'||age>90000;
+ },[match.id,retry]);
+ const age=feed?.fetchedAt?now-Date.parse(feed.fetchedAt):Infinity,data=age>=-5000&&(age<300000||feed?.data?.game.state==='final')&&feed?.data?.game.nbaId===match.id?feed.data:null,stale=failed||feed?.status!=='ready'||age>90000;
  const pending=match.status===1&&!liveStarted&&!data;
  const navigation=pending?<div className="segmented live-tracking-tabs" aria-label="Seguimiento del partido"><button className="selected" aria-pressed="true">Previa</button><button disabled title="Disponibles cuando comience el partido">Estad&iacute;sticas</button><button disabled title="Disponibles cuando comience el partido">Jugadas</button></div>:<div className="segmented live-tracking-tabs" aria-label="Seguimiento del partido">{([['summary','Resumen'],['stats','Estadísticas'],['plays','Jugadas'],['following','Mis jugadores'],['preview','Previa']] as const).map(([id,label])=><button key={id} className={section===id?'selected':''} aria-pressed={section===id} onClick={()=>setSection(id)}>{label}</button>)}</div>;
  const tracker=<ExplorerLineTracker match={match} identities={identities} live={{data,stale,fetchedAt:feed?.fetchedAt??null}}/>;
  if(section==='preview'||match.status===1&&!liveStarted&&!data)return <section className="live-boxscore prematch-workspace">{navigation}{tracker}<MatchPreview match={match} pending={match.status===1&&!liveStarted&&!data} onHistorical={onHistorical} onPlayers={onPlayers}/></section>;
- if(!data)return <>{navigation}{tracker}<section className="card live-box-empty" aria-label="Estadísticas del partido en vivo"><h2>Estadísticas del partido</h2><p role="status">{!feed&&!failed?'Consultando las estadísticas de ambos equipos…':'Las estadísticas de este partido todavía no están disponibles.'}</p></section></>;
+ if(!data)return <section className="live-boxscore" aria-label="Estadísticas del partido">{navigation}{tracker}<section className="card live-box-empty"><h2>{match.status===3?'Resumen del partido':'Estadísticas del partido'}</h2>{match.status===3&&<p><strong>{match.away} {match.awayScore??'—'} – {match.homeScore??'—'} {match.home}</strong> · Final</p>}<p role="status">{!feed&&!failed?'Consultando las estadísticas de ambos equipos…':match.status===3?'El resultado está confirmado. No pudimos cargar las estadísticas individuales y las jugadas.':'Las estadísticas de este partido todavía no están disponibles.'}</p><div className="match-preview-actions"><button type="button" className="button subtle" onClick={()=>setRetry(n=>n+1)}>Actualizar estadísticas</button>{match.status===3&&!historicalFallback&&onHistorical&&<button type="button" className="button subtle" onClick={onHistorical}>Ver resumen histórico</button>}</div></section>{match.status===3&&historicalFallback}</section>;
  const game=data.game;
  const tablePeriod=section==='stats'?period:null;
  const tableTeams=tablePeriod===null?data.teams:data.teams.map(team=>({...team,players:team.players.map(p=>({...p,...periodStats(data.context?.plays??[],p,tablePeriod,team.code),minutes:null,steals:null,blocks:null,turnovers:null,fouls:null,plusMinus:null}))}));

@@ -1,8 +1,9 @@
+import type {Calendar} from '../lib/nba-snapshot';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {normalizeLiveBoxscore,boxFeed} from '../lib/live-boxscore';
 import {normalizeLiveScores,type LiveGame} from '../lib/live-scores';
-import {readLiveBoxscore} from '../lib/live-boxscore-store';
+import {readLiveBoxscore,readRecentNbaBoxscore} from '../lib/live-boxscore-store';
 import {courtKnown,playerGroups} from '../lib/boxscore-display';
 import {database,databaseClient} from '../lib/database-env';
 process.env.TURSO_DATABASE_URL='file::memory:';
@@ -27,6 +28,13 @@ test('old player statistics expire and failures never refresh the data timestamp
  const {raw,game}=fixture(),now=Date.now(),saved={data:normalizeLiveBoxscore(raw,game),checkedAt:new Date(now).toISOString(),fetchedAt:new Date(now-10000).toISOString(),failed:false};
  assert.equal(boxFeed(saved,now).status,'ready');assert.equal(boxFeed({...saved,failed:true},now).status,'stale');assert.equal(boxFeed({...saved,fetchedAt:new Date(now-300001).toISOString()},now).data,null);
 });
+test('verified final statistics survive an unavailable refresh without keeping expired live statistics',()=>{
+ const {raw,game}=fixture(),now=Date.now();raw.header.competitions[0].status.type={name:'STATUS_FINAL',state:'post',completed:true};const final=normalizeLiveBoxscore(raw,game);
+ const saved={data:final,checkedAt:new Date(now).toISOString(),fetchedAt:new Date(now-86400000).toISOString(),failed:true};
+ const feed=boxFeed(saved,now);assert.equal(feed.status,'stale');assert.deepEqual(feed.data,final);assert.equal(feed.data?.game.state,'final');assert.equal(feed.fetchedAt,saved.fetchedAt);
+ assert.equal(boxFeed({...saved,data:{...final,game:{...final.game,state:'live'}}},now).data,null);
+});
+
 test('final summaries without a clock complete the live-to-final transition; live summaries still require timing',()=>{
  const {raw,game}=fixture();
  const finalRaw={...raw,header:{...raw.header,competitions:[{...raw.header.competitions[0],status:{type:{name:'STATUS_FINAL',state:'post',completed:true}}}]}};
@@ -65,5 +73,11 @@ test('per-game persistent leases share reads; failed refreshes preserve verified
   const ready=await readLiveBoxscore(game);assert.equal(ready.data?.teams[0].players.length,6);
   await database.prepare('update provider_cache set payload=? where key=?').bind(JSON.stringify({data:ready.data,fetchedAt:ready.fetchedAt,checkedAt:'2000-01-01T00:00:00.000Z',failed:false}),'pm:box:v1:'+game.id).run();await database.prepare('update provider_cache set expires_at=? where key=?').bind('2000-01-01T00:00:00.000Z','pm:box:v1:'+game.id+':lease').run();
   globalThis.fetch=async()=>{calls++;return new Response('Failed',{status:503});};const failed=await readLiveBoxscore(game);assert.equal(failed.status,'stale');assert.equal(failed.fetchedAt,ready.fetchedAt);assert.deepEqual(failed.data,ready.data);await readLiveBoxscore(game);assert.equal(calls,2);
+  const archivedAt=new Date(Date.now()-3*86400000).toISOString(),archived={...ready.data!,game:{...ready.data!.game,state:'final' as const,startsAt:archivedAt}};
+  await database.prepare('update provider_cache set payload=? where key=?').bind(JSON.stringify({data:archived,fetchedAt:archivedAt,checkedAt:archivedAt,failed:false}),'pm:box:v1:'+game.id).run();
+  const calendar={games:[{id:game.nbaId,home:game.home,away:game.away,startsAt:archivedAt,date:archivedAt.slice(0,10)}]} as Calendar;
+  const recovered=await readRecentNbaBoxscore(game.nbaId!,calendar);assert.equal(recovered?.data?.game.state,'final');assert.equal(recovered?.data?.teams[0].players.length,6);assert.equal(calls,2);
+  assert.equal(await readRecentNbaBoxscore('0022609999',calendar),null);
+
  }finally{globalThis.fetch=original;databaseClient().close();}
 });

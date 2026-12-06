@@ -42,6 +42,6 @@ export function normalizeLiveBoxscore(raw:unknown,expected:LiveGame,now=Date.now
  return boxDataSchema.parse({game,teams,context:normalizeLiveContext(raw,game.away,game.home)});
 }
 export function boxFeed(saved:{data:BoxData|null;fetchedAt:string|null;checkedAt:string|null;failed:boolean},now=Date.now()):BoxFeed{
- const age=saved.fetchedAt?now-Date.parse(saved.fetchedAt):Infinity,usable=!!saved.data&&age>=-5000&&age<300000;
+ const age=saved.fetchedAt?now-Date.parse(saved.fetchedAt):Infinity,usable=!!saved.data&&age>=-5000&&(saved.data?.game.state==='final'||age<300000);
  return {provider:'ESPN',status:usable?(saved.failed||age>90000?'stale':'ready'):saved.checkedAt?'unavailable':'pending',fetchedAt:saved.fetchedAt,data:usable?saved.data:null};
 }
