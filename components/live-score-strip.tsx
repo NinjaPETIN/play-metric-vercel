@@ -21,7 +21,7 @@ export default function LiveScoreStrip({children}:{children:ReactNode}){
      const label=`${g.awayName} contra ${g.homeName}, ${g.homeScore!==null?`${g.awayScore} a ${g.homeScore}, `:''}${g.detail}${stale?', lectura atrasada':''}`;
      const body=<><span><TeamLogo team={g.away} size={28}/><b>{g.away}</b></span><span className="arena-match-state"><strong>{g.homeScore!==null?`${g.awayScore} – ${g.homeScore}`:new Date(g.startsAt).toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})}</strong><small>{g.state==='live'&&!stale&&<i aria-hidden="true"/>}{g.state==='scheduled'?'ARG':g.detail}</small></span><span><TeamLogo team={g.home} size={28}/><b>{g.home}</b></span></>;
      const cls='arena-match'+(g.state==='live'?' arena-match-live':'');
-     return g.nbaId?<Link className={cls} key={g.id} href={'/partidos/'+g.nbaId} aria-label={label}>{body}</Link>:<div className={cls} key={g.id} aria-label={label}>{body}</div>;
+     return g.nbaId?<Link className={cls} key={g.id} href={'/partidos/'+g.nbaId+'?matchTab=live'} aria-label={label}>{body}</Link>:<div className={cls} key={g.id} aria-label={label}>{body}</div>;
     })}
    </div>
    <Link className="arena-calendar-link" href="/?view=calendar">Ver calendario<ChevronRight size={15}/></Link>
@@ -29,3 +29,4 @@ export default function LiveScoreStrip({children}:{children:ReactNode}){
   
  </>;
 }
+

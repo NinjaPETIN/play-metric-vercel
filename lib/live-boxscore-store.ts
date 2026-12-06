@@ -27,5 +27,5 @@ export async function readLiveBoxscore(game:LiveGame){
    await database.prepare('update provider_cache set expires_at=? where key=? and expires_at=?').bind(new Date(Math.max(Date.now(),Date.parse(at)+LIVE_CACHE_MS)).toISOString(),lease,leaseUntil).run();
   }
  }
- return boxFeed(saved);
+ return boxFeed({...saved,data:saved.data?{...saved.data,game:{...saved.data.game,nbaId:game.nbaId}}:null});
 }

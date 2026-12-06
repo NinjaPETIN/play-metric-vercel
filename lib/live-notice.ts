@@ -5,7 +5,7 @@ export function freshLiveNoticeFeed(feed:LiveFeed|null,now:number,failed=false):
  return !failed&&feed?.status==='ready'&&age>=-5000&&age<=90000;
 }
 export function readLiveNoticeSeen(raw:string|null):string[]{
- try{const ids:unknown=JSON.parse(raw??'[]');return Array.isArray(ids)?[...new Set(ids.filter((id):id is string=>typeof id==='string'&&/^\d{10}$/.test(id)))].slice(-64):[];}catch{return [];}
+ try{const ids:unknown=JSON.parse(raw??'[]');return Array.isArray(ids)?[...new Set(ids.filter((id):id is string=>typeof id==='string'&&/^(?:\d{10}|espn-\d{1,12})$/.test(id)))].slice(-64):[];}catch{return [];}
 }
 export function nextLiveNotice(tracker:LiveNoticeTracker,feed:LiveFeed|null,now:number,failed=false){
  if(!freshLiveNoticeFeed(feed,now,failed))return {tracker,games:[] as LiveGame[],started:false};

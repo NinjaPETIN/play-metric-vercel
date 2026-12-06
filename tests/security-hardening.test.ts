@@ -8,7 +8,7 @@ import {proxy} from '../proxy';
 import {publicLiveRead} from '../lib/live-refresh';
 process.env.TURSO_DATABASE_URL='file::memory:';
 test('only public live GET reads bypass session refresh and retain the same CSP',async()=>{
- assert.equal(publicLiveRead('/api/nba/live','GET'),true);assert.equal(publicLiveRead('/api/nba/live/0022600023','GET'),true);
+ assert.equal(publicLiveRead('/api/nba/live','GET'),true);assert.equal(publicLiveRead('/api/nba/live/espn-401909453','GET'),true);assert.equal(publicLiveRead('/api/nba/live/espn-admin','GET'),false);assert.equal(publicLiveRead('/api/nba/live/0022600023','GET'),true);
  for(const path of ['/api/account/usage','/api/nba/live/admin','/api/nba/liveevil','/api/nba/live/../../account','/api/v1/players/2544'])assert.equal(publicLiveRead(path,'GET'),false);
  assert.equal(publicLiveRead('/api/nba/live','POST'),false);
  const savedUrl=process.env.NEXT_PUBLIC_SUPABASE_URL,savedKey=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;

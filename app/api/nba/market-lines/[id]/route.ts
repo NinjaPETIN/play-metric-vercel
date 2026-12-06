@@ -5,7 +5,7 @@ import type {Calendar} from '../../../../../lib/nba-snapshot';
 
 export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}){
  const {id}=await params;
- if(!/^\d{10}$/.test(id))return Response.json({error:'Partido no válido.'},{status:400});
+ if(!/^(?:\d{10}|espn-\d{1,12})$/.test(id))return Response.json({error:'Partido no válido.'},{status:400});
  try{
   const calendar=await cachedNbaRead<Calendar|null>('calendar',loadCalendar);
   const game=calendar?.games.find(game=>game.id===id);

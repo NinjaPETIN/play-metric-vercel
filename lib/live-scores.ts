@@ -4,7 +4,7 @@ const codes=new Set(['ATL','BOS','BKN','CHA','CHI','CLE','DAL','DEN','DET','GSW'
 const aliases:Record<string,string>={NY:'NYK',GS:'GSW',SA:'SAS',NO:'NOP',UTAH:'UTA',WSH:'WAS'};
 const competitor=z.object({homeAway:z.enum(['home','away']),score:z.string().regex(/^\d{1,3}$/),team:z.object({abbreviation:z.string(),displayName:z.string().min(1).max(80)})});
 const input=z.object({leagues:z.array(z.object({abbreviation:z.string()})).min(1),events:z.array(z.object({id:z.string().regex(/^\d{1,12}$/),date:z.preprocess(v=>typeof v==='string'?v.replace(/T(\d{2}:\d{2})(Z|[+-]\d{2}:\d{2})$/,'T$1:00$2'):v,z.string().datetime({offset:true})),status:z.object({period:z.number().int().min(0).max(20),displayClock:z.string().max(20),type:z.object({name:z.string().max(60),state:z.enum(['pre','in','post']),completed:z.boolean()})}),competitions:z.array(z.object({competitors:z.array(competitor).length(2)})).length(1)})).max(25)});
-export const liveGameSchema=z.object({id:z.string().regex(/^\d{1,12}$/),nbaId:z.string().regex(/^\d{10}$/).nullable(),startsAt:z.string().datetime({offset:true}),home:z.string(),away:z.string(),homeName:z.string(),awayName:z.string(),homeScore:z.number().int().min(0).max(300).nullable(),awayScore:z.number().int().min(0).max(300).nullable(),period:z.number().int().min(0).max(20),clock:z.string().max(20),state:z.enum(['scheduled','live','final','postponed','canceled','delayed']),detail:z.string().max(60)});
+export const liveGameSchema=z.object({id:z.string().regex(/^\d{1,12}$/),nbaId:z.string().regex(/^(?:\d{10}|espn-\d{1,12})$/).nullable(),startsAt:z.string().datetime({offset:true}),home:z.string(),away:z.string(),homeName:z.string(),awayName:z.string(),homeScore:z.number().int().min(0).max(300).nullable(),awayScore:z.number().int().min(0).max(300).nullable(),period:z.number().int().min(0).max(20),clock:z.string().max(20),state:z.enum(['scheduled','live','final','postponed','canceled','delayed']),detail:z.string().max(60)});
 export type LiveGame=z.infer<typeof liveGameSchema>;
 export const liveFeedSchema=z.object({provider:z.literal('ESPN'),status:z.enum(['ready','stale','unavailable','pending']),fetchedAt:z.string().datetime().nullable(),checkedAt:z.string().datetime().nullable(),games:z.array(liveGameSchema).max(25)});
 export type LiveFeed=z.infer<typeof liveFeedSchema>;
@@ -25,8 +25,10 @@ export function normalizeLiveScores(raw:unknown,now=Date.now()):LiveGame[]{
   return liveGameSchema.parse({id:e.id,nbaId:null,startsAt:new Date(e.date).toISOString(),home,away,homeName:h.team.displayName,awayName:a.team.displayName,homeScore:score?Number(h.score):null,awayScore:score?Number(a.score):null,period:s.period,clock:s.displayClock,state,detail});
  }).sort((a,b)=>a.startsAt.localeCompare(b.startsAt));
 }
+// Legacy nbaId is an internal route key. Missing imports use an explicit ESPN
+// namespace, never an invented NBA identifier or a match from another date.
 export function linkLiveCalendar(games:LiveGame[],calendar:Calendar|null){
- return games.map(g=>{const day=new Date(g.startsAt).toLocaleDateString('en-CA',{timeZone:'America/New_York'});const matches=calendar?.games.filter(c=>c.home===g.home&&c.away===g.away&&c.date===day)??[];return {...g,nbaId:matches.length===1?matches[0].id:null};});
+ return games.map(g=>{const day=new Date(g.startsAt).toLocaleDateString('en-CA',{timeZone:'America/New_York'});const matches=calendar?.games.filter(c=>!c.id.startsWith('espn-')&&c.home===g.home&&c.away===g.away&&c.date===day)??[];return {...g,nbaId:matches.length===1?matches[0].id:'espn-'+g.id};});
 }
 export function liveFeed(saved:{games:LiveGame[];fetchedAt:string|null;checkedAt:string|null;failed:boolean},now=Date.now()):LiveFeed{
  const age=saved.fetchedAt?now-Date.parse(saved.fetchedAt):Infinity;

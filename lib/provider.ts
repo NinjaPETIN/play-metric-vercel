@@ -1,3 +1,5 @@
+import {bridgeLiveCalendar} from './live-calendar-bridge';
+import {readLiveScores} from './live-scores-store';
 import {applyRoster,rosterFreshness,type Roster} from './roster';
 import {loadRoster} from './roster-store';
 import {rankLeague} from './league-context';
@@ -33,7 +35,7 @@ export async function loadDashboard(season?:number,competition:Competition='regu
  dashboardCache.set(competition+':'+selected+(catalog?':catalog':''),{prefix:meta.prefix,profileVersion,value:result});if(dashboardCache.size>6)dashboardCache.delete(dashboardCache.keys().next().value!);return result;
 }
 
-export async function loadCalendar(){const [record]=await getDb().select().from(providerCache).where(eq(providerCache.key,'nba_calendar'));return record?JSON.parse(record.payload):null;}
+export async function loadCalendar(){const [record]=await getDb().select().from(providerCache).where(eq(providerCache.key,'nba_calendar'));const calendar=record?JSON.parse(record.payload):null;const feed=await readLiveScores().catch(()=>null);return bridgeLiveCalendar(calendar,feed?.games??[]);}
 
 function buildDashboard(records:{key:string;payload:string;traitsPayload?:string|null}[],meta:{prefix:string;fetchedAt:string;teamGames?:TeamGame[];source?:string},selected:number,seasons:number[],competition:Competition,profiles:Record<string,PlayerProfile>={},withContext=true,roster:Roster|null=null,includeMissing=false){
  const players:Player[]=records.map(r=>{const p=JSON.parse(r.payload) as Snapshot['players'][number];const sums=Object.fromEntries(marketKeys.map(m=>[m,{sum:0,n:0}])) as Record<Market,{sum:number;n:number}>;for(const g of p.games){if(!g.played||g.minutes<=0)continue;for(const m of marketKeys){const v=value(g,m);if(v!==null){sums[m].sum+=v;sums[m].n++;}}}const lines=Object.fromEntries(Object.entries(sums).map(([m,{sum,n}])=>[m,Math.max(.5,Math.round(n?sum/n:0)-.5)])) as Record<Market,number>;return {id:String(p.id),name:p.name,team:p.team??'—',position:profiles[String(p.id)]?.position??'',profile:profiles[String(p.id)]??null,traits:r.traitsPayload?JSON.parse(r.traitsPayload):null,color:['#91b9ed','#c7f464','#d7a6f8','#ee9a55'][p.id%4],base:[0,0,0,0],lines,games:p.games};});

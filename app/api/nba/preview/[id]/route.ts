@@ -7,7 +7,7 @@ export const maxDuration=30;
 export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){
  const {id}=await params,headers={'Cache-Control':'private, no-store'};
  const query=new URL(req.url).searchParams,venue=query.get('venue')??'all';
- if(!/^\d{10}$/.test(id)||![...query.keys()].every(k=>k==='venue')||query.getAll('venue').length>1||!['all','split'].includes(venue))return Response.json({error:'Partido no válido.'},{status:400,headers});
+ if(!/^(?:\d{10}|espn-\d{1,12})$/.test(id)||![...query.keys()].every(k=>k==='venue')||query.getAll('venue').length>1||!['all','split'].includes(venue))return Response.json({error:'Partido no válido.'},{status:400,headers});
  try{
   const calendar=await cachedNbaRead<Calendar|null>('calendar',loadCalendar),match=calendar?.games.find(g=>g.id===id);
   if(!calendar||!match)return Response.json({error:'Partido no encontrado.'},{status:404,headers});

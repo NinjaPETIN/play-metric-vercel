@@ -11,7 +11,7 @@ export const maxDuration=30;
 const headers = {'Cache-Control':'public, max-age=0, s-maxage=60'};
 export async function GET(_request:Request,{params}:{params:Promise<{id:string}>}) {
   const {id}=await params;
-  if (!/^\d{10}$/.test(id)) return Response.json({error:'Partido no válido.'},{status:400});
+  if (!/^(?:\d{10}|espn-\d{1,12})$/.test(id)) return Response.json({error:'Partido no válido.'},{status:400});
   try {
     const data = await cachedNbaRead('match-availability:'+id,async()=>{
       const calendar = await cachedNbaRead<Calendar|null>('calendar',loadCalendar);

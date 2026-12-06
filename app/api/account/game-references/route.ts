@@ -65,7 +65,7 @@ export async function POST(request: Request) {
   const { playerId, team, market, line, side, matchId, snapshot } = await accountJson(request,16384);
   if (typeof playerId !== 'string' || !/^\d{1,12}$/.test(playerId) || typeof team !== 'string' || !Object.hasOwn(teamNames, team) ||
       typeof market !== 'string' || !Object.hasOwn(markets, market) || typeof line !== 'number' || !Number.isFinite(line) || line < 0 || line > 200 ||
-      (side !== 'over' && side !== 'under') || (matchId !== undefined && (typeof matchId !== 'string' || !/^\d{10}$/.test(matchId)))) {
+      (side !== 'over' && side !== 'under') || (matchId !== undefined && (typeof matchId !== 'string' || !/^(?:\d{10}|espn-\d{1,12})$/.test(matchId)))) {
    throw new PlanError(400, 'Referencia no válida.');
   }
   await accountRequestBudget(user.userId,'references');
@@ -109,7 +109,7 @@ export async function DELETE(request: Request) {
   const user = await getChatGPTUser();
   if (!user) throw new PlanError(401, 'Iniciá sesión para administrar tus referencias.');
   const { matchId, playerId, market } = await accountJson(request);
-  if (typeof matchId !== 'string' || !/^\d{10}$/.test(matchId) || typeof playerId !== 'string' || !/^\d{1,12}$/.test(playerId) ||
+  if (typeof matchId !== 'string' || !/^(?:\d{10}|espn-\d{1,12})$/.test(matchId) || typeof playerId !== 'string' || !/^\d{1,12}$/.test(playerId) ||
       typeof market !== 'string' || !Object.hasOwn(markets, market)) throw new PlanError(400, 'Referencia no válida.');
   await accountRequestBudget(user.userId,'references');
   await database.prepare("delete from provider_cache where key=? and json_extract(payload,'$.startsAt')<=?").bind(
@@ -122,7 +122,7 @@ export async function PATCH(request:Request){
  try{
   const user=await getChatGPTUser();if(!user)throw new PlanError(401,'Iniciá sesión para editar tu nota.');
   const {matchId,playerId,market,note}=await accountJson(request);
-  if(typeof matchId!=='string'||!/^\d{10}$/.test(matchId)||typeof playerId!=='string'||!/^\d{1,12}$/.test(playerId)||typeof market!=='string'||!Object.hasOwn(markets,market)||typeof note!=='string'||note.length>1500)throw new PlanError(400,'Nota no válida.');
+  if(typeof matchId!=='string'||!/^(?:\d{10}|espn-\d{1,12})$/.test(matchId)||typeof playerId!=='string'||!/^\d{1,12}$/.test(playerId)||typeof market!=='string'||!Object.hasOwn(markets,market)||typeof note!=='string'||note.length>1500)throw new PlanError(400,'Nota no válida.');
   await accountRequestBudget(user.userId,'references');
   const updated=await saveFrozenNote(user.userId,matchId,playerId,market,note);
   if(!updated)throw new PlanError(404,'No encontramos este análisis.');

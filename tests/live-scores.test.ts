@@ -20,8 +20,8 @@ test('live scores preserve actual scores, period and clock; future games have no
 test('live links require one exact calendar match and respect the New York game date across UTC midnight',()=>{
  const g={...normalizeLiveScores(raw())[0],startsAt:'2026-10-31T02:00:00Z'};
  const calendar={games:[{id:'0022600001',date:'2026-10-30',home:'GSW',away:'NYK'}]} as Calendar;
- assert.equal(linkLiveCalendar([g],calendar)[0].nbaId,'0022600001');assert.equal(linkLiveCalendar([g],null)[0].nbaId,null);
- assert.equal(linkLiveCalendar([g],{...calendar,games:[...calendar.games,...calendar.games]})[0].nbaId,null);
+ assert.equal(linkLiveCalendar([g],calendar)[0].nbaId,'0022600001');assert.equal(linkLiveCalendar([g],null)[0].nbaId,'espn-'+g.id);
+ assert.equal(linkLiveCalendar([g],{...calendar,games:[...calendar.games,...calendar.games]})[0].nbaId,'espn-'+g.id);
 });
 test('failed or old readings are never presented as current and expire after five minutes',()=>{
  const now=Date.now(),saved={games:normalizeLiveScores(raw()),checkedAt:new Date(now).toISOString(),fetchedAt:new Date(now-30000).toISOString(),failed:false};

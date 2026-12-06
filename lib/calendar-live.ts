@@ -1,3 +1,4 @@
+import {bridgeLiveCalendar} from './live-calendar-bridge';
 import type {Calendar} from './nba-snapshot';
 import type {LiveFeed,LiveGame} from './live-scores';
 
@@ -10,7 +11,7 @@ export function calendarWithLive(calendar:Calendar|null,feed:LiveFeed|null,now:n
  const age=feed?.fetchedAt?now-Date.parse(feed.fetchedAt):Infinity;
  if(!feed?.fetchedAt||!['ready','stale'].includes(feed.status)||age< -5000||age>=300000)return calendar?.games??[];
  const stale=failed||feed.status!=='ready'||age>90000;
- return (calendar?.games??[]).map(g=>{
+ return (bridgeLiveCalendar(calendar,feed.games,now)?.games??[]).map(g=>{
   const matches=feed.games.filter(l=>l.nbaId===g.id&&l.home===g.home&&l.away===g.away&&
    new Date(l.startsAt).toLocaleDateString('en-CA',{timeZone:'America/New_York'})===g.date&&
    Math.abs(Date.parse(l.startsAt)-now)<=48*3600000);
