@@ -428,3 +428,4 @@ html[data-theme] .app.editorial.statlane-next .stat-result-card{align-self:stret
  html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-player strong{min-height:0}
 }
 
+@media(max-width:480px){.statlane-next .calendar-games{grid-template-columns:minmax(0,1fr);}}
