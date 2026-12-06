@@ -1,14 +1,18 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
+import {Clock3} from 'lucide-react';
+import Portrait from './match-player-portrait';
+import TeamLogo from './team-logo';
 import type {BoxData} from '../lib/live-boxscore';
-import {courtShot,playbackFrame,type CourtSelection,type CourtPlay} from '../lib/court-playback';
+import {courtShot,courtPlayLabel,playbackFrame,type CourtSelection,type CourtPlay} from '../lib/court-playback';
 import {recentCourt} from '../lib/recent-court';
 import RecentCourtGraphic from './recent-court-graphic';
 import styles from './court-playback.module.css';
 export default function CourtPlayback({data,selection,onSelect,onPlayer}:{data:BoxData;selection:CourtSelection|null;onSelect:(p:CourtPlay|null)=>void;onPlayer:(id:string)=>void}){
  const [athlete,setAthlete]=useState('all'),[period,setPeriod]=useState('all'),[limit,setLimit]=useState(40),[expanded,setExpanded]=useState(false);
  const dialog=useRef<HTMLDialogElement>(null),expandButton=useRef<HTMLButtonElement>(null);
+ const players=new Map(data.teams.flatMap(t=>t.players.map(person=>[person.id,{person,team:t.code}] as const)));
  const all=data.context?.plays??[],frame=playbackFrame(all,selection),active=frame.action;
  const filtered=all.filter(p=>(athlete==='all'||p.athleteId===athlete)&&(period==='all'||p.period===Number(period)));
  const frameIds=new Set(frame.plays.map(p=>p.id));
@@ -27,6 +31,11 @@ export default function CourtPlayback({data,selection,onSelect,onPlayer}:{data:B
  <div className={styles.transport}><button type="button" disabled={index<=0} onClick={()=>onSelect(filtered[index-1])}>← Anterior</button><span>{active?`C${active.period} · ${active.clock}`:'Sin jugadas'}</span><button type="button" disabled={index<0||index>=filtered.length-1} onClick={()=>onSelect(filtered[index+1])}>Siguiente →</button></div>
  <p className={styles.summary}>{shots.filter(s=>s.made).length}/{shots.length} tiros convertidos{shots.length?' · '+Math.round(shots.filter(s=>s.made).length/shots.length*100)+'%':''} · {located.length} con ubicación. Verde: convertido; rojo: fallado. Tiros libres incluidos en el conteo.{selection?' Hasta la jugada seleccionada.':''}</p>
  {selection&&<p className={styles.note} role="status">La selección se mantiene mientras se actualiza el partido.{frame.missing?' Esta jugada se conserva desde tu selección.':''}</p>}
- </div><div className={styles.history}><h4>Historial de jugadas <small>{filtered.length}</small></h4><ol>{filtered.slice(-limit).reverse().map(p=>{const s=courtShot(p);return <li key={p.id}><button type="button" aria-pressed={selection?.id===p.id} onClick={()=>onSelect(p)}><time>C{p.period} · {p.clock}</time><span>{s&&<b className={s.made?styles.made:styles.missed}>{s.made?'+'+s.value:'×'}</b>}{p.text}</span><small>{p.awayScore}–{p.homeScore}</small></button></li>;})}</ol>{!filtered.length&&<p>No hay jugadas con estos filtros.</p>}{filtered.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+80)}>Mostrar jugadas anteriores</button>}</div></div></div>;
+ </div><div className={styles.history}><h4>Historial de jugadas <small>{filtered.length}</small></h4><ol aria-label="Historial de jugadas del partido">{filtered.slice(-limit).reverse().map(p=>{const shot=courtShot(p),actor=p.athleteId?players.get(p.athleteId):undefined,label=courtPlayLabel(p),team=actor?.team??p.team;return <li key={p.id}><button className={styles.historyRow} type="button" aria-label={`C${p.period}, ${p.clock}. ${actor?.person.name?actor.person.name+'. ':''}${label}. ${p.text}. Marcador ${p.awayScore} a ${p.homeScore}`} aria-pressed={selection?.id===p.id} onClick={()=>onSelect(p)}>
+ <time className={styles.playTime}><b>{p.clock}</b><span>{p.period<=4?'C'+p.period:'TE'+(p.period-4)}</span></time>
+ <span className={styles.avatar}>{actor?<Portrait person={actor.person}/>:team?<TeamLogo team={team} size={36}/>:<Clock3 size={22} aria-hidden="true"/>}{actor&&team&&<span className={styles.teamBadge}><TeamLogo team={team} size={16}/></span>}</span>
+ <span className={styles.playDetails}><span className={styles.playHeading}><strong>{actor?.person.name??label}</strong>{shot&&<b className={shot.made?styles.made:styles.missed}>{shot.made?'+'+shot.value:'Fallado'}</b>}</span>{actor&&<span className={styles.playType}>{label}{team?' · '+team:''}</span>}<span className={styles.playDescription}>{p.text}</span></span>
+ <span className={styles.playScore} aria-label={'Marcador '+data.game.away+' '+p.awayScore+', '+data.game.home+' '+p.homeScore}><b>{p.awayScore}–{p.homeScore}</b><small>Marcador</small></span>
+ </button></li>;})}</ol>{!filtered.length&&<p>No hay jugadas con estos filtros.</p>}{filtered.length>limit&&<button type="button" onClick={()=>setLimit(n=>n+80)}>Mostrar jugadas anteriores</button>}</div></div></div>;
  return <section aria-label="Reproducción de jugadas" className={styles.root}>{expanded?<><button type="button" onClick={()=>setExpanded(false)}>Volver a la cancha del partido</button>{createPortal(<dialog ref={dialog} className={styles.dialog} aria-label="Cancha ampliada" onCancel={closeExpanded}>{content}</dialog>,document.body)}</>:content}</section>;
 }
