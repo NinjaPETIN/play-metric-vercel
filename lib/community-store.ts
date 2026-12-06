@@ -38,7 +38,7 @@ const id=z.number().int().positive().max(Number.MAX_SAFE_INTEGER),target=z.strin
 const handle=z.string().regex(/^[a-z][a-z0-9_]{2,23}$/).refine(v=>!['admin','statlane','soporte','moderador','support','staff'].includes(v),'Nombre de usuario reservado.');
 export const socialActionSchema=z.discriminatedUnion('action',[
  z.object({action:z.literal('profile'),name:text(60,2),bio:text(180,0),handle,favoriteTeam:z.string().refine(v=>Object.hasOwn(teamNames,v)).nullable().optional(),specialties:z.array(z.enum(Object.keys(profileSpecialties) as [ProfileSpecialty,...ProfileSpecialty[]])).max(4).refine(v=>new Set(v).size===v.length).optional(),avatar:z.string().max(300000).nullable().optional(),banner:z.string().max(700000).nullable().optional()}).strict(),
- z.object({action:z.literal('post'),body:text(600),link:z.string().max(2000).optional()}).strict(),
+ z.object({action:z.literal('post'),body:text(600),link:z.string().max(12000).optional()}).strict(),
  z.object({action:z.literal('comment'),entryId:id,body:text(300)}).strict(),
  z.object({action:z.literal('chat'),channel:z.enum(['general','nba','ayuda']),body:text(400)}).strict(),
  z.object({action:z.literal('channel-preference'),channel:z.enum(['general','nba','ayuda']),muted:z.boolean()}).strict(),

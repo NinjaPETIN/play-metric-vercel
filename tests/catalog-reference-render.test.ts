@@ -13,7 +13,7 @@ test('catalog charts label the actual line and distinguish hits, misses, ties an
  assert.equal((html.match(/class="catalog-value-label"/g)??[]).length,3,'Only published values get a visible number; missing is never rendered as zero');assert.match(html,/trend-missing/);assert.match(html,/Consultar fecha, rival y resultado/);
 });
 test('shared selection summary names statistic, direction, sample and context and offers two distinct actions',()=>{
- const html=renderToStaticMarkup(createElement(SharedAnalysisSummary,{market:'points',line:23.5,side:'under',sample:10,period:'Últimos 10',venue:'away',opponent:'BOS',context:'24 minutos mínimos · Sin compañero',onStart:()=>{}}));
+ const html=renderToStaticMarkup(createElement(SharedAnalysisSummary,{playerId:'1',games:[],market:'points',line:23.5,side:'under',sample:10,period:'Últimos 10',venue:'away',opponent:'BOS',context:'24 minutos mínimos · Sin compañero',onStart:()=>{}}));
  for(const label of ['Puntos','Menos de','23,5','10','Visitante','BOS','24 minutos mínimos','Conservar selección','Empezar mi análisis'])assert.ok(html.includes(label),label);
 });
 test('history charts retain direction, actual dates and one keyboard entry while distinguishing zero, tie and missing data',()=>{

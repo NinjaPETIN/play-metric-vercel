@@ -10,6 +10,7 @@ import type { DefenseRank } from '../lib/team-defense';
 import { teamNames } from '../lib/team-overview';
 import { loadCachedData } from '../lib/client-data-cache';
 import type {Calendar} from '../lib/nba-snapshot';
+import {captureSharedAnalysis} from '../lib/shared-analysis';
 import {reportPath} from '../lib/report-context';
 import {referenceLabel,type AnalysisReference} from '../lib/market-reference';
 import {useReadingPreferences} from './reading-preferences';
@@ -28,7 +29,7 @@ export default function ShareAnalysis(props: Props) {
 
  return <>
   <button className="button subtle" type="button" aria-haspopup="dialog" disabled={!props.games.length} onClick={() => {
-   const query=new URL(reportPath(window.location.pathname+window.location.search),'https://statlane.invalid').searchParams;query.set('season',String(props.season));query.set('competition',props.competitionKey);query.set('stat',props.market);query.set('line',String(props.line));query.set('side',props.side);query.set('snapshot','1');query.set('shared','1');if(props.sampleKeys?.length)query.set('sample',props.sampleKeys.join(','));if(props.contextRival&&props.contextRival!=='all')query.set('contextRival',props.contextRival);setPath(window.location.pathname+'?'+query);
+   const query=new URL(reportPath(window.location.pathname+window.location.search),'https://statlane.invalid').searchParams;query.set('season',String(props.season));query.set('competition',props.competitionKey);query.set('stat',props.market);query.set('line',String(props.line));query.set('side',props.side);query.set('snapshot','1');query.set('shared','1');if(props.sampleKeys?.length)query.set('sample',props.sampleKeys.join(','));if(props.contextRival&&props.contextRival!=='all')query.set('contextRival',props.contextRival);query.set('sharedSummary',JSON.stringify(captureSharedAnalysis(props.playerId,props.games,props.market,props.line,props.side,props.reference.kind)));setPath(window.location.pathname+'?'+query);
    setOpen(true);
   }}><Share2 size={16}/> Compartir análisis</button>
   {open && <AnalysisDialog props={props} reduced={reduced} path={path} onClose={() => setOpen(false)}/>}

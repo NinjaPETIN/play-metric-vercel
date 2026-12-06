@@ -12,4 +12,4 @@ export function analysisReference(origin:SelectedMarketLine|null,playerId:string
   ?{kind:'market',book:origin.book,price:origin.price,updatedAt:origin.updatedAt}
   :{kind:custom?'custom':'automatic'};
 }
-export const referenceLabel=(reference:AnalysisReference)=>reference.kind==='market'?'Línea de '+reference.book:reference.kind==='custom'?'Línea manual':'Referencia estadística';
+export const referenceLabel=(reference:AnalysisReference)=>reference.kind==='market'?'Línea de '+reference.book:reference.kind==='custom'?'Línea personalizada':'Referencia automática';
