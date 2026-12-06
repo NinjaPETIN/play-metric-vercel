@@ -50,3 +50,5 @@
 }
 
 .app.editorial.statlane-next .catalog-data-table th>button{display:inline-flex;align-items:center;white-space:nowrap;gap:6px;padding:6px 0;min-height:44px;min-width:44px}.catalog-data-table .catalog-numeric-cell{text-align:right;white-space:nowrap}.catalog-data-table .catalog-numeric-cell small{white-space:nowrap}
+
+.app.editorial.statlane-next .catalog-table-player{white-space:normal;max-width:180px;overflow-wrap:anywhere}.app.editorial.statlane-next .catalog-table-player small{display:block}
