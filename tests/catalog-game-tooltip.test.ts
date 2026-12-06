@@ -4,7 +4,7 @@ import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import CatalogGameTooltip from '../components/catalog-game-tooltip';
 import type {Game} from '../lib/analytics';
-const props={id:'match-tooltip',label:'Puntos',stat:31 as number|null,line:31.5 as number|null,side:'over',reduced:false,loading:false,error:'',result:null as string|null,position:50};
+const props={id:'match-tooltip',label:'Puntos',stat:31 as number|null,line:31.5 as number|null,side:'over',reduced:false,loading:false,error:'',result:null as string|null};
 const game={date:'2026-11-28',gameId:'0022600123',team:'OKC',opponent:'BOS',home:false,minutes:34.5,played:true,points:31} as Game;
 test('bar tooltip identifies the actual dated matchup, venue, minutes and strict line outcome',()=>{
  const html=renderToStaticMarkup(createElement(CatalogGameTooltip,{...props,game,result:'OKC 100 - 105 BOS'}));
