@@ -168,7 +168,7 @@ html[data-theme] .app.editorial.statlane-next.editorial-home .catalog-player-car
 .conversation-signin>a:not(.button) {min-height:44px;display:inline-flex;align-items:center;color:var(--brand-link);font-size:13px;}
 .stage-loading,.conversation-loading {padding:26px;color:var(--muted);font-size:14px;}
 .match-session-shell {display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start;}
-.statlane-next .match-session-shell>.live-boxscore {min-width:0;}
+.statlane-next .match-session-shell>.live-boxscore {min-width:0;width:100%;max-width:100%;margin-inline:0;}
 .statlane-next .match-session-shell .live-game-layout.is-overview {display:grid;grid-template-columns:minmax(0,1fr);gap:24px;}
 .statlane-next .match-session-shell .live-game-timeline {max-width:none;width:100%;}
 .statlane-next .match-session-shell .live-box-paired {grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -427,3 +427,4 @@ html[data-theme] .app.editorial.statlane-next .stat-result-card{align-self:stret
  .more-analysis-panel{right:0}
  html[data-theme] .app.editorial.statlane-next .stat-result-card .catalog-player strong{min-height:0}
 }
+
