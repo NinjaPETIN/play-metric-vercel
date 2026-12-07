@@ -1,0 +1,10 @@
+import {z} from 'zod';
+import {eliteActor} from '../../../../../lib/elite-access';
+import {accountJson} from '../../../../../lib/account-security';
+import {consumeBudget} from '../../../../../lib/metrics-budget';
+import {readEliteEntry} from '../../../../../lib/elite-store';
+import {createEliteResolver} from '../../../../../lib/elite-resolver';
+const schema=z.object({ids:z.array(z.uuid()).min(1).max(6).refine(ids=>new Set(ids).size===ids.length),mode:z.enum(['current','archive']),detail:z.enum(['summary','rows']).default('summary')}).strict();
+const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
+export const maxDuration=30;
+export async function POST(request:Request){try{const actor=await eliteActor(false),body=schema.parse(await accountJson(request,4096));if(body.mode==='current'&&!actor.elite)return reply({error:'Elite habilita actualizar y comparar estos análisis. Podés exportar sus resúmenes guardados.'},403);if(!await consumeBudget('elite-resolve:'+actor.user.userId,30,60000))return reply({error:'Esperá un momento antes de actualizar otra selección.'},429);const resolve=createEliteResolver();const items=await Promise.all(body.ids.map(async id=>{const entry=await readEliteEntry(actor.user.userId,id);if(!entry)return {id,error:'Análisis no disponible.'};if(body.mode==='archive')return {entry};try{const a=await resolve(entry.config),b=entry.secondary?await resolve(entry.secondary):null;const limited=(sample:typeof a.sample)=>body.detail==='rows'?sample:{...sample,rows:sample.rows.slice(0,10),rowsLimited:sample.rows.length>10};return {entry,currentTeam:a.person.currentTeam??null,current:{a:limited(a.sample),...(b?{b:limited(b.sample)}:{})}};}catch{return {entry,error:'No pudimos actualizar este historial. Se conserva la referencia guardada.'};}}));return reply({items});}catch(error){return reply({error:error instanceof z.ZodError?'Elegí entre uno y seis análisis distintos.':(error as {status?:number}).status? (error as Error).message:'No pudimos consultar los análisis.'},(error as {status?:number}).status??(error instanceof z.ZodError?400:503));}}

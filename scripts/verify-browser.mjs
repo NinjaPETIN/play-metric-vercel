@@ -9,6 +9,7 @@ import {tmpdir} from 'node:os';
 import {createClient} from '@libsql/client';
 import {chromium} from 'playwright';
 import {mockBrowserData,calendar,game,box} from './browser-fixtures.mjs';
+import {verifyElite} from './verify-elite.mjs';
 import {verifyCommercial} from './verify-commercial.mjs';
 import {accountMenuFixture} from './account-menu-fixture.mjs';
 const accountFixture=await accountMenuFixture();
@@ -45,6 +46,6 @@ try{
   await click(account);await click(menu.getByRole('button',{name:'Guía rápida',exact:true}));await page.getByRole('dialog',{name:'Tu guía de Statlane'}).waitFor();await page.keyboard.press('Escape');await page.getByRole('dialog',{name:'Tu guía de Statlane'}).waitFor({state:'hidden'});await click(account);await click(menu.getByRole('button',{name:'Cuenta y metodología',exact:true}));await page.getByText('Preferencias abiertas',{exact:true}).waitFor();await menu.waitFor({state:'hidden'});
   await click(account);await page.getByRole('button',{name:'Fuera del menú'}).focus();await menu.waitFor({state:'hidden'});await click(account);if(width<761)await page.touchscreen.tap(3,200);else await page.mouse.click(3,200);await menu.waitFor({state:'hidden'});await page.evaluate(()=>document.documentElement.dataset.theme='light');await click(account);await menu.screenshot({path:join(output,'account-light-'+width+'.png')});await page.keyboard.press('Escape');
   if(width===320){await page.setViewportSize({width,height:420});await click(account);await click(menu.locator('.reading-controls>summary'));assert.equal(await menu.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.right<=innerWidth;}),true);await menu.getByRole('link',{name:'Cerrar sesión',exact:true}).scrollIntoViewIfNeeded();assert.equal(await menu.getByRole('link',{name:'Cerrar sesión',exact:true}).isVisible(),true);await page.keyboard.press('Escape');}
-  assert.deepEqual(errors,[]);console.log('✓ Account '+width+': mouse, touch, keyboard, links, reading controls, guide, preferences, light theme and viewport bounds');await verifyCommercial({page,width,origin,output});assert.deepEqual(errors,[]);await page.unrouteAll({behavior:'ignoreErrors'});await context.close();
+  assert.deepEqual(errors,[]);console.log('✓ Account '+width+': mouse, touch, keyboard, links, reading controls, guide, preferences, light theme and viewport bounds');await verifyCommercial({page,width,origin,output});await verifyElite({page,width,origin,output});assert.deepEqual(errors,[]);await page.unrouteAll({behavior:'ignoreErrors'});await context.close();
  }
 }catch(error){if(reviewPage&&!reviewPage.isClosed()){console.error((await reviewPage.locator('body').innerText()).slice(-5000));await reviewPage.screenshot({path:join(output,'failure.png')}).catch(()=>{});}console.error(logs);throw error;}finally{await browser?.close();server.kill();await Promise.race([once(server,'exit'),new Promise(r=>setTimeout(r,5000))]);for(const name of ['qa.db','qa.db-shm','qa.db-wal'])await unlink(join(directory,name)).catch(()=>{});await rmdir(directory).catch(()=>{});}
