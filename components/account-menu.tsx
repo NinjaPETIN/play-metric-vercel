@@ -2,7 +2,6 @@
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {Bookmark,BookOpen,Settings,LogOut,X,UserRound,MessagesSquare,ArrowUpRight,ChevronRight,Sparkles} from 'lucide-react';
-import {HolidayToggle} from './seasonal-experience';
 import {ReadingControls} from './reading-preferences';
 import {accountTier} from '../lib/plan-catalog';
 import type {AccountPlan} from '../lib/account-plan';
@@ -38,7 +37,7 @@ export default function AccountMenu({name,onPreferences}:{name:string;onPreferen
    <button data-account-action type="button" onClick={()=>{setOpen(false);setGuide(true);}}><span className="account-menu-icon"><BookOpen size={18}/></span><span>Guía rápida</span><ChevronRight size={15}/></button>
    <button data-account-action type="button" onClick={()=>{close();onPreferences();}}><span className="account-menu-icon"><Settings size={18}/></span><span>Cuenta y metodología</span><ChevronRight size={15}/></button>
   </nav>
-  <ReadingControls compact/><HolidayToggle/>
+  <ReadingControls compact/>
   <footer><a data-account-action className="account-menu-signout" href="/logout?return_to=%2F" target="_top"><LogOut size={17}/>Cerrar sesión</a></footer>
  </div>,document.body)}
  {guide&&createPortal(<div className="modal-backdrop account-guide-backdrop" onClick={closeGuide}><section ref={dialog} className="modal account-guide" role="dialog" aria-modal="true" aria-labelledby={guideId} onClick={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==='Tab'){event.preventDefault();dialog.current?.querySelector('button')?.focus();}}}><button type="button" className="icon modal-close" aria-label="Cerrar guía" onClick={closeGuide}><X size={19}/></button><h2 id={guideId}>Tu guía de Statlane</h2><ol><li><b>Encontrá un jugador.</b> Buscá por nombre o desplegá su equipo en el menú lateral.</li><li><b>Elegí el historial.</b> Cambiá temporada, competición y rival desde su perfil.</li><li><b>Ajustá el valor.</b> Elegí la estadística y la condición “más” o “menos”. Verde indica que se cumple, rojo que no y gris que iguala el valor.</li><li><b>Revisá la muestra.</b> Compará los últimos partidos y minutos jugados antes de interpretar la frecuencia.</li></ol><p>El plan gratuito permite consultar 5 jugadores distintos por día. Volver a un perfil ya consultado no consume otro uso. Los usos se renuevan a las 00:00 de Argentina.</p><p>Los planes disponibles y su estado se muestran en la página de planes.</p></section></div>,document.body)}
