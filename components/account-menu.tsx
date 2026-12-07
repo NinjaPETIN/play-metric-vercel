@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {Bookmark,BookOpen,Settings,LogOut,X,UserRound,MessagesSquare,ArrowUpRight,ChevronRight,Sparkles} from 'lucide-react';
+import {Bookmark,BookOpen,Settings,LogOut,X,UserRound,MessagesSquare,ArrowUpRight,ChevronRight,Sparkles,Users} from 'lucide-react';
 import {ReadingControls} from './reading-preferences';
 import {accountTier} from '../lib/plan-catalog';
 import type {AccountPlan} from '../lib/account-plan';
@@ -33,6 +33,7 @@ export default function AccountMenu({name,onPreferences}:{name:string;onPreferen
   <nav className="account-menu-links" aria-label="Cuenta y comunidad"><a data-account-action href="/elite"><span className="account-menu-icon"><BookOpen size={18}/></span><span>Biblioteca Elite</span><ChevronRight size={15}/></a>
    <a data-account-action href="/perfil"><span className="account-menu-icon"><UserRound size={18}/></span><span>Mi perfil social</span><ChevronRight size={15}/></a>
    <a data-account-action href="/comunidad"><span className="account-menu-icon"><MessagesSquare size={18}/></span><span>Comunidad y chat</span><ChevronRight size={15}/></a>
+   <a data-account-action href="/afiliados"><span className="account-menu-icon"><Users size={18}/></span><span>Programa de afiliados</span><ChevronRight size={15}/></a>
    <a data-account-action href="/cuenta"><span className="account-menu-icon"><Bookmark size={18}/></span><span>Administrar suscripción</span><ChevronRight size={15}/></a>
    <button data-account-action type="button" onClick={()=>{setOpen(false);setGuide(true);}}><span className="account-menu-icon"><BookOpen size={18}/></span><span>Guía rápida</span><ChevronRight size={15}/></button>
    <button data-account-action type="button" onClick={()=>{close();onPreferences();}}><span className="account-menu-icon"><Settings size={18}/></span><span>Cuenta y metodología</span><ChevronRight size={15}/></button>
