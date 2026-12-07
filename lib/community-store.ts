@@ -1,3 +1,4 @@
+import {canonicalPlayContext} from './play-context';
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
 import {teamNames} from './team-overview';
@@ -53,7 +54,7 @@ export const socialActionSchema=z.discriminatedUnion('action',[
  z.object({action:z.literal('mute'),target,enabled:z.boolean()}).strict(),
  z.object({action:z.literal('role'),target,role:z.enum(['moderator','tipster']),enabled:z.boolean()}).strict()
 ]);
-export function socialAnalysisLink(value:string|undefined){if(!value?.trim())return null;const path=canonicalAnalysisPath(value.trim());if(!path)throw new CommunityError(400,'Pegá un enlace relativo de una ficha de jugador con sus filtros, por ejemplo /jugadores/…?stat=points&season=2026&line=20.5.');return path;}
+export function socialAnalysisLink(value:string|undefined){if(!value?.trim())return null;const path=canonicalPlayContext(value.trim())??canonicalAnalysisPath(value.trim());if(!path)throw new CommunityError(400,'Pegá un enlace relativo de una ficha de jugador con sus filtros, por ejemplo /jugadores/…?stat=points&season=2026&line=20.5.');return path;}
 type ProfileRow={user_id:string;handle:string;name:string;bio:string;joined:number;muted:number};
 export async function ensureSocialUser(userId:string,name:string){await communitySchema();const safeName=name.includes('@')?'Miembro NBA':name.trim().normalize('NFC').replace(/[<>\u0000-\u001f]/g,'').slice(0,60)||'Miembro NBA';const generated='u_'+createHash('sha256').update(userId).digest('hex').slice(0,16);await run('INSERT INTO social_profiles(user_id,handle,name,joined) VALUES (?,?,?,?) ON CONFLICT(user_id) DO NOTHING',[userId,generated,safeName,Date.now()]);}
 const blockSql=(author:string)=>`NOT EXISTS(SELECT 1 FROM social_edges b WHERE b.kind='block' AND ((b.actor=? AND b.target=${author}) OR (b.target=? AND b.actor=${author})))`;
@@ -68,8 +69,9 @@ async function entries(viewer:string,where:string,args:InValue[],before=0){
 }
 async function visibleEntry(viewer:string,entryId:number){const r=await rows<{id:number;author:string;kind:string}>(`SELECT e.id,e.author,e.kind FROM social_entries e WHERE e.id=? AND e.deleted=0 AND ${blockSql('e.author')}`,[entryId,viewer,viewer]);if(!r[0])throw new CommunityError(404,'La publicación ya no está disponible.');return r[0];}
 async function allowedTarget(viewer:string,targetId:string){if(viewer===targetId)throw new CommunityError(400,'Elegí otro usuario.');const p=await rows(`SELECT user_id FROM social_profiles WHERE user_id=? AND ${blockSql('user_id')}`,[targetId,viewer,viewer]);if(!p.length)throw new CommunityError(404,'Perfil no disponible.');}
-export async function readCommunity(viewer:string,options:{view:string;handle?:string;channel?:string;entryId?:number;before?:number;search?:string;section?:ProfileSection;after?:number;kind?:'posts'|'analysis'|'people'}):Promise<CommunityResponse>{
+export async function readCommunity(viewer:string,options:{view:string;context?:string;handle?:string;channel?:string;entryId?:number;before?:number;search?:string;section?:ProfileSection;after?:number;kind?:'posts'|'analysis'|'people'}):Promise<CommunityResponse>{
  await communitySchema();const {view,handle:requested,entryId,before=0}=options;
+ if(view==='play-thread'){const context=canonicalPlayContext(options.context);if(!context)throw new CommunityError(400,'Jugada no válida.');return entries(viewer,"e.kind='post' AND e.link=?",[context],before);}
  if(view==='search'){
   const term=(options.search??'').trim();if(term.length>60)throw new CommunityError(400,'La búsqueda es demasiado larga.');
   const pattern='%'+term.replace(/[\\%_]/g,character=>'\\'+character)+'%',kind=options.kind??'posts';if(!['posts','analysis','people'].includes(kind))throw new CommunityError(400,'Tipo de búsqueda no válido.');

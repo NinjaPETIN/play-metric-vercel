@@ -1,4 +1,5 @@
 'use client';
+import AnalysisStory from './analysis-story';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Share2 } from 'lucide-react';
@@ -27,7 +28,7 @@ export default function ShareAnalysis(props: Props) {
  const [path, setPath] = useState('');
  const [open, setOpen] = useState(false);
 
- return <>
+ return <><AnalysisStory reduced={reduced} name={props.name} playerId={props.playerId} games={props.games} market={props.market} line={props.line} side={props.side} filters={props.filters} season={props.season}/>
   <button className="button subtle" type="button" aria-haspopup="dialog" disabled={!props.games.length} onClick={() => {
    const query=new URL(reportPath(window.location.pathname+window.location.search),'https://statlane.invalid').searchParams;query.set('season',String(props.season));query.set('competition',props.competitionKey);query.set('stat',props.market);query.set('line',String(props.line));query.set('side',props.side);query.set('snapshot','1');query.set('shared','1');if(props.sampleKeys?.length)query.set('sample',props.sampleKeys.join(','));if(props.contextRival&&props.contextRival!=='all')query.set('contextRival',props.contextRival);query.set('sharedSummary',JSON.stringify(captureSharedAnalysis(props.playerId,props.games,props.market,props.line,props.side,props.reference.kind)));setPath(window.location.pathname+'?'+query);
    setOpen(true);

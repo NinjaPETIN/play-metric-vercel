@@ -48,3 +48,8 @@ jobs:
         run: npm run check:experience
       - name: Verificar importaciones con base sintética local
         run: node scripts/verify-update.mjs
+
+      - name: Instalar navegador de prueba
+        run: npx playwright install --with-deps chromium
+      - name: Probar recorridos en PC y celular
+        run: npm run check:browser

@@ -8,6 +8,9 @@ process.env.TURSO_DATABASE_URL='file::memory:';process.env.ADMIN_USER_ID='mod';
 test('community persists conversations, isolates private actions and enforces ownership, blocks and moderation',async()=>{
  try{
   await ensureSocialUser('alice','Alice');await ensureSocialUser('bob','bob@example.com');await ensureSocialUser('mod','Moderador');
+  await writeCommunity('alice',{action:'post',body:'QA jugada uno',link:'/partidos/espn-401909452?matchTab=live&courtPlay=play_1'});
+  await writeCommunity('alice',{action:'post',body:'QA jugada dos',link:'/partidos/espn-401909452?matchTab=live&courtPlay=play_2'});
+  const scoped=await readCommunity('bob',{view:'play-thread',context:'/partidos/espn-401909452?matchTab=live&courtPlay=play_1'});assert.equal(scoped.entries?.length,1);assert.equal(scoped.entries?.[0].body,'QA jugada uno');for(const e of (await readCommunity('alice',{view:'feed'})).entries??[])await writeCommunity('alice',{action:'delete',entryId:e.id});
   const own=await readCommunity('alice',{view:'feed'});assert.equal(own.me?.name,'Alice');
   assert.equal((await readCommunity('bob',{view:'feed'})).me?.name,'Miembro NBA');
   assert.equal(socialActionSchema.safeParse({action:'post',body:'Hola',admin:true}).success,false);

@@ -20,3 +20,5 @@
 @media(max-width:420px){.stage{padding-top:44px;min-height:242px}.shotCard{right:5%;top:35%;width:48%}.shotCard.cardLeft{left:5%}.shotCard>strong{font-size:10px;padding:6px}.shotOutcome{font-size:9px;padding:5px 6px}.shotBody{padding:6px 6px 0;gap:2px}.shotBody b{font-size:12px}.shotBody small,.shotBody em{font-size:8px}.shotBody :global(.live-box-portrait){width:34px;height:48px}.scoreboard{left:8px;right:8px;padding:6px}.scoreboard>span{gap:3px;font-size:9px}}
 
 .marker{cursor:pointer}.marker:focus{outline:none}.marker:focus circle:last-child{stroke:#fff;stroke-width:.8}.basketPulse{transform-box:fill-box;transform-origin:center;animation:basket-pulse .8s ease-out 2}@keyframes basket-pulse{0%{opacity:.4;transform:scale(.7)}70%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.basketPulse{animation:none}}
+
+.markupSurface{position:relative;min-width:0}.markupSurface>svg{display:block;width:100%;height:auto}.markupSurface :global(.visual-markup-overlay){position:absolute;inset:0;height:100%;transform:none!important;box-shadow:none!important}.stage :global(.visual-markup-overlay){transition:none}

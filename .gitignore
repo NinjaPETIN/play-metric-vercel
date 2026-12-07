@@ -19,3 +19,5 @@ free-source-probe.json
 
 pm-regular.json
 pm-snapshot*.json
+
+.test-results/

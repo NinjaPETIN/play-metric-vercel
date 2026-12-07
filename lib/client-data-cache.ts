@@ -20,7 +20,7 @@ const pending=new Map<string,Promise<unknown>>();
 export function publicDataUrl(url:string){
  if(!url.startsWith('/api/')||url.includes('#')||url.includes('\\'))return false;
  const path=url.split('?')[0];
- return path==='/api/v1/players'||path==='/api/v1/teams'||path==='/api/v1/seasons'||path==='/api/nba/calendar'||/^\/api\/nba\/(availability|market-lines)\/(?:\d{10}|espn-\d{1,12})$/.test(path);
+ return path==='/api/v1/players'||path==='/api/v1/teams'||path==='/api/v1/seasons'||path==='/api/nba/calendar'||path==='/api/nba/injuries'||/^\/api\/nba\/(availability|market-lines)\/(?:\d{10}|espn-\d{1,12})$/.test(path);
 }
 export function safePublicPayload(url:string,value:unknown){
  if(!publicDataUrl(url)||!value||typeof value!=='object')return false;

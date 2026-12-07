@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useState,type ReactNode} from 'react';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Flag,ArrowRightLeft,CircleX,Pause} from 'lucide-react';
 import {boxFeedSchema,type BoxFeed,type BoxData} from '../lib/live-boxscore';
 import type {ScheduledGame} from './calendar-panel';
@@ -15,7 +15,7 @@ import {playerShots} from '../lib/match-player-shots';
 import MatchPreview from './match-preview';
 import {recentCourt} from '../lib/recent-court';
 import MatchCourtCenter from './match-court-center';
-import type {CourtSelection,CourtPlay} from '../lib/court-playback';
+import {playbackFrame,type CourtSelection,type CourtPlay} from '../lib/court-playback';
 import ScoreEvolution from './score-evolution';
 import LiveFollowing from './live-following';
 import ExplorerLineTracker from './explorer-line-tracker';
@@ -38,7 +38,7 @@ export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlay
  const [expanded,setExpanded]=useState(true);
  const [liveStarted,setLiveStarted]=useState(()=>!!initialFeed?.data&&initialFeed.data.game.nbaId===match.id&&['live','final'].includes(initialFeed.data.game.state));
  const [section,setSection]=useState<'summary'|'stats'|'plays'|'preview'|'following'>('summary');
- useEffect(()=>{const query=new URLSearchParams(window.location.search),requested=query.get('liveSection');const timer=setTimeout(()=>{if(requested==='plays'||requested==='stats'||requested==='following'||requested==='preview')setSection(requested);const player=query.get('player'),quarter=Number(query.get('period'));if(player&&/^\d{1,12}$/.test(player)){setSelectedPlayer(player);setSection('stats');if(Number.isInteger(quarter)&&quarter>=1&&quarter<=20)setPeriod(quarter);}},0);return()=>clearTimeout(timer);},[]);
+ useEffect(()=>{const query=new URLSearchParams(window.location.search),requested=query.get('liveSection');const timer=setTimeout(()=>{if(query.has('courtPlay'))setSection('summary');if(requested==='plays'||requested==='stats'||requested==='following'||requested==='preview')setSection(requested);const player=query.get('player'),quarter=Number(query.get('period'));if(player&&/^\d{1,12}$/.test(player)){setSelectedPlayer(player);setSection('stats');if(Number.isInteger(quarter)&&quarter>=1&&quarter<=20)setPeriod(quarter);}},0);return()=>clearTimeout(timer);},[]);
  
  const [feed,setFeed]=useState<BoxFeed|null>(initialFeed),[failed,setFailed]=useState(false),[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{
@@ -118,12 +118,14 @@ function LivePlays({data,compact=false,focusedPlay,onPlayer}:{data:BoxData;compa
 
 function LiveRecent({data,onFull,onPlayer}:{data:BoxData;onFull:()=>void;onPlayer:(id:string)=>void}){
  const [tab,setTab]=useState<'plays'|'teams'>('plays');
+ const restoredPlay=useRef('');
  const [courtSelection,setCourtSelection]=useState<CourtSelection|null>(null);
- const all=data.context?.plays??[],courtEvent=recentCourt(all,data.teams.map(t=>t.code)),{action}=courtEvent,recent=all.slice(-13,-1).reverse();
+ useEffect(()=>{const id=new URLSearchParams(window.location.search).get('courtPlay');if(!id||restoredPlay.current===data.game.id+':'+id||!data.context?.plays.some(p=>p.id===id))return;let active=true;queueMicrotask(()=>{if(active){restoredPlay.current=data.game.id+':'+id;setCourtSelection({id,plays:data.context!.plays});}});return()=>{active=false;};},[data.game.id,data.context]);
+ const all=data.context?.plays??[],courtEvent=recentCourt(courtSelection?playbackFrame(all,courtSelection).plays:all,data.teams.map(t=>t.code)),{action}=courtEvent,recent=all.slice(-13,-1).reverse();
  const selectCourtPlay=(play:CourtPlay|null)=>setCourtSelection(play?{id:play.id,plays:all.slice()}:null);
  const playersById=new Map(data.teams.flatMap(team=>team.players.map(player=>[player.id,player] as const)));
  const person=action?.athleteId?playersById.get(action.athleteId):null;
- return <section className="live-recent-panel" aria-label="Jugadas recientes"><div className="recent-panel-heading"><h3>Jugada a jugada</h3><small>Más reciente primero</small></div><header className={'recent-feature'+(action?.pointsAdded?' is-scoring':'')}><time>{action?.clock??'—'}<small>{action?.period?'C'+action.period:''}</small></time>{person?<Portrait person={person}/>:action?.team?<TeamLogo team={action.team} size={44}/>:<Pause size={30} aria-hidden="true"/>}<div>{action&&<EventMark play={action}/>}<p>{action?.text??'Esperando las primeras jugadas.'}</p><small>{action?data.game.away+' '+action.awayScore+' - '+data.game.home+' '+action.homeScore:''}</small></div></header>
+ return <section className="live-recent-panel" aria-label="Jugadas recientes"><div className="recent-panel-heading"><h3>Jugada a jugada</h3><small>{courtSelection?'Jugada seleccionada':'Más reciente primero'}</small></div><header className={'recent-feature'+(action?.pointsAdded?' is-scoring':'')}><time>{action?.clock??'—'}<small>{action?.period?'C'+action.period:''}</small></time>{person?<Portrait person={person}/>:action?.team?<TeamLogo team={action.team} size={44}/>:<Pause size={30} aria-hidden="true"/>}<div>{action&&<EventMark play={action}/>}<p>{action?.text??'Esperando las primeras jugadas.'}</p><small>{action?data.game.away+' '+action.awayScore+' - '+data.game.home+' '+action.homeScore:''}</small></div></header>
  <MatchCourtCenter key={data.game.nbaId??data.game.id} data={data} onPlayer={onPlayer} selection={courtSelection} onSelect={selectCourtPlay}/>
  <div className="recent-switch" role="group" aria-label="Contenido del seguimiento reciente"><button className={tab==='plays'?'selected':''} aria-pressed={tab==='plays'} onClick={()=>setTab('plays')}>Jugadas</button><button className={tab==='teams'?'selected':''} aria-pressed={tab==='teams'} onClick={()=>setTab('teams')}>Equipos</button></div>
  {tab==='plays'?<><ol className="recent-action-list">{recent.map(p=>{const player=p.athleteId?playersById.get(p.athleteId):null;return <li key={p.id} className={p.pointsAdded?'is-scoring':''}><time>{p.clock}<small>{p.period<=4?'C'+p.period:'TE'+(p.period-4)}</small></time>{player?<Portrait person={player}/>:p.team?<TeamLogo team={p.team} size={36}/>:<span/>}<div><EventMark play={p}/><button type="button" className="recent-play-replay" aria-label={"Ver en cancha: "+p.text} onClick={()=>{selectCourtPlay(p);document.querySelector('[aria-label="Centro de cancha"]')?.scrollIntoView({block:'start'});}}>{p.text}</button><small className="recent-event-score">{data.game.away} {p.awayScore} - {data.game.home} {p.homeScore}</small></div></li>;})}</ol>{!recent.length&&<p className="muted">Las jugadas todavía no están disponibles.</p>}<button className="button recent-full" onClick={onFull}>Ver todas las jugadas →</button></>:<div className="recent-team-stats">{['points','rebounds','assists','steals','blocks','turnovers'].map(key=><div key={key}><b>{data.teams[0].players.reduce((sum,p)=>sum+(Number(p[key as 'points'])||0),0)}</b><span>{{points:'Puntos',rebounds:'Rebotes',assists:'Asistencias',steals:'Robos',blocks:'Bloqueos',turnovers:'Pérdidas'}[key]}</span><b>{data.teams[1].players.reduce((sum,p)=>sum+(Number(p[key as 'points'])||0),0)}</b></div>)}<small>{data.teams[0].code} · {data.teams[1].code} · Totales individuales registrados</small></div>}

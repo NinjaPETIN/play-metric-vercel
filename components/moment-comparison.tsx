@@ -1,0 +1,12 @@
+'use client';
+import {useState} from 'react';
+import {momentSummary} from '../lib/moment-comparison';
+import type {BoxData} from '../lib/live-boxscore';
+import type {CourtPlay} from '../lib/court-playback';
+export default function MomentComparison({data,active}:{data:BoxData;active:CourtPlay|null|undefined}){
+ const plays=data.context?.plays??[],middle=active?plays.findIndex(p=>p.id===active.id):Math.floor(plays.length/2),pivot=Math.max(1,middle);
+ const [ranges,setRanges]=useState(()=>[plays[Math.max(0,pivot-10)]?.id??'',plays[Math.max(0,pivot-1)]?.id??'',plays[pivot]?.id??'',plays[Math.min(plays.length-1,pivot+9)]?.id??'']);
+ const [overlap,setOverlap]=useState(false),results=[momentSummary(plays,ranges[0],ranges[1]),momentSummary(plays,ranges[2],ranges[3])];
+ const overlapping=results.every(Boolean)&&Math.max(plays.findIndex(p=>p.id===ranges[0]),plays.findIndex(p=>p.id===ranges[2]))<=Math.min(plays.findIndex(p=>p.id===ranges[1]),plays.findIndex(p=>p.id===ranges[3]));
+ return <section className="innovation-panel moment-comparison" aria-label="Comparar momentos del partido"><h4>Comparar dos tramos</h4><p>Elegí los límites exactos. Los conteos incluyen las jugadas seleccionadas; describen lo ocurrido sin atribuirle una causa.</p><div className="moment-ranges">{['Tramo A','Tramo B'].map((name,index)=><fieldset key={name}><legend>{name}</legend>{['Desde','Hasta'].map((label,j)=><label key={label}>{label}<select aria-label={name+' '+label.toLowerCase()} value={ranges[index*2+j]} onChange={e=>setRanges(old=>old.map((v,i)=>i===index*2+j?e.target.value:v))}>{plays.map((p,i)=><option key={p.id} value={p.id}>C{p.period} · {p.clock} · {i+1}. {p.text.slice(0,65)}</option>)}</select></label>)}</fieldset>)}</div><label className="innovation-check"><input type="checkbox" checked={overlap} onChange={e=>setOverlap(e.target.checked)}/>Permitir que los tramos compartan jugadas</label>{overlapping&&!overlap?<p role="status">Los tramos se superponen. Ajustalos o habilitá la comparación con jugadas compartidas.</p>:<div className="moment-results">{results.map((result,i)=><article key={i}><h5>Tramo {i===0?'A':'B'}</h5>{result?<><strong>{data.game.away} {result.away??'—'} – {result.home??'—'} {data.game.home}</strong><span>{result.events} jugadas registradas</span><span>Tiros: {result.made}/{result.attempts} · {result.threes} triples convertidos</span>{result.away===null&&<small>Falta el marcador anterior al inicio; el parcial no se infiere.</small>}</>:<p>Elegí un final posterior al inicio.</p>}</article>)}</div>}</section>;
+}
