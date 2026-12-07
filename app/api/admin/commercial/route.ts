@@ -1,0 +1,7 @@
+import {requireCodeAdmin} from '../../../../lib/pro-codes';
+import {accountJson} from '../../../../lib/account-security';
+import {readCommercialSettings,saveCommercialSettings} from '../../../../lib/commercial-store';
+import {consumeBudget} from '../../../../lib/metrics-budget';
+const reply=(value:unknown,status=200)=>Response.json(value,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
+export async function GET(){try{await requireCodeAdmin();return reply(await readCommercialSettings());}catch(error){return reply({error:'Acceso no autorizado.'},(error as {status?:number}).status??503);}}
+export async function POST(request:Request){try{await requireCodeAdmin();const body=await accountJson(request,4096);if(!await consumeBudget('commercial-admin',20,60000))return reply({error:'Esperá un momento antes de volver a guardar.'},429);if(Object.keys(body).length!==2||typeof body.revision!=='string'||body.revision.length>80||!body.settings)return reply({error:'Configuración no válida.'},400);return reply(await saveCommercialSettings(body.settings,body.revision));}catch(error){const status=(error as {status?:number}).status;return reply({error:status===403?'Acceso no autorizado.':status&&error instanceof Error&&error.name!=='ZodError'?error.message:status===400?'Revisá el porcentaje, las fechas y el mensaje.':'No pudimos guardar la configuración. Intentá nuevamente.'},status??503);}}

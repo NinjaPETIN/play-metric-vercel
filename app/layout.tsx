@@ -1,3 +1,6 @@
+import SeasonalExperience from '../components/seasonal-experience';
+import {readCommercialSettings} from '../lib/commercial-store';
+import {publicCommercial} from '../lib/commercial-settings';
 import {ContinuityScope} from '../components/local-continuity';
 import {PresentationProvider} from '../components/presentation-preferences';
 import {FocusModeProvider} from '../components/focus-mode';
@@ -37,8 +40,9 @@ import './product-next.css';
 import './analysis-workspace.css';
 import './innovation.css';
 import './controls-polish.css';
+import './commercial.css';
 import {WorkspaceTheme} from '../components/workspace-theme';
 export const dynamic='force-dynamic';
 export const metadata:Metadata={metadataBase:new URL(process.env.APP_URL??'https://play-metric-vercel.vercel.app'),openGraph:{title:'Statlane — Estadísticas NBA con contexto',description:'Tendencias, minutos e históricos de jugadores NBA en español.',locale:'es_AR',type:'website'},title:'Statlane — El deporte, en contexto',description:'Entendé las estadísticas NBA: tendencias, minutos, históricos y seguimiento de jugadores en español.',icons:{icon:'/favicon.svg'}};
-export default async function RootLayout({children}:{children:React.ReactNode}){const [requestHeaders,user]=await Promise.all([headers(),getChatGPTUser()]);const nonce=requestHeaders.get('x-nonce')??undefined;return <html lang="es" suppressHydrationWarning><head><link nonce={nonce} rel="preload" href="/fonts/poppins-400.woff" as="font" type="font/woff" crossOrigin="anonymous"/><link nonce={nonce} rel="preload" href="/fonts/poppins-800.woff" as="font" type="font/woff" crossOrigin="anonymous"/></head><body><WorkspaceTheme nonce={nonce}><ReadingPreferencesProvider key={user?.userId??'guest'}><ContinuityScope scope={user?.userId??'guest'}><PresentationProvider key={user?.userId??'guest'} scope={user?.userId??'guest'}><FocusModeProvider key={user?.userId??'guest'} scope={user?.userId??'guest'}><WatchlistProvider>{children}</WatchlistProvider></FocusModeProvider></PresentationProvider></ContinuityScope></ReadingPreferencesProvider></WorkspaceTheme></body></html>;}
+export default async function RootLayout({children}:{children:React.ReactNode}){const [requestHeaders,user,commercial]=await Promise.all([headers(),getChatGPTUser(),readCommercialSettings()]);const nonce=requestHeaders.get('x-nonce')??undefined;return <html lang="es" data-holiday={publicCommercial(commercial).holiday?'christmas':'off'} suppressHydrationWarning><head><link nonce={nonce} rel="preload" href="/fonts/poppins-400.woff" as="font" type="font/woff" crossOrigin="anonymous"/><link nonce={nonce} rel="preload" href="/fonts/poppins-800.woff" as="font" type="font/woff" crossOrigin="anonymous"/></head><body><WorkspaceTheme nonce={nonce}><ReadingPreferencesProvider key={user?.userId??'guest'}><ContinuityScope scope={user?.userId??'guest'}><PresentationProvider key={user?.userId??'guest'} scope={user?.userId??'guest'}><FocusModeProvider key={user?.userId??'guest'} scope={user?.userId??'guest'}><WatchlistProvider><SeasonalExperience initial={publicCommercial(commercial)}>{children}</SeasonalExperience></WatchlistProvider></FocusModeProvider></PresentationProvider></ContinuityScope></ReadingPreferencesProvider></WorkspaceTheme></body></html>;}
 

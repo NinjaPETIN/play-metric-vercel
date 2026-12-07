@@ -9,5 +9,6 @@ test('cloud analyses isolate accounts, retain exact filters, bound tabs and clos
  await saveCloudTab('alice',tab('2544'));assert.equal((await readCloudTabs('bob')).length,0);assert.match((await readCloudTabs('alice'))[0].path,/line=19.5/);assert.match((await readCloudTabs('alice'))[0].path,/teammateMode=without/);
  await saveCloudTab('bob',tab('2544'));await closeCloudTab('alice','2544');assert.equal((await readCloudTabs('alice')).length,0);assert.equal((await readCloudTabs('bob')).length,1);
  for(let i=1;i<=12;i++)await saveCloudTab('alice',tab(String(i)));assert.equal((await readCloudTabs('alice')).length,8);
+ const limits={tabs:24,days:30},at=Date.now();for(let i=1;i<=26;i++)await saveCloudTab('elite',tab(String(i)),at,limits);assert.equal((await readCloudTabs('elite',at,limits)).length,24);assert.equal((await readCloudTabs('elite',at+29*86400000,limits)).length,24);assert.equal((await readCloudTabs('elite',at+31*86400000,limits)).length,0);
  await assert.rejects(saveCloudTab('alice',{...tab('2'),path:'https://evil.test/?token=secret'}));databaseClient().close();
 });
