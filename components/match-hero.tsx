@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {useLiveScores} from '../lib/use-live-scores';
 import {recordWithResult,type MatchRecords} from '../lib/match-team-record';
 import TeamLogo from './team-logo';
+import AnimatedScore from './animated-score';
 import type {BoxFeed} from '../lib/live-boxscore';
 import {competitions} from '../lib/competitions';
 import type {ScheduledGame} from './calendar-panel';
@@ -16,7 +17,6 @@ export default function MatchHero({match,initialFeed=null,records=null}:{records
  const scheduled=live?live.state==='scheduled':match.status===1;
  const startsAt=live?.startsAt??match.startsAt,zone='America/Argentina/Buenos_Aires';
  const startLabel=startsAt?((new Date(startsAt).toLocaleDateString('en-CA',{timeZone:zone})===new Date(now).toLocaleDateString('en-CA',{timeZone:zone})?'HOY · ':new Date(startsAt).toLocaleDateString('es-AR',{timeZone:zone,day:'numeric',month:'short'})+' · ')+new Date(startsAt).toLocaleTimeString('es-AR',{timeZone:zone,hour:'2-digit',minute:'2-digit',hour12:false})+' ARG'):'Horario a confirmar';
- const score=live&&live.homeScore!==null?`${live.awayScore} - ${live.homeScore}`:match.status===1?'VS':`${match.awayScore??'—'} - ${match.homeScore??'—'}`;
  const label=(live?.state==='final'||!live&&match.status===3)?'Final':live?`${live.detail}${!stale&&live.state==='live'?' · En vivo':''}`:'Marcador del partido';
  const when=new Date(match.startsAt??match.date+'T12:00:00Z').toLocaleString('es-AR',{weekday:'long',day:'numeric',month:'long',...(match.startsAt?{hour:'2-digit',minute:'2-digit'}:{}),timeZone:'America/Argentina/Buenos_Aires'});
  const heroRef=useRef<HTMLElement>(null),[compact,setCompact]=useState(false);
@@ -26,6 +26,7 @@ export default function MatchHero({match,initialFeed=null,records=null}:{records
  const awayRecord=records&&(final?recordWithResult(records.away,awayScore,homeScore):records.away);
  const homeRecord=records&&(final?recordWithResult(records.home,homeScore,awayScore):records.home);
  const playing=live?.state==='live'&&!stale;
+ const score=<><AnimatedScore key={match.id+'-away'} value={awayScore} enabled={!stale}/> – <AnimatedScore key={match.id+'-home'} value={homeScore} enabled={!stale}/></>;
  return <><div className="match-score-anchor">{compact&&!scheduled&&<div className="match-sticky-score" aria-label="Marcador del partido"><span><TeamLogo team={match.away} size={28}/><b>{match.away}</b></span><strong>{score}</strong><span><b>{match.home}</b><TeamLogo team={match.home} size={28}/></span><small>{label}</small></div>}</div><section ref={heroRef} className={'match-page-hero match-broadcast'+(scheduled?' is-pregame':'')} style={{'--away-color':colors[match.away]??'#2364a4','--home-color':colors[match.home]??'#087f8c'} as CSSProperties} aria-label="Ficha del partido">
   <div className="match-watermark away" aria-hidden="true"><TeamLogo team={match.away} size={300}/></div><div className="match-watermark home" aria-hidden="true"><TeamLogo team={match.home} size={300}/></div>
   <div className="match-page-team"><TeamLogo team={match.away} size={80}/><div><small>Visitante · {match.away}</small><h2>{match.awayName}</h2>{awayRecord&&<span className="match-team-record" title="Récord de temporada regular">{awayRecord.wins} V · {awayRecord.losses} D</span>}</div></div>
