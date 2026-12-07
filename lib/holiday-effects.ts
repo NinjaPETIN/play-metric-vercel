@@ -1,7 +1,7 @@
-export function snowfallState({enabled,reduced,savingData,visible}:{enabled:boolean;reduced:boolean;savingData:boolean;visible:boolean}){
+export function snowfallState({enabled,visible}:{enabled:boolean;visible:boolean}){
  if(!enabled)return 'off';
  if(!visible)return 'paused';
- return reduced||savingData?'settled':'falling';
+ return 'falling';
 }
 // Stable distribution starts across the entire viewport; animation never updates React.
 export function snowParticles(compact:boolean){return Array.from({length:compact?32:64},(_,i)=>{

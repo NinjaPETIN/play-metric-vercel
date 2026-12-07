@@ -1,10 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {snowfallState,snowParticles} from '../lib/holiday-effects';
-const on={enabled:true,reduced:false,savingData:false,visible:true};
-test('seasonal snow stays visible, settles for reduced motion or data saving and pauses in background tabs',()=>{
+const on={enabled:true,visible:true};
+test('seasonal snow keeps falling while visible and pauses only in background tabs',()=>{
  assert.equal(snowfallState(on),'falling');assert.equal(snowfallState({...on,enabled:false}),'off');
- for(const patch of [{reduced:true},{savingData:true}])assert.equal(snowfallState({...on,...patch}),'settled');
  assert.equal(snowfallState({...on,visible:false}),'paused');assert.equal(snowfallState({...on,enabled:false,visible:false}),'off');
 });
 test('snow starts evenly through the viewport with a bounded, deterministic mobile budget',()=>{

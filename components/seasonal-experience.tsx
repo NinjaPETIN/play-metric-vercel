@@ -7,12 +7,11 @@ const promotionKey='statlane:promotion:hidden';
 const Context=createContext<{commercial:PublicCommercial|null}>({commercial:null});
 export const useSeasonalExperience=()=>useContext(Context);
 const subscribeHydration=()=>()=>{};
-const connection=()=> (navigator as Navigator&{connection?:EventTarget&{saveData?:boolean}}).connection;
-function subscribeEnvironment(notify:()=>void){const media=[window.matchMedia('(prefers-reduced-motion: reduce)'),window.matchMedia('(max-width:700px)')],link=connection();media.forEach(m=>m.addEventListener('change',notify));document.addEventListener('visibilitychange',notify);link?.addEventListener('change',notify);return()=>{media.forEach(m=>m.removeEventListener('change',notify));document.removeEventListener('visibilitychange',notify);link?.removeEventListener('change',notify);};}
-const environment=()=>[window.matchMedia('(prefers-reduced-motion: reduce)').matches,window.matchMedia('(max-width:700px)').matches,document.visibilityState==='visible',connection()?.saveData===true].map(Boolean).join(':');
+function subscribeEnvironment(notify:()=>void){const media=window.matchMedia('(max-width:700px)');media.addEventListener('change',notify);document.addEventListener('visibilitychange',notify);return()=>{media.removeEventListener('change',notify);document.removeEventListener('visibilitychange',notify);};}
+const environment=()=>[window.matchMedia('(max-width:700px)').matches,document.visibilityState==='visible'].join(':');
 export default function SeasonalExperience({initial,children}:{initial:PublicCommercial;children:ReactNode}){
  const [commercial,setCommercial]=useState(initial),[dismissed,setDismissed]=useState('');
- const hydrated=useSyncExternalStore(subscribeHydration,()=>true,()=>false),conditions=useSyncExternalStore(subscribeEnvironment,environment,()=> 'false:true:true:false').split(':').map(s=>s==='true'),[reduced,compact,visible,savingData]=conditions,weather=snowfallState({enabled:commercial.holiday,reduced,savingData,visible});
+ const hydrated=useSyncExternalStore(subscribeHydration,()=>true,()=>false),[compact,visible]=useSyncExternalStore(subscribeEnvironment,environment,()=> 'true:true').split(':').map(s=>s==='true'),weather=snowfallState({enabled:commercial.holiday,visible});
  useEffect(()=>{const restore=()=>{try{setDismissed(localStorage.getItem(promotionKey)??'');}catch{}};restore();window.addEventListener('storage',restore);return()=>window.removeEventListener('storage',restore);},[]);
  useEffect(()=>{document.documentElement.dataset.holiday=commercial.holiday?'christmas':'off';return()=>{delete document.documentElement.dataset.holiday;};},[commercial.holiday]);
  useEffect(()=>{document.documentElement.dataset.snow=weather;return()=>{delete document.documentElement.dataset.snow;};},[weather]);
