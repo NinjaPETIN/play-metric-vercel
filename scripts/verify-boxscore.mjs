@@ -4,7 +4,7 @@ import {mockBrowserData,game} from './browser-fixtures.mjs';
 export async function verifyBoxscore({page,width,origin,output}) {
  await page.unrouteAll({behavior:'ignoreErrors'});await mockBrowserData(page);
  await page.goto(origin+'/partidos/'+game.nbaId+'?matchTab=live');
- const tables=page.locator('.live-box-unified'),nav=page.getByLabel('Seguimiento del partido',{exact:true});await tables.waitFor();
+ const tables=page.locator('.live-box-unified:visible'),nav=page.getByLabel('Seguimiento del partido',{exact:true});await tables.waitFor();await nav.getByRole('button',{name:'Estadísticas',exact:true}).click();await page.getByLabel('Formato de estadísticas',{exact:true}).waitFor();await nav.getByRole('button',{name:'Resumen',exact:true}).click();await page.locator('.live-recent-panel:visible').waitFor();
  const design=()=>tables.locator('.live-box-team').first().evaluate(team=>{
   const css=s=>{const c=getComputedStyle(team.querySelector(s));return [c.fontSize,c.padding,c.backgroundImage,...(/portrait|icon/.test(s)?[c.width,c.height]:[])]};
   return {header:css('.live-box-team-title'),name:css('.live-box-name'),portrait:css('.live-box-portrait'),points:css('tbody td.live-stat-points'),button:css('.sl-player-tools .icon')};
