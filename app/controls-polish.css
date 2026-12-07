@@ -70,3 +70,5 @@ html[data-theme=light] .account-popover .account-menu-signout{color:#aa2643}
 @media(max-width:380px){.account-popover .account-menu-plan{gap:7px;padding:12px 10px}.account-menu-plan>a{font-size:10px;padding-inline:8px}.account-popover .reading-controls select{font-size:16px}}
 @keyframes account-popover-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){html[data-theme] .account-menu-panel.account-popover{animation:none}html[data-theme] .app.editorial.statlane-next :is(.button,.more-analysis-actions>summary,.reference-primary-tabs button,.profile-section-nav a,.analysis-tabs button,.lab-inspector-direction button){transition:none}}
+
+html[data-theme] .app.editorial.statlane-next.player-workspace :is(.reference-markets,.profile-section-nav,.profile-analysis-main [id^="perfil-"]){scroll-margin-top:var(--profile-control-offset,150px);scroll-margin-bottom:calc(112px + env(safe-area-inset-bottom))}
