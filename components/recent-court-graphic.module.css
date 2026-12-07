@@ -27,3 +27,6 @@
 .stage{padding:12px 8px;min-height:0}.markupSurface{max-width:880px;margin-inline:auto}.shotCard{top:30%}.shotBody b{font-size:12px}.shotBody small{font-size:10px;overflow-wrap:anywhere}@media(max-width:420px){.stage{padding:10px 4px;min-height:0}.shotCard{top:24%}.shotBody b{font-size:10px}.shotBody small{font-size:8px}}
 .stage{container-type:inline-size}
 @container (max-width:600px){.shotCard,.shotCard.cardLeft{position:relative;inset:auto;width:100%;max-width:none;margin-top:10px;border-radius:10px}.shotCard>strong{padding:8px 10px;font-size:12px}.shotOutcome{padding:6px 10px;font-size:11px}.shotBody{padding:8px 10px;align-items:center;gap:10px}.shotBody>span{flex:1;min-width:0}.shotBody b{font-size:12px}.shotBody small{font-size:10px}.shotBody :global(.live-box-portrait){width:40px;height:48px}}
+.shotCard{background:var(--panel);color:var(--text);border-color:var(--border);box-shadow:var(--surface-shadow)}.shotCard>strong{background:#535ce0;color:#fff}.shotOutcome{background:var(--soft);color:var(--text)}.shotBody b{color:var(--text)}.shotBody small{color:var(--muted);text-align:left}
+.shotOutcome time{color:var(--text);font-weight:600}
+:global(html[data-theme] .app.editorial .recent-court) .shotCard>strong{color:#fff}:global(html[data-theme] .app.editorial .recent-court) .shotBody b{color:var(--text)}
