@@ -20,7 +20,6 @@ export default function MatchCourtCenter({data,onPlayer,selection,onSelect}:{dat
  const total=(t:BoxData['teams'][number],key:'rebounds'|'assists'|'turnovers')=>{const players=t.players.filter(p=>!p.didNotPlay);return players.length&&players.every(p=>p[key]!==null)?players.reduce((s,p)=>s+p[key]!,0):null;};
  const shooting=(t:BoxData['teams'][number],key:'fieldGoals'|'threes'|'freeThrows')=>{const players=t.players.filter(p=>!p.didNotPlay);if(!players.length||players.some(p=>!p[key]))return null;const pairs=players.map(p=>p[key]!.split('-').map(Number)),made=pairs.reduce((s,p)=>s+p[0],0),attempts=pairs.reduce((s,p)=>s+p[1],0);return {made,attempts,rate:attempts?made/attempts*100:null};};
  return <section className={styles.center} aria-label="Centro de cancha">
- <header className={styles.heading}><span><i className={data.game.state==='live'?styles.live:undefined}/>{data.game.state==='final'?'Final':'En juego'} · {data.game.period<=4?'C'+data.game.period:'TE'+(data.game.period-4)} · {data.game.clock}</span><b>{data.game.away} {data.game.awayScore}–{data.game.homeScore} {data.game.home}</b></header>
  <CourtPlayback data={data} selection={selection} onSelect={onSelect} onPlayer={onPlayer}/>
  <div className={styles.tabs} role="group" aria-label="Paneles de la cancha">{tabs.map(([key,label])=><button type="button" key={key} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}</div>
  <div className={styles.panel}>

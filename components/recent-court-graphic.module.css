@@ -22,3 +22,8 @@
 .marker{cursor:pointer}.marker:focus{outline:none}.marker:focus circle:last-child{stroke:#fff;stroke-width:.8}.basketPulse{transform-box:fill-box;transform-origin:center;animation:basket-pulse .8s ease-out 2}@keyframes basket-pulse{0%{opacity:.4;transform:scale(.7)}70%{opacity:1;transform:scale(1.35)}100%{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:reduce){.basketPulse{animation:none}}
 
 .markupSurface{position:relative;min-width:0}.markupSurface>svg{display:block;width:100%;height:auto}.markupSurface :global(.visual-markup-overlay){position:absolute;inset:0;height:100%;transform:none!important;box-shadow:none!important}.stage :global(.visual-markup-overlay){transition:none}
+
+/* Current play only: one court, no cumulative shot cloud or second scoreboard. */
+.stage{padding:12px 8px;min-height:0}.markupSurface{max-width:880px;margin-inline:auto}.shotCard{top:30%}.shotBody b{font-size:12px}.shotBody small{font-size:10px;overflow-wrap:anywhere}@media(max-width:420px){.stage{padding:10px 4px;min-height:0}.shotCard{top:24%}.shotBody b{font-size:10px}.shotBody small{font-size:8px}}
+.stage{container-type:inline-size}
+@container (max-width:600px){.shotCard,.shotCard.cardLeft{position:relative;inset:auto;width:100%;max-width:none;margin-top:10px;border-radius:10px}.shotCard>strong{padding:8px 10px;font-size:12px}.shotOutcome{padding:6px 10px;font-size:11px}.shotBody{padding:8px 10px;align-items:center;gap:10px}.shotBody>span{flex:1;min-width:0}.shotBody b{font-size:12px}.shotBody small{font-size:10px}.shotBody :global(.live-box-portrait){width:40px;height:48px}}

@@ -16,15 +16,24 @@ test('official timeouts never invent a team, empty feeds are safe and technical 
  assert.equal(recentCourt([],['LAC','GSW']).action,undefined);
 });
 
-test('a shot remains visible after a rebound, with its own clock and outcome',()=>{
+test('a newer non-shot replaces the previous shot instead of leaving old attempts on the live court',()=>{
  const miss={...shot,shot:{made:false,value:3 as const}};
  const rebound={...shot,id:'2',text:'Defensive rebound',clock:'1:49',shotLocation:null};
  const result=recentCourt([miss,rebound],['LAC','GSW']);
  assert.equal(result.action?.id,'2');
- assert.deepEqual(result.shot,{play:miss,made:false,value:3});
+ assert.equal(result.shot,null);
+ for(const text of ['Defensive rebound','Player shooting foul','Player enters the game','End of Game','End of the 4th Quarter'])assert.equal(recentCourt([miss,{...rebound,text}],['LAC','GSW']).shot,null);
  const made={...shot,id:'3',period:2,text:'Player makes layup',pointsAdded:2,shotLocation:null};
  assert.equal(recentCourt([miss,{...rebound,period:2}],['LAC','GSW']).shot,null);
  const basket=recentCourt([miss,made],['LAC','GSW']).shot;
  assert.equal(basket?.made,true);
  assert.equal(basket?.play.shotLocation,null);
+});
+
+test('only the exact newest shot is shown, including same-clock events and explicit non-shot classifications',()=>{
+ const first={...shot,id:'first',shot:{made:false,value:3 as const}};
+ const last={...shot,id:'last',shot:{made:true,value:2 as const},text:'Player makes layup'};
+ assert.equal(recentCourt([first,last],['LAC','GSW']).shot?.play.id,'last');
+ assert.equal(recentCourt([last,{...first,shot:null}],['LAC','GSW']).shot,null);
+ assert.equal(recentCourt([first,{...last,text:'Full timeout',shot:null}],['LAC','GSW']).shot,null);
 });
