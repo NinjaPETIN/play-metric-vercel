@@ -23,3 +23,5 @@ export const affiliateAdminAction=z.discriminatedUnion('action',[
  z.object({action:z.literal('payout'),id,cents:cents.min(1),reference,confirmed:z.literal(true)}).strict()
 ]);
 export type AffiliateAdminAction=z.infer<typeof affiliateAdminAction>;
+
+export function canCaptureReferral(request:Request){const mode=request.headers.get('sec-fetch-mode'),destination=request.headers.get('sec-fetch-dest');return !request.headers.has('next-router-prefetch')&&!/prefetch/i.test(request.headers.get('purpose')??'')&&((!mode&&!destination)||(mode==='navigate'&&destination==='document'));}

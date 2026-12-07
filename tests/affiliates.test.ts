@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createClient} from '@libsql/client';
 import {AffiliateStore} from '../lib/affiliate-store';
-import {affiliateCode,splitAffiliate,affiliateAdminAction} from '../lib/affiliate-types';
+import {affiliateCode,splitAffiliate,affiliateAdminAction,canCaptureReferral} from '../lib/affiliate-types';
 import {GET as accountGet,POST as accountPost} from '../app/api/account/affiliates/route';
 import {GET as adminGet,POST as adminPost} from '../app/api/admin/affiliates/route';
 const start=Date.parse('2026-12-07T12:00:00Z');
@@ -20,3 +20,5 @@ test('expired conversion windows, future or reordered dates, excessive fees and 
 test('concurrent first-payment and payout attempts cannot allocate commissions or money twice',async()=>{const {db,store,advance}=await fixture();try{await store.claim('customer','TIPSTER-UNO');await Promise.allSettled([store.manage('owner',pay('customer','same-invoice')),store.manage('owner',pay('customer','same-invoice'))]);const a=await store.dashboard('tipster');assert.equal(a.payments.length,1);assert.equal(a.totals.earned,315);advance(31);await Promise.allSettled(['transfer-a','transfer-b'].map(reference=>store.manage('owner',affiliateAdminAction.parse({action:'payout',id:'tipster',cents:315,reference,confirmed:true}))));const b=await store.dashboard('tipster');assert.equal(b.totals.paid,315);assert.equal(b.payouts.length,1);assert.equal(b.totals.available,0);}finally{db.close();}});
 
 test('public referral errors distinguish unavailable storage from invalid codes without leaking internals',async()=>{const old=process.env.TURSO_DATABASE_URL;delete process.env.TURSO_DATABASE_URL;try{const bad=await referralGet(new Request('https://statlane.test/r/bad'),{params:Promise.resolve({code:'<bad>'})});assert.equal(bad.status,400);const unavailable=await referralGet(new Request('https://statlane.test/r/TIPSTER-NO-DB'),{params:Promise.resolve({code:'TIPSTER-NO-DB'})});assert.equal(unavailable.status,503);assert.doesNotMatch(await unavailable.text(),/TURSO|SQL|token|database/i);}finally{if(old!==undefined)process.env.TURSO_DATABASE_URL=old;}});
+
+test('referrals ignore hidden resources, frames and speculative loads while allowing normal navigation',()=>{const request=(headers:Record<string,string>)=>new Request('https://statlane.test/r/TIPSTER',{headers});assert.equal(canCaptureReferral(request({'sec-fetch-mode':'navigate','sec-fetch-dest':'document'})),true);assert.equal(canCaptureReferral(request({})),true);const cases:Record<string,string>[]=[{'sec-fetch-mode':'no-cors','sec-fetch-dest':'image'},{'sec-fetch-mode':'navigate','sec-fetch-dest':'iframe'},{'sec-fetch-mode':'cors','sec-fetch-dest':'empty'},{purpose:'prefetch'},{'next-router-prefetch':'1'}];for(const headers of cases)assert.equal(canCaptureReferral(request(headers)),false);});
