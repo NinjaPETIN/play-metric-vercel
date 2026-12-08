@@ -39,3 +39,6 @@
 @media(min-width:1101px){.heroPlayer{left:-62%;width:115%}.preview,.compactGames{width:76%}.preview figcaption strong{font-size:clamp(14px,1.3vw,21px)}}
 .content .preview .hit b{color:#c8a9ff!important}.content .plan .price{color:var(--landing-text)!important}.content .plan .planTag{color:#211331!important}
 .content a.primary,.header a.primary{color:#211331!important}
+/* The real schedule may contain one match or many: never leave empty grid slots. */
+.games{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:#8d6eac transparent}.game{flex:1 0 180px;min-width:0;scroll-snap-align:start}.gameScore{display:grid;grid-template-columns:1fr auto 1fr}.gameScore>span:first-child{justify-self:start}.gameScore>span:last-child{justify-self:end}.gameScore :global(.team-logo:has(.team-logo-fallback)){display:none}.compactGames .game{flex-basis:auto}
+@media(max-width:760px){.gameScore>strong{width:auto;order:0}.gameScore>span{gap:4px}}
