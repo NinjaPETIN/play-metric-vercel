@@ -1,3 +1,4 @@
+import {verifyLandingRotation} from './verify-landing-rotation.mjs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {mockBrowserData,calendar,game} from './browser-fixtures.mjs';
@@ -8,13 +9,13 @@ export async function verifyLanding({page,width,origin,output}){
  await page.setViewportSize({width,height:960});
  await page.goto(origin+'/');await page.locator('[data-landing-content]').waitFor();await page.evaluate(()=>document.fonts.ready);
  assert.equal(await page.locator('h1').count(),1);assert.match(await page.locator('h1').innerText(),/Cada partido\.\s*Otra lectura\./i);
- assert.equal(await page.locator('[data-landing-content] [data-hit=true]').count(),7);assert.equal(await page.locator('[data-landing-content] [data-hit=false]').count(),3);
- assert.equal(await page.locator('[data-landing-content]').getByText('Ejemplo ilustrativo',{exact:true}).count(),1);
+ assert.equal(await page.locator('[data-hero-preview][data-active=true] [data-hit=true]').count(),7);assert.equal(await page.locator('[data-hero-preview][data-active=true] [data-hit=false]').count(),3);
+ assert.equal(await page.locator('[data-hero-preview][data-active=true]').getByText('Ejemplo ilustrativo',{exact:true}).count(),1);
  for(const href of ['/?view=markets','/?view=calendar','/comunidad','/planes','/planes#plan-pro','/planes#plan-elite','/privacidad'])assert.ok(await page.locator(`[data-landing-content] a[href="${href}"]`).count(),href+' is reachable');
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,'Public cover fits the viewport');
  const order=await page.locator('[data-landing-content]').evaluate(e=>Array.from(e.children).filter(n=>n.tagName==='SECTION').map(n=>n.getAttribute('aria-labelledby')));
  assert.deepEqual(order,['arena-title','landing-distribution','landing-live','landing-community','landing-plans','landing-faq']);
- const bars=page.locator('[data-landing-content] [data-hit]');await bars.first().focus();assert.ok(await bars.first().evaluate(e=>getComputedStyle(e.lastElementChild).visibility==='visible'),'Bar explanations are available with a keyboard');
+ const bars=page.locator('[data-hero-preview][data-active=true] [data-hit]');await bars.first().focus();assert.ok(await bars.first().evaluate(e=>getComputedStyle(e.lastElementChild).visibility==='visible'),'Bar explanations are available with a keyboard');
  for(const index of [0,9]){const bar=bars.nth(index);if(width<761)await bar.tap();else await bar.hover();const bounds=await bar.locator('span').boundingBox();assert.ok(bounds&&bounds.x>=0&&bounds.x+bounds.width<=width,'First and last bar tooltip must fit');}
  const faq=page.getByText('¿Cómo se leen las líneas?',{exact:true});await faq.click();assert.equal(await faq.locator('..').getAttribute('open'),'');assert.match(await faq.locator('..').innerText(),/32 o más/);await faq.click();
  if(width<=760){const toggle=page.getByLabel('Abrir menú de la portada',{exact:true});await toggle.click();await page.getByRole('navigation',{name:'Menú móvil de la portada'}).getByRole('link',{name:'Planes',exact:true}).click();assert.equal(await toggle.locator('..').getAttribute('open'),null);assert.equal(new URL(page.url()).hash,'#planes');await toggle.click();await page.keyboard.press('Escape');assert.equal(await toggle.locator('..').getAttribute('open'),null);}
@@ -30,5 +31,6 @@ export async function verifyLanding({page,width,origin,output}){
  await page.route('**/api/nba/calendar',r=>r.fulfill({json:{...calendar,games:[{...calendar.games[0],startsAt,date:new Date(startsAt).toLocaleDateString('en-CA',{timeZone:'America/New_York'}),status:2}]}}));
  await page.route('**/api/nba/live',r=>r.fulfill({json:{provider:'ESPN',status:'stale',fetchedAt:new Date().toISOString(),checkedAt:new Date().toISOString(),games:[liveGame]}}));
  await page.evaluate(()=>sessionStorage.removeItem('pm:read:v6:/api/nba/calendar'));await page.goto(origin+'/');const scoreboard=page.getByRole('region',{name:'Marcador de la jornada',exact:true});await scoreboard.getByText('Lectura atrasada',{exact:true}).waitFor();assert.equal(await scoreboard.locator('[data-live=true]').count(),0,'A stale feed cannot claim to be live');const singleMatch=page.getByRole('region',{name:'Partidos de la jornada NBA',exact:true}).getByRole('link').last();assert.equal(await singleMatch.evaluate(e=>e.getBoundingClientRect().width>=e.parentElement.getBoundingClientRect().width-2),true,'A single match fills its schedule row');
+ await verifyLandingRotation({page,width,origin,output});
  console.log('✓ Landing '+width+': cover, responsive layout, truthful examples, chart details, menu, FAQ, real routes, plans and separate workspace');
 }

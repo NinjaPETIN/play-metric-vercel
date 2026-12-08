@@ -1,0 +1,68 @@
+'use client';
+
+import {useEffect,useRef,useState} from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
+import {ArrowRight} from 'lucide-react';
+import LandingGames from './landing-games';
+import {landingSlides,landingRotationMs,type LandingSlide} from './landing-slides';
+import styles from './public-landing.module.css';
+
+const number=(value:number)=>value.toLocaleString('es-AR');
+
+function ResultsPreview({slide,active}:{slide:LandingSlide;active:boolean}){
+ const hits=slide.results.filter(value=>value>slide.line).length;
+ const scale=Math.ceil(Math.max(...slide.results,slide.line)/10)*10+10;
+ return <figure className={styles.preview} aria-labelledby={'landing-preview-'+slide.id} aria-hidden={!active} inert={!active} data-hero-preview={slide.id} data-active={active}>
+  <figcaption><div><small>EXPLORÁ UNA LÍNEA</small><strong id={'landing-preview-'+slide.id}>{slide.name}</strong><span>Puntos · Más de {number(slide.line)}</span></div><div className={styles.hit}><b>{Math.round(hits/slide.results.length*100)}%</b><small>{hits} de {slide.results.length} partidos</small></div></figcaption>
+  <div className={styles.chartHeading}><span>Últimos {slide.results.length} partidos</span><small>Ejemplo ilustrativo</small></div>
+  <div className={styles.chart} role="group" aria-label={`Ejemplo ilustrativo de ${slide.name}: ${slide.results.length} resultados comparados con más de ${number(slide.line)} puntos`}>
+   <div className={styles.threshold} style={{top:(100-slide.line/scale*100)+'%'}}><span>{number(slide.line)}</span></div>
+   {slide.results.map((value,i)=><div className={styles.barSlot} key={i}><span className={styles.bar} data-hit={value>slide.line} style={{height:(value/scale*100)+'%'}} tabIndex={active?0:-1} aria-label={`Partido de ejemplo ${i+1}: ${value} puntos, ${value>slide.line?'superó':'no superó'} ${number(slide.line)}`}><b>{value}</b><span className={styles.barTip}>Partido {i+1} · {value} puntos<br/>{value>slide.line?'Superó':'No superó'} {number(slide.line)}</span></span></div>)}
+  </div>
+  <div className={styles.chartFoot}><span>Más antiguos → Más recientes</span><Link href="/?view=markets" tabIndex={active?undefined:-1}>Analizar jugadores <ArrowRight size={14}/></Link></div>
+ </figure>;
+}
+
+export default function LandingHero(){
+ const [index,setIndex]=useState(0),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[failed,setFailed]=useState<number[]>([]);
+ const root=useRef<HTMLElement>(null),ready=useRef(new Set<number>());
+ const interacting=hovered||focused;
+ useEffect(()=>{
+  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer:ReturnType<typeof setTimeout>|undefined,inView=true;
+  const stopped=()=>interacting||media.matches||document.visibilityState!=='visible'||!inView;
+  const schedule=()=>{
+   clearTimeout(timer);
+   if(stopped())return;
+   timer=setTimeout(()=>{
+    if(stopped()){schedule();return;}
+    setIndex(current=>{
+     for(let offset=1;offset<landingSlides.length;offset++){
+      const candidate=(current+offset)%landingSlides.length;
+      if(ready.current.has(candidate))return candidate;
+     }
+     return current;
+    });
+    schedule();
+   },landingRotationMs);
+  };
+  const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);schedule();},{threshold:.1});
+  if(root.current)observer?.observe(root.current);
+  document.addEventListener('visibilitychange',schedule);media.addEventListener('change',schedule);schedule();
+  return()=>{clearTimeout(timer);observer?.disconnect();document.removeEventListener('visibilitychange',schedule);media.removeEventListener('change',schedule);};
+ },[interacting]);
+ const slide=landingSlides[index];
+ return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-landing-rotation data-slide={slide.id} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}>
+  <div className={styles.heroCopy}><span className={styles.kicker}>NBA · ESTADÍSTICAS EN CONTEXTO</span>
+   <h1 id="arena-title" className={styles.rotatingHeading} aria-label={slide.heading.join(' ')}>{landingSlides.map((item,i)=><span key={item.id} className={styles.headlineFrame} data-active={i===index} data-long={i>=2} aria-hidden="true"><span>{item.heading[0]}</span><em>{item.heading[1]}</em></span>)}</h1>
+   <p>Estadísticas, contexto y comunidad para entender la NBA.</p>
+   <div className={styles.actions}><Link className={styles.primary} href="/?view=markets">Abrir el laboratorio <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/?view=calendar">Ver la jornada</Link></div>
+  </div>
+  <div className={styles.heroArt} data-seasonal-frost data-landing-hero-art onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)}>
+   <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 100vw, 55vw" loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
+   <div className={styles.previewStage}>{landingSlides.map((item,i)=><ResultsPreview key={item.id} slide={item} active={i===index}/>)}</div>
+   <LandingGames compact/>
+  </div>
+ </section>;
+}

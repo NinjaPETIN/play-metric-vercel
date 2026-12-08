@@ -1,4 +1,4 @@
-/* One responsive composition, shared by the public cover and the signed-in home. */
+/* Public cover. The signed-in workspace keeps its own layout. */
 @font-face{font-family:StatlaneDisplay;src:url('/fonts/barlow-condensed-latin-700.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
 .page,.content{--landing-bg:#100f19;--landing-panel:#1b1927;--landing-border:#444052;--landing-text:#f5f1ff;--landing-muted:#c5bed4;--landing-accent:#c8a9ff;--landing-ink:#211331;color:var(--landing-text);background:var(--landing-bg);font:400 14px/1.65 Poppins,Arial,sans-serif;isolation:isolate}
 .page{min-height:100vh}.page>main{padding:0;margin:0;max-width:none;width:100%}.content{width:100%;min-width:0}
@@ -42,3 +42,12 @@
 /* The real schedule may contain one match or many: never leave empty grid slots. */
 .games{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 0 6px;scrollbar-width:thin;scrollbar-color:#8d6eac transparent}.game{flex:1 0 180px;min-width:0;scroll-snap-align:start}.gameScore{display:grid;grid-template-columns:1fr auto 1fr}.gameScore>span:first-child{justify-self:start}.gameScore>span:last-child{justify-self:end}.gameScore :global(.team-logo:has(.team-logo-fallback)){display:none}.compactGames .game{flex-basis:auto}
 @media(max-width:760px){.gameScore>strong{width:auto;order:0}.gameScore>span{gap:4px}}
+/* Automatic public-cover portraits; the workspace does not import this component. */
+.hero .rotatingHeading{display:grid;min-width:0;position:relative}.headlineFrame{grid-area:1/1;display:block;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}.headlineFrame>span,.headlineFrame>em{display:block}.headlineFrame[data-active=true]{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}.headlineFrame[data-long=true]{font-size:clamp(36px,3.85vw,76px);align-self:center}
+.heroPortraits{position:absolute;inset:0;z-index:-1;pointer-events:none}.heroPortraits .heroPlayer{display:block;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s linear .55s}.heroPortraits .heroPlayer[data-active=true]{opacity:1;visibility:visible;transition:opacity .55s ease,visibility 0s}.heroPortraits .heroPlayer[data-failed=true]{visibility:hidden;opacity:0}
+.previewStage{width:88%;max-width:640px;display:grid;min-width:0}.previewStage>.preview{grid-area:1/1;width:100%;max-width:none;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease,visibility 0s linear .55s}.previewStage>.preview[data-active=true]{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .55s ease,visibility 0s}
+@media(min-width:1101px){.previewStage{width:76%}}
+@media(max-width:1100px){.previewStage{width:100%}}
+@media(max-width:760px){.heroPortraits{position:relative;inset:auto;z-index:0;width:100%;height:250px;overflow:hidden;border-radius:12px;background:radial-gradient(ellipse at 50% 75%,#73529b55,transparent 72%)}.heroPortraits .heroPlayer{display:block;left:50%;bottom:calc(-40% - 8px);width:140%;height:140%;max-width:none;transform:translateX(-50%);object-fit:contain;object-position:center bottom;filter:drop-shadow(0 6px 20px #0004);mask-image:linear-gradient(#000 82%,transparent)}.heroArt::after{display:none}.heroArt{gap:12px}.hero .headlineFrame[data-long=true]{font-size:clamp(29px,7.8vw,46px)}.previewStage{width:100%;max-width:none}}
+@media(max-width:360px){.heroPortraits{height:220px}.hero .headlineFrame[data-long=true]{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.headlineFrame,.heroPortraits .heroPlayer,.previewStage>.preview{transition:none!important}}
