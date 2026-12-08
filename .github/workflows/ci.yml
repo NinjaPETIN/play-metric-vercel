@@ -53,3 +53,6 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Probar recorridos en PC y celular
         run: npm run check:browser
+
+      - name: Probar acceso y recuperación de contraseña
+        run: npm run check:auth

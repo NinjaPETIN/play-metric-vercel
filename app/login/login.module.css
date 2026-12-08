@@ -41,3 +41,20 @@
 @media(max-width:600px){.header{min-height:76px;padding:18px 24px;gap:12px}.header :global(.pm-auth-logo){font-size:22px}.back{width:44px;flex:none}.back span{display:none}.main{padding:36px 16px}.card{max-width:440px;padding:28px 24px;border-radius:18px}.card h1{font-size:26px;max-width:290px;letter-spacing:-.6px}.description{margin-bottom:26px;font-size:13px}.footer{padding:12px 20px;font-size:10px;gap:14px}.google{gap:10px;font-size:13px}.shell :global(.email-login label){font-size:13px}.shell :global(.email-login button.pm-auth-primary){font-size:13px}}
 @media(max-width:359px){.header{padding-inline:20px}.main{padding:28px 12px}.card{padding:26px 20px}.card h1{font-size:24px}.google{padding-inline:10px;gap:9px}.footer{padding-inline:16px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.google,.shell :global(.email-login button.pm-auth-primary){transition:none}}
+
+.shell :global(.auth-methods){display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:20px 0 0;padding:4px;border:1px solid var(--login-border);border-radius:10px;background:#14121c}
+.shell :global(.auth-methods a){display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;color:var(--login-muted);font-size:12px;text-decoration:none;border-radius:7px;text-align:center}
+.shell :global(.auth-methods a[aria-current=page]){background:#30273f;color:#e4d4fc;font-weight:600}
+.shell :global(.auth-text-link){display:inline-flex;align-items:center;min-height:44px;color:var(--login-accent);font-size:12px;line-height:1.7;text-decoration:underline;text-underline-offset:3px}
+.shell :global(.auth-return){margin-top:12px}
+.shell :global(.password-input){position:relative;display:block}
+.shell :global(.password-input input){padding-right:52px}
+.shell :global(.password-input button){position:absolute;right:3px;top:3px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--login-muted);cursor:pointer}
+.shell :global(.password-input button):hover{background:#30273f;color:var(--login-text)}
+.shell :global(.auth-success){display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;padding:14px;border:1px solid #46705e;border-radius:9px;background:#1c3027;color:#c0ebd4;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
+.shell :global(.auth-success svg){flex:none;margin-top:3px}
+.shell :global(.auth-success p){margin:0}
+.shell :global(.password-recovery .auth-success){margin:0}
+.shell :global(.pm-auth-alert a){color:#ffdbc1;text-decoration:underline;text-underline-offset:3px}
+.shell :global(.auth-recovery-button){display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 16px;border-radius:10px;background:#b595e4;color:#171020;text-decoration:none;font-size:14px;font-weight:600;line-height:1.5}
+.shell :global(.auth-recovery-button):hover{background:#c5a9ef}

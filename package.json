@@ -17,7 +17,8 @@
     "check": "npm run lint && npm run typecheck && npm test",
     "check:experience": "node scripts/verify-experience.mjs",
     "audit:production": "npm audit --omit=dev --audit-level=moderate",
-    "check:browser": "node --import tsx scripts/verify-browser.mjs"
+    "check:browser": "node --import tsx scripts/verify-browser.mjs",
+    "check:auth": "node scripts/verify-auth.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
