@@ -8,6 +8,6 @@ test('seasonal snow keeps falling while visible and pauses only in background ta
 });
 test('snow starts evenly through the viewport with a bounded, deterministic mobile budget',()=>{
  const mobile=snowParticles(true),desktop=snowParticles(false);assert.equal(mobile.length,32);assert.equal(desktop.length,64);assert.deepEqual(snowParticles(false),desktop);
- for(const p of desktop){assert.ok(p.x>=0&&p.x<100);assert.ok(p.y>=0&&p.y<100);assert.ok(p.size>=2&&p.size<=12);assert.ok(p.duration>=12&&p.duration<=24);assert.ok(p.delay<=0&&p.delay>-p.duration);assert.ok(p.opacity>=.38&&p.opacity<=.8);assert.ok(Math.abs(p.drift)<=60);}
+ for(const p of desktop){assert.ok(p.x>=0&&p.x<100);assert.ok(p.y>=0&&p.y<100);assert.ok(p.size>=2&&p.size<=12);assert.ok(p.duration>=18&&p.duration<=30);assert.ok(p.delay<=0&&p.delay>-p.duration);assert.ok(p.opacity>=.48&&p.opacity<=.8);assert.ok(Math.abs(p.drift)<=60);}
  assert.equal(new Set(mobile.map(p=>Math.floor(p.y/20))).size,5);assert.equal(new Set(mobile.map(p=>Math.floor(-p.delay/p.duration*5))).size,5);
 });

@@ -1,19 +1,75 @@
-/* Winter identity: restrained framing, visible snowfall, no illuminated ornaments. */
-.holiday-ribbon{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:32px;overflow:hidden;border-bottom:1px solid #c2d2e52b;background:linear-gradient(100deg,#111923,#171626 48%,#111923);color:#dde5f2}
-.holiday-greeting{position:relative;z-index:1;display:flex;align-items:center;gap:9px;padding:6px 18px;font:500 10px/1.8 Poppins,Arial,sans-serif;letter-spacing:1.1px;text-transform:uppercase}.holiday-greeting>svg{color:#c5b5ed}.holiday-greeting strong{font-weight:700;color:#f0effa}
-.holiday-greenery{position:absolute;inset:0 auto auto 0;width:180px;height:60px;background:url('/holiday/garland.webp') left top/180px 60px no-repeat;opacity:.55;mask-image:linear-gradient(90deg,#000,transparent);pointer-events:none;z-index:0}.holiday-greenery.right{left:auto;right:0;transform:scaleX(-1)}
-.holiday-snowfield{position:fixed;inset:0;z-index:60;overflow:hidden;pointer-events:none;user-select:none;contain:strict}.holiday-snowfield *{pointer-events:none!important}
-.holiday-particle{position:absolute;left:var(--snow-x);top:-18px;display:block;width:var(--snow-size);height:var(--snow-size);opacity:var(--snow-opacity);color:#eef6ff;font:normal var(--snow-size)/1 Arial,sans-serif;animation:holiday-snowfall var(--snow-time) linear var(--snow-delay) infinite}
-.holiday-particle.grain{border-radius:50%;background:#eff7ff;box-shadow:0 0 3px #d9ebff35}.holiday-particle.grain:nth-child(4n){filter:blur(.7px)}.holiday-particle.crystal{color:#e8f1ff}
-@keyframes holiday-snowfall{from{transform:translate3d(0,-20px,0) rotate(0deg)}to{transform:translate3d(var(--snow-drift),calc(100dvh + 45px),0) rotate(90deg)}}
+/* Navidad polar — seasonal materials only; the page sections keep their order. */
+.holiday-ribbon {
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;
+  min-height:32px;overflow:hidden;border-bottom:1px solid #b5a1d94a;
+  background:radial-gradient(ellipse at 50% 0,#9f78df38,transparent 70%),linear-gradient(100deg,#141321,#2b203e 50%,#141321);color:#e9e5f6;
+}
+.holiday-ribbon::before {
+  content:'';position:absolute;inset:0;opacity:.7;pointer-events:none;
+  background-image:radial-gradient(circle at 12% 28%,#fff9 0 1px,transparent 1.5px),radial-gradient(circle at 35% 72%,#dddcff80 0 1px,transparent 1.5px),radial-gradient(circle at 73% 35%,#fff9 0 1px,transparent 1.5px),radial-gradient(circle at 89% 75%,#dddcff80 0 1px,transparent 1.5px);
+}
+.holiday-greeting{position:relative;z-index:1;display:flex;align-items:center;gap:13px;padding:6px 18px;font:500 10px/1.8 Poppins,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+.holiday-greeting>svg{color:#e0d7f7;flex-shrink:0}.holiday-greeting strong{font-weight:700;color:#f7f5ff}
+/* Crop the existing fir photograph to its snowy branches, without the ornament. */
+.holiday-greenery{position:absolute;inset:0 auto auto 0;width:230px;height:40px;background:url('/holiday/garland.webp') right top/300px 100px no-repeat;opacity:.85;mask-image:linear-gradient(90deg,#000 10%,transparent 100%);pointer-events:none;z-index:0}
+.holiday-greenery.right{left:auto;right:0;transform:scaleX(-1)}
+.holiday-snowfield{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;user-select:none;contain:strict;mask-image:linear-gradient(90deg,#000,#000c 12%,#0005 30%,#0005 70%,#000c 88%,#000)}
+.holiday-snowfield *{pointer-events:none!important}
+.holiday-particle{position:absolute;left:var(--snow-x);top:-18px;display:block;width:var(--snow-size);height:var(--snow-size);opacity:var(--snow-opacity);color:#eef6ff;animation:holiday-snowfall var(--snow-time) linear var(--snow-delay) infinite}
+.holiday-particle.grain{border-radius:50%;background:#f0f6ff;box-shadow:0 0 2px #e9edff32}.holiday-particle.crystal{color:#f2f3ff}.holiday-particle.crystal>svg{display:block;width:100%;height:100%;stroke-width:1.3}
+@keyframes holiday-snowfall{from{transform:translate3d(0,-20px,0) rotate(0deg)}to{transform:translate3d(var(--snow-drift),calc(100dvh + 45px),0) rotate(100deg)}}
 html[data-snow=paused] .holiday-particle{animation-play-state:paused}html[data-snow=off] .holiday-snowfield{display:none}
-[data-seasonal-logo]{position:relative}html[data-holiday=christmas] [data-seasonal-logo]::after{content:'';position:absolute;top:-11px;left:-7px;width:32px;height:27px;background:url('/holiday/santa-hat.svg') center/contain no-repeat;transform:rotate(-12deg);z-index:2;pointer-events:none}
-html[data-holiday=christmas] [data-seasonal-chat]{overflow:visible}html[data-holiday=christmas] [data-seasonal-chat]::after{content:'';position:absolute;right:-4px;top:-10px;width:26px;height:22px;background:url('/holiday/santa-hat.svg') center/contain no-repeat;transform:rotate(12deg);z-index:2;pointer-events:none}
-html[data-holiday=christmas] [data-seasonal-frost]{position:relative;border-color:#a8b9d345}html[data-holiday=christmas] [data-seasonal-frost]::before{content:'';position:absolute;right:0;top:0;width:100px;height:70px;border-radius:0 14px 0 0;background:radial-gradient(ellipse at top right,#e7efff28,transparent 72%);border-top:1px solid #e3ebff70;z-index:2;pointer-events:none}
-html[data-holiday=christmas] .app.editorial.statlane-next .topbar{background-image:none}html[data-holiday=christmas] .pm-auth-logo{overflow:visible}html[data-holiday=christmas] .topbar>[data-seasonal-logo]{overflow:visible}html[data-holiday=christmas] .topbar>[data-seasonal-logo]>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}html[data-holiday=christmas] .topbar>[data-seasonal-logo]>svg{flex-shrink:0}
-html[data-theme=light] .holiday-ribbon{background:linear-gradient(100deg,#e9eff4,#f2eff9 50%,#e9eff4);border-color:#a7b9cd55;color:#46556c}html[data-theme=light] .holiday-greeting strong{color:#283951}html[data-theme=light] .holiday-greeting>svg{color:#74629c}html[data-theme=light] .holiday-particle.grain{background:#7795b6;box-shadow:0 0 2px #fff}html[data-theme=light] .holiday-particle.crystal{color:#6485a8}
-@media(max-width:700px){.holiday-ribbon{min-height:28px}.holiday-greeting{font-size:9px;gap:7px;padding:4px 12px;letter-spacing:.9px}.holiday-greenery{width:85px;height:42px;background-size:125px 42px;opacity:.45}html[data-holiday=christmas] [data-seasonal-logo]::after{width:27px;height:23px;top:-10px;left:-6px}html[data-holiday=christmas] [data-seasonal-frost]::before{width:75px;height:50px}}
-/* Snowfall is explicitly enabled for the season. Reduced motion softens its speed;
-   the exception is scoped to snow so all other accessibility rules stay intact. */
+[data-seasonal-logo]{position:relative}
+html[data-holiday=christmas] [data-seasonal-logo]::after{content:'';position:absolute;top:-11px;left:-7px;width:32px;height:27px;background:url('/holiday/santa-hat.svg') center/contain no-repeat;transform:rotate(-12deg);z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px #0003)}
+html[data-holiday=christmas] [data-seasonal-chat]{overflow:visible}
+html[data-holiday=christmas] [data-seasonal-chat]::after{content:'';position:absolute;right:-3px;top:-10px;width:27px;height:23px;background:url('/holiday/santa-hat.svg') center/contain no-repeat;transform:rotate(12deg);z-index:2;pointer-events:none}
+html[data-holiday=christmas] [data-seasonal-frost]{position:relative}
+html[data-holiday=christmas] [data-seasonal-frost]::before{content:'';position:absolute;right:0;top:0;width:min(70%,260px);height:26px;background:url('/holiday/polar-frost.svg') right top/100% 100% no-repeat;border-radius:0 15px 0 0;opacity:.9;z-index:2;pointer-events:none}
+html[data-holiday=christmas] .app.editorial.statlane-next{background-image:radial-gradient(ellipse 70% 650px at 50% 0,#9670d60a,transparent 75%)}
+html[data-holiday=christmas] .app.editorial.statlane-next .topbar{background-image:none;border-bottom-color:color-mix(in srgb,var(--brand-link) 17%,var(--border))}
+html[data-holiday=christmas] :is(.pm-auth-logo,.topbar>[data-seasonal-logo]){overflow:visible}
+html[data-holiday=christmas] .topbar>[data-seasonal-logo]>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-holiday=christmas] .topbar>[data-seasonal-logo]>svg{flex-shrink:0}
+html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover{
+  background:radial-gradient(ellipse at 78% 12%,#b594f24a,transparent 60%),radial-gradient(circle at 18% 17%,#f3eeff80 0 1px,transparent 1.8px),radial-gradient(circle at 85% 40%,#f3eeff60 0 1px,transparent 1.8px),radial-gradient(circle at 30% 67%,#f3eeff60 0 1px,transparent 1.8px),linear-gradient(125deg,#32204e,#7052ad);
+  border-color:#c6b2ee61;box-shadow:inset 0 1px 0 #ece5ff24,0 10px 32px #0002;
+}
+html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover>img{inset:auto auto -12% 50%;width:100%;height:112%;max-width:none;transform:translateX(-50%);object-fit:cover;object-position:center top}
+html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover>div{z-index:3}
+html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover::before{width:min(75%,310px);height:27px}
+html[data-holiday=christmas] .app.editorial.statlane-next .news-panel-showcase{border-color:color-mix(in srgb,var(--brand-link) 25%,var(--border));background-image:radial-gradient(ellipse at 90% 0,#c6b4f30c,transparent 55%),linear-gradient(135deg,#ffffff03,transparent 70%);box-shadow:inset 0 1px 0 #e6dfff0d,var(--surface-shadow)}
+html[data-holiday=christmas] .app.editorial.statlane-next .product-navigation a[aria-current=page]{background:linear-gradient(135deg,color-mix(in srgb,var(--brand-action) 75%,var(--panel)),var(--panel));border-color:color-mix(in srgb,var(--brand-link) 42%,var(--border));color:var(--text)}
+html[data-holiday=christmas] .pricing-holiday-label{background:#b4a0ed0d;border-color:#b4a0ed42;color:var(--brand-link)}
+html[data-holiday=christmas] .pricing-hero::before{background:radial-gradient(ellipse at 16% 20%,#9d8ae310,transparent 60%),radial-gradient(ellipse at 85% 5%,#e8edff0c,transparent 50%)}
+html[data-holiday=christmas] .pricing-tier.tier-elite::before{background:linear-gradient(90deg,#9d8ae3,#e0ddf2,#9270c9)}
+html[data-theme=light] .holiday-ribbon{background:radial-gradient(ellipse at 50% 0,#b5a0e138,transparent 75%),linear-gradient(100deg,#eeedf8,#e9e3f5 50%,#eeedf8);border-color:#b7a5cf80;color:#4b3b63}
+html[data-theme=light] .holiday-greeting strong{color:#352748}html[data-theme=light] .holiday-greeting>svg{color:#79618f}
+html[data-theme=light] .holiday-particle.grain{background:#7084a9;box-shadow:none}html[data-theme=light] .holiday-particle.crystal{color:#667ca1}
+html[data-theme=light][data-holiday=christmas] [data-seasonal-frost]::before{filter:drop-shadow(0 1px 1px #78719c50)}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .news-panel-showcase{background-image:radial-gradient(ellipse at 90% 0,#b6a0da10,transparent 55%);box-shadow:var(--surface-shadow)}
+html[data-theme=light][data-holiday=christmas] .pricing-holiday-label{color:var(--brand-link);background:var(--soft);border-color:var(--border)}
+@media(max-width:760px){
+  .holiday-ribbon{min-height:28px}.holiday-greeting{font-size:9px;gap:9px;padding:4px 12px;letter-spacing:.13em}.holiday-greenery{width:92px;height:28px;background-size:160px 53px;opacity:.7}
+  html[data-holiday=christmas] [data-seasonal-logo]::after{width:27px;height:23px;top:-10px;left:-6px}
+  html[data-holiday=christmas] [data-seasonal-frost]::before{width:min(65%,170px);height:20px}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover::before{height:22px}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-opening>h1{font-size:clamp(30px,8.8vw,38px);line-height:1.12}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-cover>img{inset:auto auto -12% 50%;width:110%;height:112%;transform:translateX(-50%)}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories{grid-template-columns:minmax(0,1fr);gap:12px}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories article+article{border-top:1px solid var(--border);padding-top:12px}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories small{display:none}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories h2{font-size:18px;margin:0 0 5px}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories article:first-child p{display:block;font-size:12px;line-height:1.65;margin:0}
+  html[data-holiday=christmas] .app.editorial.statlane-next .edition-stories a{margin-top:4px}
+}
+/* Keep snowfall visible and moving; reduced motion only slows its gentle drift. */
 @media(prefers-reduced-motion:reduce){.holiday-snowfield .holiday-particle{animation:holiday-snowfall calc(var(--snow-time)*1.5) linear var(--snow-delay) infinite!important}html[data-snow=paused] .holiday-snowfield .holiday-particle{animation-play-state:paused!important}}
 @media print{.holiday-ribbon,.holiday-snowfield{display:none!important}html[data-holiday=christmas] [data-seasonal-logo]::after,html[data-holiday=christmas] [data-seasonal-chat]::after,html[data-holiday=christmas] [data-seasonal-frost]::before{display:none!important}}
+
+/* Winter identity remains readable when switching to the light palette. */
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .topbar [data-seasonal-logo],html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .topbar [data-seasonal-logo]>span{color:#211b32}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .product-navigation a{color:#625a73}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .product-navigation a[aria-current=page]{background:#e9e1f5;color:#492c74;border-color:#c8b8df}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .product-navigation a svg{color:inherit}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next :is(.arena-match-state>strong,.arena-match>span>b,.arena-schedule-label>strong){color:#211b32}
+html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next :is(.edition-stories a,.arena-calendar-link){color:#6235ad}
