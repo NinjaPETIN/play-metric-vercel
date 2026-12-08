@@ -9,7 +9,8 @@ export async function verifyLandingRotation({page:parent,width,origin,output}){
   await mockBrowserData(page);await page.route('**/api/promotions',r=>r.fulfill({json:{holiday:true,promotion:null}}));await page.clock.install();
   const dataReady=Promise.all(['/api/nba/calendar','/api/nba/live'].map(path=>page.waitForResponse(response=>new URL(response.url()).pathname===path)));await page.goto(origin+'/');await dataReady;const hero=page.locator('[data-landing-rotation]');await hero.waitFor();
   await page.waitForFunction(()=>[...document.querySelectorAll('[data-hero-portraits] img')].every(e=>e.complete&&e.naturalWidth>0));await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>!document.querySelector('[data-landing-rotation] [aria-label="Marcador de la jornada"]').textContent.includes('Cargando'));
-  await page.mouse.move(0,0);assert.equal(await hero.getAttribute('data-slide'),'shai');assert.equal(await hero.getByRole('button').count(),0,'No player controls');
+  // Flush queued hydration/layout frames after the font and feed responses settle.
+  await page.clock.runFor(100);await page.mouse.move(0,0);assert.equal(await hero.getAttribute('data-slide'),'shai');assert.equal(await hero.getByRole('button').count(),0,'No player controls');
   const initial=await hero.boundingBox(),cta=await hero.getByRole('link',{name:'Abrir el laboratorio',exact:true}).boundingBox();
   for(const [id,name,heading,hits] of [['luka','Luka Dončić','Más allá del promedio.',6],['jokic','Nikola Jokić','Los números cambian. El contexto importa.',8],['curry','Stephen Curry','Tu próxima pregunta empieza acá.',7],['shai','Shai Gilgeous-Alexander','Cada partido. Otra lectura.',7]]){
    await page.clock.fastForward(8100);await page.waitForFunction(id=>document.querySelector('[data-landing-rotation]')?.dataset.slide===id,id);
@@ -33,3 +34,4 @@ export async function verifyLandingRotation({page:parent,width,origin,output}){
   assert.deepEqual(errors,[]);console.log('✓ Rotating cover '+width+': four synchronized portraits/slogans, accurate example bars, stable layout, no controls, pause/resume, reduced motion, failed image skip and workspace separation');
  }finally{await context.close();}
 }
+
