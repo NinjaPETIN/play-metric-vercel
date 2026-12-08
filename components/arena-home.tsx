@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
-import LandingContent from './public-landing/landing-content';
+import Image from 'next/image';
 import {CalendarDays,ChevronRight} from 'lucide-react';
 import {calendarSchema,type Calendar} from '../lib/nba-snapshot';
 import {arenaSchedule} from '../lib/arena-schedule';
@@ -9,7 +9,7 @@ import {loadCachedData} from '../lib/client-data-cache';
 import TeamLogo from './team-logo';
 import LiveScoreStrip from './live-score-strip';
 
-export default function ArenaHome({hideSchedule=false,scheduleOnly=false}:{guest?:boolean;hideSchedule?:boolean;scheduleOnly?:boolean}){
+export default function ArenaHome({guest=false,hideSchedule=false,scheduleOnly=false}:{guest?:boolean;hideSchedule?:boolean;scheduleOnly?:boolean}){
  const [calendar,setCalendar]=useState<Calendar|null>(null),[now,setNow]=useState<string|null>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{
   if(hideSchedule)return;
@@ -37,7 +37,8 @@ export default function ArenaHome({hideSchedule=false,scheduleOnly=false}:{guest
    <Link className="arena-calendar-link" href="/?view=calendar">Ver calendario<ChevronRight size={15}/></Link>
   </section>
   </LiveScoreStrip>}
-  {!scheduleOnly&&<LandingContent/>}
+  {!scheduleOnly&&<section className="edition-opening" aria-labelledby="arena-title"><div className="edition-masthead"><span>STATLANE · TU PROPIA LECTURA</span><span>Estadísticas / Contexto / Comunidad</span></div><h1 id="arena-title">Cada número cuenta <em>una historia.</em></h1><div className="edition-spread"><div data-seasonal-frost className="edition-cover"><span aria-hidden="true">NBA</span><Image src="https://cdn.nba.com/headshots/nba/latest/1040x760/1628983.png" width={1040} height={760} sizes="(max-width:760px) 100vw, 60vw" loading="eager" alt="Shai Gilgeous-Alexander"/><div><h2>El pulso de la jornada.</h2><Link className="button" href="/?view=calendar">Entrar a la jornada</Link></div></div><div className="edition-stories"><article><small>ENCONTRÁ TU PRÓXIMA PREGUNTA</small><h2>Un promedio.<br/>Muchas noches.</h2><p>Compará el rendimiento habitual con los partidos excepcionales. La muestra y la línea siempre a la vista.</p><Link href="/?view=markets">Abrir el laboratorio</Link></article><article><small>OTRA MIRADA SUMA</small><h2>El análisis también se comparte.</h2><p>Tu seguimiento y la comunidad, conectados con lo que pasa en la cancha.</p><Link href={guest?'/login?return_to=%2Fcomunidad':'/comunidad'}>{guest?'Sumarte a la comunidad':'Entrar a la comunidad'}</Link></article></div></div></section>}
  </div>;
 }
+
 
