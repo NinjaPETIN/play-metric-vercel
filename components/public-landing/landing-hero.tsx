@@ -25,13 +25,16 @@ function ResultsPreview({slide,active}:{slide:LandingSlide;active:boolean}){
 }
 
 export default function LandingHero(){
- const [index,setIndex]=useState(0),[hovered,setHovered]=useState(false),[focused,setFocused]=useState(false),[failed,setFailed]=useState<number[]>([]);
+ const [index,setIndex]=useState(0),[failed,setFailed]=useState<number[]>([]);
  const root=useRef<HTMLElement>(null),ready=useRef(new Set<number>());
- const interacting=hovered||focused;
  useEffect(()=>{
-  const media=window.matchMedia('(prefers-reduced-motion: reduce)');
-  let timer:ReturnType<typeof setTimeout>|undefined,inView=true;
-  const stopped=()=>interacting||media.matches||document.visibilityState!=='visible'||!inView;
+  const element=root.current;
+  let timer:ReturnType<typeof setTimeout>|undefined,inView=true,disposed=false;
+  const stopped=()=>{
+   const focused=document.activeElement;
+   return disposed||document.visibilityState!=='visible'||!inView||
+    !!(focused instanceof Element&&element?.contains(focused)&&focused.matches(':focus-visible'));
+  };
   const schedule=()=>{
    clearTimeout(timer);
    if(stopped())return;
@@ -48,19 +51,23 @@ export default function LandingHero(){
    },landingRotationMs);
   };
   const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);schedule();},{threshold:.1});
-  if(root.current)observer?.observe(root.current);
-  document.addEventListener('visibilitychange',schedule);media.addEventListener('change',schedule);schedule();
-  return()=>{clearTimeout(timer);observer?.disconnect();document.removeEventListener('visibilitychange',schedule);media.removeEventListener('change',schedule);};
- },[interacting]);
+  if(element)observer?.observe(element);
+  // Actual interaction restarts the eight-second delay. Idle hover and touch focus
+  // must not stop the cover forever; genuine keyboard focus remains undisturbed.
+  const events=['focusin','focusout','pointerdown','pointerup','keydown','keyup'] as const;
+  events.forEach(event=>element?.addEventListener(event,schedule));
+  document.addEventListener('visibilitychange',schedule);schedule();
+  return()=>{disposed=true;clearTimeout(timer);observer?.disconnect();events.forEach(event=>element?.removeEventListener(event,schedule));document.removeEventListener('visibilitychange',schedule);};
+ },[]);
  const slide=landingSlides[index];
- return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-landing-rotation data-slide={slide.id} onFocusCapture={()=>setFocused(true)} onBlurCapture={event=>{if(!event.currentTarget.contains(event.relatedTarget))setFocused(false);}}>
+ return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-landing-rotation data-slide={slide.id}>
   <div className={styles.heroCopy}><span className={styles.kicker}>NBA · ESTADÍSTICAS EN CONTEXTO</span>
    <h1 id="arena-title" className={styles.rotatingHeading} aria-label={slide.heading.join(' ')}>{landingSlides.map((item,i)=><span key={item.id} className={styles.headlineFrame} data-active={i===index} data-long={i>=2} aria-hidden="true"><span>{item.heading[0]}</span><em>{item.heading[1]}</em></span>)}</h1>
    <p>Estadísticas, contexto y comunidad para entender la NBA.</p>
    <div className={styles.actions}><Link className={styles.primary} href="/?view=markets">Abrir el laboratorio <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/?view=calendar">Ver la jornada</Link></div>
   </div>
-  <div className={styles.heroArt} data-seasonal-frost data-landing-hero-art onPointerEnter={event=>{if(event.pointerType==='mouse')setHovered(true);}} onPointerLeave={()=>setHovered(false)}>
-   <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 100vw, 55vw" loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
+  <div className={styles.heroArt} data-seasonal-frost data-landing-hero-art>
+   <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 100vw, 55vw" loading="eager" fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);setFailed(old=>old.includes(i)?old.filter(value=>value!==i):old);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
    <div className={styles.previewStage}>{landingSlides.map((item,i)=><ResultsPreview key={item.id} slide={item} active={i===index}/>)}</div>
    <LandingGames compact/>
   </div>
