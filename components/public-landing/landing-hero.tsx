@@ -4,7 +4,6 @@ import {useEffect,useRef,useState} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {ArrowRight} from 'lucide-react';
-import LandingGames from './landing-games';
 import {landingSlides,landingRotationMs,type LandingSlide} from './landing-slides';
 import styles from './public-landing.module.css';
 
@@ -69,7 +68,6 @@ export default function LandingHero(){
   <div className={styles.heroArt} data-seasonal-frost data-landing-hero-art>
    <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 100vw, 55vw" loading="eager" fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);setFailed(old=>old.includes(i)?old.filter(value=>value!==i):old);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
    <div className={styles.previewStage}>{landingSlides.map((item,i)=><ResultsPreview key={item.id} slide={item} active={i===index}/>)}</div>
-   <LandingGames compact/>
   </div>
  </section>;
 }
