@@ -112,3 +112,91 @@ html[data-theme] .app.editorial.statlane-next .analysis-export-filter{display:no
 }
 @media(prefers-reduced-motion:reduce){.app.editorial.statlane-next :is(.button,.ux-chart-column,.product-navigation a){transition:none}.app.editorial.statlane-next .button:active{transform:none}}
 @media print{.ux-chart-tooltip,.analysis-export-actions{display:none!important}.app.editorial.statlane-next :is(.player-card,.profile-focus,.lab-inspector,.scenario-workspace){box-shadow:none}}
+
+/* Shared finishing system: no section, column or navigation order changes. */
+.app.editorial.statlane-next{--finish-divider:color-mix(in srgb,var(--text) 12%,transparent);--finish-label:11px;--finish-body:13px;--finish-radius:12px}
+html[data-theme] .app.editorial.statlane-next :is(.player-card,.research-section,.card,.news-card,.stat-result-card){min-width:0}
+html[data-theme] .app.editorial.statlane-next :is(.player-card,.research-section,.card) :is(h3,h4){line-height:1.4;letter-spacing:-.025em;text-wrap:pretty}
+html[data-theme] .app.editorial.statlane-next :is(.research-section,.card) h3{font-size:18px;font-weight:600}
+html[data-theme] .app.editorial.statlane-next :is(.research-section,.player-card,.lab-inspector) p{line-height:1.75}
+html[data-theme] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts,.range-summary){font-variant-numeric:tabular-nums}
+html[data-theme] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts)>div{background:transparent;box-shadow:none;border:0;border-radius:0}
+html[data-theme] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts)>div+div{border-inline-start:1px solid var(--finish-divider)}
+html[data-theme] .app.editorial.statlane-next .profile-focus{box-shadow:none;background:var(--panel);border:0;border-top:1px solid var(--finish-divider);border-bottom:1px solid var(--finish-divider);border-radius:0}
+html[data-theme] .app.editorial.statlane-next :is(.line-note,.sample-strength,.analysis-selection-summary){box-shadow:none;border-color:var(--finish-divider);background:transparent}
+html[data-theme] .app.editorial.statlane-next .research-section>.card{box-shadow:none;background:transparent;border-color:var(--finish-divider)}
+html[data-theme] .app.editorial.statlane-next :is(.range-summary,.chart-legend,.catalog-footnote){color:var(--muted);font-size:var(--finish-label);line-height:1.7}
+html[data-theme] .app.editorial.statlane-next :is(.filter-panel,.analysis-quick-fields,.comparison-controls,.scenario-controls,.lab-inspector) :is(input:not([type=checkbox]):not([type=range]),select){min-height:44px;border-radius:10px;background:var(--soft);color:var(--text);border:1px solid var(--finish-divider);font-size:13px;line-height:1.5}
+html[data-theme] .app.editorial.statlane-next :is(input,select,textarea):focus-visible{outline:2px solid var(--brand-link);outline-offset:3px}
+html[data-theme] .app.editorial.statlane-next :is(.button,.stat-sort,.profile-section-nav a,.more-analysis-actions>summary){touch-action:manipulation}
+html[data-theme] .app.editorial.statlane-next .button :is(svg){width:16px;height:16px;flex:none;stroke-width:1.8}
+.app.editorial.statlane-next .profile-analysis-head>div:first-child{min-width:0}
+.analysis-context-chips{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:13px;max-width:100%;min-width:0}
+.analysis-context-chips:focus-visible{outline:2px solid var(--brand-link);outline-offset:5px;border-radius:8px}
+.analysis-context-chips>button,.analysis-reference-chip,.analysis-all-history{display:inline-flex;align-items:center;gap:7px;max-width:100%;min-width:0;min-height:36px;padding:5px 10px;border:1px solid var(--finish-divider,var(--border));border-radius:8px;background:var(--soft);color:var(--text);font:500 11px/1.5 Poppins,Arial,sans-serif}
+.analysis-context-chips button{cursor:pointer;touch-action:manipulation}
+.analysis-context-chips button>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.analysis-context-chips svg{flex:none}
+.analysis-context-chips button:focus-visible{outline:2px solid var(--brand-link);outline-offset:3px}
+.analysis-reference-chip{padding:0;border-color:color-mix(in srgb,var(--brand-link) 45%,var(--border));color:var(--brand-link)}
+.analysis-reference-chip>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:0;min-height:36px;padding:5px 10px;color:inherit;font:inherit;background:transparent;border:0;border-radius:8px}
+.analysis-reference-chip>button+button{border-inline-start:1px solid var(--finish-divider);border-radius:0 8px 8px 0;flex:none;min-width:36px}
+
+/* Tables keep their scroll containers and sticky identities; sorted columns read as one column. */
+html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table){font-size:13px;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table) :is(th,td){border-bottom-color:var(--finish-divider);line-height:1.6}
+html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table) thead th{font-size:11px;font-weight:600;letter-spacing:.025em;background:var(--soft);color:var(--muted)}
+html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table) thead th[aria-sort]:not([aria-sort=none]){background:color-mix(in srgb,var(--brand-link) 12%,var(--panel));color:var(--brand-link)}
+html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table) thead button{min-height:44px;min-width:36px}
+html[data-theme] .app.editorial.statlane-next .history td{padding-block:14px}
+html[data-theme] .app.editorial.statlane-next .history .selected-stat{display:inline-block;min-width:32px;border-radius:6px;padding:3px 5px;background:color-mix(in srgb,var(--brand-link) 12%,var(--panel));color:var(--text)}
+html[data-theme] .app.editorial.statlane-next :is(.table-scroll,.box-score-table-scroll,.catalog-data-table-scroll){scrollbar-width:thin;scrollbar-color:var(--border) transparent;overscroll-behavior-x:contain}
+html[data-theme] .app.editorial.statlane-next :is(.table-scroll,.box-score-table-scroll,.catalog-data-table-scroll):focus-visible{outline:2px solid var(--brand-link);outline-offset:4px}
+html[data-theme] .app.editorial.statlane-next .box-score-table .box-player-photo{overflow:visible;isolation:isolate;border-radius:9px;background:var(--soft)}
+html[data-theme] .app.editorial.statlane-next .box-score-table .box-player-photo>img{object-fit:cover;object-position:center top;border-radius:9px}
+html[data-theme] .app.editorial.statlane-next :is(.catalog-photo,.editorial-portrait,.live-box-portrait){background-color:var(--soft);isolation:isolate}
+html[data-theme] .app.editorial.statlane-next .portrait-fallback{display:grid;place-items:center;inset:0;color:var(--muted);font-weight:600;letter-spacing:.05em}
+
+/* Stable loading outlines have no fabricated values and don't announce decorative bars. */
+.profile-loading-outline{padding:20px;border:1px solid var(--finish-divider,var(--border));border-radius:16px;background:var(--panel)}
+.profile-loading-outline .profile-loading-header{display:flex;align-items:center;gap:18px;margin-bottom:24px}
+.profile-loading-outline .profile-loading-photo{width:84px;height:104px;flex:none;border-radius:12px}
+.profile-loading-outline .profile-loading-header>div:last-child{flex:1;min-width:0}
+.profile-loading-outline .skeleton-heading{height:22px;width:min(70%,280px);margin-bottom:12px}
+.profile-loading-outline .skeleton-name{height:12px;width:min(50%,170px)}
+.profile-loading-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:20px 0}
+.profile-loading-facts>div>.skeleton:first-child{height:12px;width:75%;margin-bottom:12px}
+.profile-loading-facts>div>.skeleton:last-child{height:25px;width:48%}
+.profile-loading-tabs{display:flex;gap:14px;padding:18px 0;border-block:1px solid var(--finish-divider,var(--border));margin-bottom:24px}
+.profile-loading-tabs>.skeleton{width:85px;height:16px}
+.profile-loading-analysis .profile-loading-facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:30px 0}
+.sample-loading-bars{display:flex!important;align-items:flex-end;justify-content:stretch;gap:8px;height:190px;max-width:100%;padding:20px 8px 0;border-bottom:1px solid var(--finish-divider,var(--border));margin-top:24px}
+.sample-loading-bars>i{display:block;flex:1;min-width:0;border-radius:5px 5px 0 0}
+html[data-theme] .app.editorial.statlane-next :is(.analysis-empty-state,.empty,.ux-follow-empty){border:1px dashed var(--finish-divider);background:transparent;box-shadow:none;border-radius:14px;padding:clamp(20px,3vw,34px);line-height:1.75}
+html[data-theme] .app.editorial.statlane-next :is(.analysis-empty-state,.empty,.ux-follow-empty) h2{font-size:clamp(21px,2vw,27px);font-weight:600;line-height:1.4;letter-spacing:-.03em}
+html[data-theme] .app.editorial.statlane-next :is(.analysis-empty-state,.empty) p{max-width:62ch;margin-inline:auto;color:var(--muted);font-size:13px}
+html[data-theme] .app.editorial.statlane-next .analysis-empty-state .empty-state-symbol{background:var(--soft);color:var(--brand-link);border-radius:12px;width:48px;height:48px;box-shadow:none}
+html[data-theme] .app.editorial.statlane-next .analysis-empty-state.is-pending{min-height:320px}
+@media(hover:hover){
+ .analysis-context-chips button:hover{background:color-mix(in srgb,var(--brand-link) 10%,var(--soft));color:var(--text)}
+ html[data-theme] .app.editorial.statlane-next :is(.history,.box-score-table,.catalog-data-table) tbody tr:focus-within{background:var(--soft)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .app.editorial.statlane-next :is(.button,.profile-section-nav a,.analysis-context-chips button,.more-analysis-actions>summary){transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease,box-shadow 140ms ease}
+ .app.editorial.statlane-next :is(.more-analysis-panel,.ux-chart-tooltip[data-positioned=true]){animation:finish-reveal 140ms ease-out}
+ .app.editorial.statlane-next .skeleton{animation:finish-loading 1.8s ease-in-out infinite}
+}
+@keyframes finish-reveal{from{opacity:0}to{opacity:1}}
+@keyframes finish-loading{0%,100%{opacity:.45}50%{opacity:.8}}
+@media(max-width:760px){
+ .analysis-context-chips>button,.analysis-reference-chip>button,.analysis-all-history{min-height:44px}
+ .analysis-reference-chip>button+button{min-width:44px}
+ .app.editorial.statlane-next .analysis-context-chips{gap:8px;margin-top:12px}
+ html[data-theme] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts)>div+div{border-inline-start:0}
+ .profile-loading-outline{padding:16px}
+ .profile-loading-outline .profile-loading-photo{width:64px;height:88px}
+ .profile-loading-facts{gap:12px}
+ .sample-loading-bars{gap:5px;height:160px}
+}
+@media(prefers-reduced-motion:reduce){.app.editorial.statlane-next :is(.skeleton,.more-analysis-panel,.ux-chart-tooltip,.analysis-context-chips button){animation:none;transition:none}}
+@media print{.analysis-context-chips button>svg,.analysis-reference-chip>button+button{display:none}.analysis-context-chips button{border:0;background:transparent}.sample-loading-bars,.profile-loading-outline{display:none}}
