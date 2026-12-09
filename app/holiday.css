@@ -13,7 +13,7 @@
 /* Crop the existing fir photograph to its snowy branches, without the ornament. */
 .holiday-greenery{position:absolute;inset:0 auto auto 0;width:230px;height:40px;background:url('/holiday/garland.webp') right top/300px 100px no-repeat;opacity:.85;mask-image:linear-gradient(90deg,#000 10%,transparent 100%);pointer-events:none;z-index:0}
 .holiday-greenery.right{left:auto;right:0;transform:scaleX(-1)}
-.holiday-snowfield{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;user-select:none;contain:strict;--snow-edge-width:clamp(12px,1.5vw,32px);mask-image:linear-gradient(90deg,#000 0,#000 var(--snow-edge-width),transparent var(--snow-edge-width),transparent calc(100% - var(--snow-edge-width)),#000 calc(100% - var(--snow-edge-width)),#000 100%)}
+.holiday-snowfield{position:fixed;inset:0;z-index:45;overflow:hidden;pointer-events:none;user-select:none;contain:strict;mask-image:none}
 .holiday-snowfield *{pointer-events:none!important}
 .holiday-particle{position:absolute;left:var(--snow-x);top:-18px;display:block;width:var(--snow-size);height:var(--snow-size);opacity:var(--snow-opacity);color:#eef6ff;animation:holiday-snowfall var(--snow-time) linear var(--snow-delay) infinite}
 .holiday-particle.grain{border-radius:50%;background:#f0f6ff;box-shadow:0 0 2px #e9edff32}.holiday-particle.crystal{color:#f2f3ff}.holiday-particle.crystal>svg{display:block;width:100%;height:100%;stroke-width:1.3}
