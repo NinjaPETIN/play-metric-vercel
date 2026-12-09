@@ -65,7 +65,14 @@
 @media(max-width:760px){.hero{min-height:0;padding:30px 20px 24px;gap:20px}.hero h1{font-size:clamp(33px,8.7vw,52px)}.hero .headlineFrame[data-long=true]{font-size:clamp(29px,7.6vw,44px)}.heroCopy{padding-bottom:0}.heroCopy>p{font-size:14px;margin:18px 0 22px}.heroArt{min-height:0;padding:0;gap:14px}.heroPortraits{height:270px;background:radial-gradient(ellipse at 50% 75%,#7955d755,transparent 75%)}.heroPortraits .heroPlayer{left:50%;bottom:calc(-40% - 8px);width:140%;height:140%;mask-image:linear-gradient(#000 82%,transparent)}.previewStage{width:100%;max-width:none}.preview{padding:16px}.chart{height:115px}.heroArt>.compactGames{min-height:80px}.featureCopy h2{font-size:31px}.community h2{font-size:25px}}
 @media(max-width:359px){.hero{padding-inline:16px}.heroPortraits{height:230px}.hero h1{font-size:32px}.hero .headlineFrame[data-long=true]{font-size:28px}.preview figcaption strong{font-size:14px}}
 
-@media(min-width:761px){.heroPortraits .heroPlayer{width:90%;height:100%;left:-6%;bottom:100px}}
-
-/* Keep the portrait's face above the research preview at desktop widths. */
-@media(min-width:761px){.heroArt{display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-end;min-height:560px;padding:0 0 24px;gap:12px}.heroPortraits{inset:0 0 auto;height:280px;overflow:hidden}.heroPortraits .heroPlayer{width:100%;height:140%;left:0;bottom:-70px;mask-image:linear-gradient(#000 80%,transparent)}.previewStage{width:100%;max-width:540px;margin-top:280px}.preview{padding:14px 16px 10px}.preview figcaption>div:first-child>small{display:none}.preview figcaption strong{font-size:15px}.preview figcaption>div>span{margin-top:5px;font-size:10px;padding:3px 7px}.preview .hit b{font-size:29px}.chartHeading{margin-top:8px;font-size:10px}.chart{height:64px;margin-top:18px}.chartFoot{margin-top:6px}.chartFoot a{min-height:24px;font-size:10px}}
+/* Desktop: copy, portrait and research card share a row; portrait never stacks over data. */
+@media(min-width:761px){
+ .hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);min-height:550px;gap:28px}
+ .heroArt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);grid-template-rows:minmax(0,1fr) auto;align-items:center;justify-content:normal;min-height:490px;padding:24px 0;gap:14px 18px}
+ .heroPortraits{position:relative;inset:auto;grid-column:1;grid-row:1/-1;width:100%;height:100%;min-height:420px;overflow:hidden;z-index:0}
+ .heroPortraits .heroPlayer{width:175%;height:100%;left:50%;bottom:0;transform:translateX(-50%);object-fit:contain;object-position:center bottom;mask-image:linear-gradient(#000 88%,transparent)}
+ .previewStage{grid-column:2;grid-row:1;width:100%;max-width:none;margin:0;align-self:center}
+ .heroArt>.compactGames{grid-column:2;grid-row:2;width:100%;min-width:0;align-self:start}
+ .preview{padding:18px 16px 12px}.preview figcaption>div:first-child>small{display:none}.preview figcaption strong{font-size:15px}.preview figcaption>div>span{margin-top:6px;font-size:10px;padding:4px 7px}.preview .hit b{font-size:30px}.chartHeading{margin-top:12px;font-size:10px}.chart{height:112px;margin-top:23px}.chartFoot{margin-top:8px}.chartFoot a{min-height:28px;font-size:10px}
+}
+@media(min-width:761px) and (max-width:1100px){.hero{grid-template-columns:minmax(0,1fr);gap:16px}.heroCopy{padding-bottom:0}.hero h1{font-size:48px}.hero .headlineFrame[data-long=true]{font-size:40px}.heroArt{width:100%;max-width:900px;margin-inline:auto;min-height:360px;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr)}.heroPortraits{min-height:360px}}
