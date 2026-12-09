@@ -2,7 +2,7 @@ import {NextResponse} from 'next/server';
 import {cookies} from 'next/headers';
 import {authClient} from '../../../lib/supabase/server';
 import {safeReturnPath} from '../../../lib/auth-path';
-import {issueRecoveryGrant,recoveryCookie,recoveryLifetime} from '../../../lib/auth-protection';
+import {issueRecoveryGrant,recoveryCookie,recoveryLifetime,oauthSignIn} from '../../../lib/auth-protection';
 export async function GET(req:Request){
  const url=new URL(req.url),origin=process.env.APP_URL;
  if(!origin)return Response.json({error:'El acceso no está disponible.'},{status:503});
@@ -18,6 +18,11 @@ export async function GET(req:Request){
      const token=await issueRecoveryGrant(data.user.id);
      (await cookies()).set(recoveryCookie,token,{httpOnly:true,secure:process.env.NODE_ENV==='production',sameSite:'lax',path:'/login',maxAge:recoveryLifetime});
      const next=new URL('/login/nueva-contrasena',origin);next.searchParams.set('return_to',returnTo);return NextResponse.redirect(next);
+    }
+    const {data:verified,error:verificationError}=await client.auth.getClaims(data.session.access_token);
+    if(verificationError||!oauthSignIn(verified?.claims)){
+     await client.auth.signOut({scope:'local'});
+     const passwordOnly=new URL('/login',origin);passwordOnly.searchParams.set('error','password_required');passwordOnly.searchParams.set('return_to',returnTo);return NextResponse.redirect(passwordOnly);
     }
     return NextResponse.redirect(new URL(returnTo,origin));
    }

@@ -42,9 +42,6 @@
 @media(max-width:359px){.header{padding-inline:20px}.main{padding:28px 12px}.card{padding:26px 20px}.card h1{font-size:24px}.google{padding-inline:10px;gap:9px}.footer{padding-inline:16px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.google,.shell :global(.email-login button.pm-auth-primary){transition:none}}
 
-.shell :global(.auth-methods){display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:20px 0 0;padding:4px;border:1px solid var(--login-border);border-radius:10px;background:#14121c}
-.shell :global(.auth-methods a){display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px;color:var(--login-muted);font-size:12px;text-decoration:none;border-radius:7px;text-align:center}
-.shell :global(.auth-methods a[aria-current=page]){background:#30273f;color:#e4d4fc;font-weight:600}
 .shell :global(.auth-text-link){display:inline-flex;align-items:center;min-height:44px;color:var(--login-accent);font-size:12px;line-height:1.7;text-decoration:underline;text-underline-offset:3px}
 .shell :global(.auth-return){margin-top:12px}
 .shell :global(.password-input){position:relative;display:block}

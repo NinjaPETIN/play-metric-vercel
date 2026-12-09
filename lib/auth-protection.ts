@@ -17,9 +17,9 @@ export function newPasswordError(password:unknown,confirmation:unknown){
  if(password!==confirmation)return 'Las contraseñas no coinciden.';
  return '';
 }
-export async function authRequestAllowed(email:string,operation:'password'|'recovery'|'email'|'code',connection:string,now=Date.now()){
+export async function authRequestAllowed(email:string,operation:'password'|'recovery',connection:string,now=Date.now()){
  // Only hashes enter the shared counters. Never store credentials or raw addresses.
- const limit=operation==='recovery'?4:operation==='password'||operation==='code'?12:6;
+ const limit=operation==='recovery'?4:12;
  if(!await consumeBudget('auth:connection:'+digest(connection+':'+Math.floor(now/86400000)),120,900000,now))return false;
  return consumeBudget('auth:'+operation+':'+digest(email),limit,900000,now);
 }
@@ -36,4 +36,10 @@ export async function recoveryGrantValid(token:string|undefined,userId:string,no
 export async function claimRecoveryGrant(token:string|undefined,userId:string,now=Date.now()){
  if(!token||! /^[a-f0-9]{64}$/.test(token))return false;
  return !!await database.prepare("DELETE FROM provider_cache WHERE key=? AND json_extract(payload,'$.userId')=? AND expires_at>? RETURNING key").bind(grantKey(token),userId,new Date(now).toISOString()).first();
+}
+
+// Only use claims verified by the authentication provider. User metadata is not proof of a sign-in method.
+export function oauthSignIn(claims:unknown){
+ if(!claims||typeof claims!=='object'||!('amr' in claims)||!Array.isArray(claims.amr))return false;
+ return claims.amr.some(entry=>entry&&typeof entry==='object'&&entry.method==='oauth');
 }

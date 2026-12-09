@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 process.env.TURSO_DATABASE_URL='file::memory:';
 const {database}=await import('../lib/database-env');
-const {authEmail,newPasswordError,issueRecoveryGrant,recoveryGrantValid,claimRecoveryGrant,authRequestAllowed,recoveryLifetime}=await import('../lib/auth-protection');
+const {authEmail,newPasswordError,issueRecoveryGrant,recoveryGrantValid,claimRecoveryGrant,authRequestAllowed,recoveryLifetime,oauthSignIn}=await import('../lib/auth-protection');
 
 test('password recovery validates addresses and confirmation without trimming passwords or retaining credentials',()=>{
  assert.equal(authEmail('  Preview@Example.test  '),'preview@example.test');
@@ -33,4 +33,9 @@ test('shared authentication budgets bound reset and password attempts without st
  assert.equal(await authRequestAllowed('other@example.test','recovery',ip,now),true);
  const counters=await database.prepare("SELECT key,payload FROM provider_cache WHERE key LIKE 'pm:limit:metrics:auth:%'").all();
  assert.equal(JSON.stringify(counters.results).includes(email),false);assert.equal(JSON.stringify(counters.results).includes(ip),false);
+});
+
+test('normal callback accepts verified OAuth methods and rejects legacy email links or user metadata',()=>{
+ assert.equal(oauthSignIn({amr:[{method:'oauth'}]}),true);
+ for(const value of [null,{}, {amr:null}, {amr:['oauth']}, {amr:[{method:'otp'}]}, {amr:[{method:'magiclink'}]}, {user_metadata:{provider:'google'}}, {app_metadata:{provider:'google'},amr:[{method:'otp'}]}])assert.equal(oauthSignIn(value),false);
 });
