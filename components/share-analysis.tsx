@@ -1,8 +1,9 @@
 'use client';
+import MoreAnalysisActions from './more-analysis-actions';
 import AnalysisStory from './analysis-story';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { Share2 } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { Share2,Download,SlidersHorizontal } from 'lucide-react';
 import { markets, summarizeGames, type Game, type Market } from '../lib/analytics';
 import type { Competition } from '../lib/competitions';
 import type { CardFormat } from '../lib/performance-card';
@@ -18,7 +19,7 @@ import {useReadingPreferences} from './reading-preferences';
 import ShareCardDialog from './lazy-share-card-dialog';
 
 type Props = {
- reference:AnalysisReference; name: string; playerId: string; team: string; teamCode?: string; games: Game[]; market: Market;
+ toolbar?:boolean;actions?:ReactNode;onFilters?:()=>void;reference:AnalysisReference; name: string; playerId: string; team: string; teamCode?: string; games: Game[]; market: Market;
  line: number; side: 'over' | 'under'; season: number; competition: string; competitionKey: Competition;
  windowGames?:Game[];excluded?:string[];sampleKeys?:string[];contextRival?:string;initialRival?: string; position?: string; filters: string;
 };
@@ -26,18 +27,19 @@ type Props = {
 export default function ShareAnalysis(props: Props) {
  const {reduced}=useReadingPreferences();
  const [path, setPath] = useState('');
- const [open, setOpen] = useState(false);
-
- return <><AnalysisStory reduced={reduced} name={props.name} playerId={props.playerId} games={props.games} market={props.market} line={props.line} side={props.side} filters={props.filters} season={props.season}/>
-  <button className="button subtle" type="button" aria-haspopup="dialog" disabled={!props.games.length} onClick={() => {
+ const [open,setOpen]=useState<'share'|'download'|null>(null);
+ const launch=(intent:'share'|'download')=>{
    const query=new URL(reportPath(window.location.pathname+window.location.search),'https://statlane.invalid').searchParams;query.set('season',String(props.season));query.set('competition',props.competitionKey);query.set('stat',props.market);query.set('line',String(props.line));query.set('side',props.side);query.set('snapshot','1');query.set('shared','1');if(props.sampleKeys?.length)query.set('sample',props.sampleKeys.join(','));if(props.contextRival&&props.contextRival!=='all')query.set('contextRival',props.contextRival);query.set('sharedSummary',JSON.stringify(captureSharedAnalysis(props.playerId,props.games,props.market,props.line,props.side,props.reference.kind)));setPath(window.location.pathname+'?'+query);
-   setOpen(true);
-  }}><Share2 size={16}/> Compartir análisis</button>
-  {open && <AnalysisDialog props={props} reduced={reduced} path={path} onClose={() => setOpen(false)}/>}
+  setOpen(intent);
+ };
+ const story=<AnalysisStory reduced={reduced} name={props.name} playerId={props.playerId} games={props.games} market={props.market} line={props.line} side={props.side} filters={props.filters} season={props.season}/>;
+ const share=<button className="button subtle" type="button" aria-label="Compartir análisis" aria-haspopup="dialog" disabled={!props.games.length} onClick={()=>launch('share')}><Share2 size={16} aria-hidden="true"/>{props.toolbar?'Compartir':'Compartir análisis'}</button>;
+ return <>{props.toolbar?<div className="analysis-export-actions">{share}<button className="button" type="button" aria-label="Descargar análisis" aria-haspopup="dialog" disabled={!props.games.length} onClick={()=>launch('download')}><Download size={16} aria-hidden="true"/>Descargar</button>{props.onFilters&&<button className="button subtle analysis-export-filter" type="button" onClick={props.onFilters} aria-label="Abrir filtros del análisis"><SlidersHorizontal size={16} aria-hidden="true"/>Filtros</button>}<MoreAnalysisActions>{props.actions}{story}</MoreAnalysisActions></div>:<>{story}{share}</>}
+  {open&&<AnalysisDialog props={props} reduced={reduced} path={path} intent={open} onClose={()=>setOpen(null)}/>}
  </>;
 }
 
-function AnalysisDialog({ props, reduced, path, onClose }: { props: Props; reduced: boolean; path: string; onClose: () => void }) {
+function AnalysisDialog({props,reduced,path,intent,onClose}:{props:Props;reduced:boolean;path:string;intent:'share'|'download';onClose:()=>void}) {
  const [rival, setRival] = useState(props.initialRival ?? '');
  const rivalChosen=useRef(false);
  const [view, setView] = useState<'analysis' | 'defense'>('analysis');
@@ -78,7 +80,7 @@ function AnalysisDialog({ props, reduced, path, onClose }: { props: Props; reduc
 
  const sharedUrl=new URL(path,'https://statlane.invalid');if(rival)sharedUrl.searchParams.set('contextRival',rival);else sharedUrl.searchParams.delete('contextRival');const sharedPath=sharedUrl.pathname+sharedUrl.search;
  const recentOpponents = reduced ? [] : [...new Set(games.filter(game=>game.played && game.minutes > 0).slice(0,10).map(game=>game.opponent))];
- return <ShareCardDialog title="Compartir análisis" triggerLabel={'Análisis de ' + name} text={text} path={sharedPath} initialFormat={reduced?'square':'vertical'}
+ return <ShareCardDialog title={intent==='download'?'Descargar análisis':'Compartir análisis'} triggerLabel={'Análisis de ' + name} text={text} path={sharedPath} initialFormat={reduced?'square':'vertical'}
   filename={'statlane-' + (!reduced && view === 'defense' ? 'defensa-' + rival.toLowerCase() : 'analisis-' + market) + '-' + playerId}
   assets={{ portrait: '/api/nba/headshot/' + playerId + '?size=large', team: teamCode ? '/api/nba/team-logo/' + teamCode : '', rival: rival ? '/api/nba/team-logo/' + rival : '',
    ...Object.fromEntries(recentOpponents.map(code=>[code,'/api/nba/team-logo/'+code])) }}
