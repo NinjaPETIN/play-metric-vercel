@@ -55,3 +55,7 @@
 .shell :global(.pm-auth-alert a){color:#ffdbc1;text-decoration:underline;text-underline-offset:3px}
 .shell :global(.auth-recovery-button){display:flex;align-items:center;justify-content:center;min-height:50px;padding:12px 16px;border-radius:10px;background:#b595e4;color:#171020;text-decoration:none;font-size:14px;font-weight:600;line-height:1.5}
 .shell :global(.auth-recovery-button):hover{background:#c5a9ef}
+
+.shell :global(.password-registration .auth-success){margin-bottom:20px}
+.shell :global(.auth-registration-retry){width:100%;min-height:48px;margin-top:14px;border:1px solid #80728f;border-radius:10px;background:transparent;color:var(--login-text);font:500 13px/1.5 Poppins,Arial,sans-serif;cursor:pointer}
+.shell :global(.auth-registration-retry):hover{background:#252131}

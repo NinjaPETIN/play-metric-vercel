@@ -2,13 +2,14 @@
 import {useActionState,useState} from 'react';
 import Link from 'next/link';
 import {Eye,EyeOff,ArrowRight,CheckCircle2} from 'lucide-react';
+import {registerAccount} from '../app/login/registration-actions';
 import {passwordLogin,requestPasswordReset,saveNewPassword} from '../app/login/password-actions';
 
 const initial={email:'',error:'',sent:false,retry:false};
 const query=(returnTo:string)=>'?return_to='+encodeURIComponent(returnTo);
-function PasswordField({confirmation=false}:{confirmation?:boolean}){
- const [visible,setVisible]=useState(false),label=confirmation?'Confirmá la nueva contraseña':'Contraseña';
- return <label>{label}<span className="password-input"><input name={confirmation?'confirmation':'password'} type={visible?'text':'password'} autoComplete={confirmation?'new-password':'current-password'} maxLength={confirmation?72:128} required/><button type="button" aria-label={(visible?'Ocultar ':'Mostrar ')+(confirmation?'confirmación de contraseña':'contraseña')} aria-pressed={visible} onClick={()=>setVisible(value=>!value)}>{visible?<EyeOff size={18} aria-hidden="true"/>:<Eye size={18} aria-hidden="true"/>}</button></span></label>;
+function PasswordField({confirmation=false,newAccount=false}:{confirmation?:boolean;newAccount?:boolean}){
+ const [visible,setVisible]=useState(false),label=confirmation?(newAccount?'Confirmá la contraseña':'Confirmá la nueva contraseña'):'Contraseña';
+ return <label>{label}<span className="password-input"><input name={confirmation?'confirmation':'password'} type={visible?'text':'password'} autoComplete={confirmation||newAccount?'new-password':'current-password'} minLength={newAccount?12:undefined} maxLength={newAccount?128:confirmation?72:128} required/><button type="button" aria-label={(visible?'Ocultar ':'Mostrar ')+(confirmation?'confirmación de contraseña':'contraseña')} aria-pressed={visible} onClick={()=>setVisible(value=>!value)}>{visible?<EyeOff size={18} aria-hidden="true"/>:<Eye size={18} aria-hidden="true"/>}</button></span></label>;
 }
 export function PasswordLogin({returnTo}:{returnTo:string}){
  const [state,action,pending]=useActionState(passwordLogin,initial);
@@ -43,4 +44,25 @@ export function NewPassword({returnTo}:{returnTo:string}){
   {state.error&&<p className="pm-auth-alert" role="alert">{state.error} {state.retry&&<Link href={'/login/recuperar'+query(returnTo)}>Pedir otro enlace</Link>}</p>}
   <button className="pm-auth-primary" type="submit" disabled={pending}>{pending?'Guardando…':'Guardar nueva contraseña'}</button>
  </form></div>;
+}
+
+export function PasswordRegistration({returnTo}:{returnTo:string}){
+ const [reset,setReset]=useState({key:0,email:''});
+ return <RegistrationForm key={reset.key} returnTo={returnTo} email={reset.email} onReset={email=>setReset(old=>({key:old.key+1,email}))}/>;
+}
+function RegistrationForm({returnTo,email,onReset}:{returnTo:string;email:string;onReset:(email:string)=>void}){
+ const [state,action,pending]=useActionState(registerAccount,{...initial,email});
+ return <div className="email-login password-registration"><div className="email-divider"><span>o registrate con tu correo</span></div>
+  {state.sent?<>
+   <div className="auth-success" role="status"><CheckCircle2 size={20} aria-hidden="true"/><p>Revisá tu correo y spam para confirmar la cuenta. Abrí la confirmación en este navegador. Si ese correo ya estaba registrado, ingresá con tu contraseña o recuperala.</p></div>
+   <Link className="auth-recovery-button" href={'/login?return_to='+encodeURIComponent(returnTo)}>Ir a ingresar</Link>
+   <button className="button subtle auth-registration-retry" type="button" onClick={()=>onReset(state.email)}>Volver al formulario</button>
+  </>:<form action={action}>
+   <input type="hidden" name="return_to" value={returnTo}/>
+   <label>Correo electrónico<input name="email" type="email" autoComplete="email" placeholder="nombre@ejemplo.com" maxLength={254} required defaultValue={state.email}/></label>
+   <PasswordField newAccount/><p className="pm-auth-note">Usá entre 12 y 72 caracteres. Podés elegir una frase larga que recuerdes.</p><PasswordField confirmation newAccount/>
+   {state.error&&<p className="pm-auth-alert" role="alert">{state.error}</p>}
+   <button className="pm-auth-primary" type="submit" disabled={pending}>{pending?'Creando cuenta…':<>Crear cuenta<ArrowRight size={18} aria-hidden="true"/></>}</button>
+  </form>}
+ </div>;
 }

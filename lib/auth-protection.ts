@@ -17,9 +17,9 @@ export function newPasswordError(password:unknown,confirmation:unknown){
  if(password!==confirmation)return 'Las contraseñas no coinciden.';
  return '';
 }
-export async function authRequestAllowed(email:string,operation:'password'|'recovery',connection:string,now=Date.now()){
+export async function authRequestAllowed(email:string,operation:'password'|'recovery'|'signup',connection:string,now=Date.now()){
  // Only hashes enter the shared counters. Never store credentials or raw addresses.
- const limit=operation==='recovery'?4:12;
+ const limit=operation==='password'?12:4;
  if(!await consumeBudget('auth:connection:'+digest(connection+':'+Math.floor(now/86400000)),120,900000,now))return false;
  return consumeBudget('auth:'+operation+':'+digest(email),limit,900000,now);
 }

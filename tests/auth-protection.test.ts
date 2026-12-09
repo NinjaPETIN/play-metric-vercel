@@ -39,3 +39,9 @@ test('normal callback accepts verified OAuth methods and rejects legacy email li
  assert.equal(oauthSignIn({amr:[{method:'oauth'}]}),true);
  for(const value of [null,{}, {amr:null}, {amr:['oauth']}, {amr:[{method:'otp'}]}, {amr:[{method:'magiclink'}]}, {user_metadata:{provider:'google'}}, {app_metadata:{provider:'google'},amr:[{method:'otp'}]}])assert.equal(oauthSignIn(value),false);
 });
+
+test('signup has its own bounded counter and never consumes password attempts',async()=>{
+ const now=Date.now(),email='signup@example.test';
+ const attempts=await Promise.all(Array.from({length:7},()=>authRequestAllowed(email,'signup','signup-local',now)));
+ assert.equal(attempts.filter(Boolean).length,4);assert.equal(await authRequestAllowed(email,'password','signup-local',now),true);
+});

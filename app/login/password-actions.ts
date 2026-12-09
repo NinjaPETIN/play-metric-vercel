@@ -15,6 +15,7 @@ export async function passwordLogin(_previous:PasswordState,form:FormData):Promi
  try{
   if(!await authRequestAllowed(email,'password',await connection()))return initial(email,'Demasiados intentos. Esperá unos minutos o recuperá tu contraseña.');
   const client=await authClient(),{error}=await client.auth.signInWithPassword({email,password});
+  if(error?.code==='email_not_confirmed')return initial(email,'Confirmá tu correo antes de ingresar. Revisá tu bandeja de entrada y spam.');
   if(error)return initial(email,error.status===429?'Esperá unos minutos antes de volver a intentar.':'El correo o la contraseña no son correctos. Podés recuperar tu contraseña si no la recordás.');
  }catch{return initial(email,'No pudimos completar el acceso. Intentá nuevamente en unos minutos.');}
  redirect(returnTo);
