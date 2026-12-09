@@ -119,3 +119,41 @@ body[data-design=studio] .affiliate-terms b{font-family:StatlaneScore,Poppins,Ar
 @media(prefers-reduced-motion:no-preference){body[data-design=studio] :is(.button,.product-navigation a,.pricing-cta){transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}}
 @media(prefers-reduced-motion:reduce){body[data-design=studio] :is(.button,.product-navigation a,.pricing-cta){transition:none}}
 @media print{body[data-design=studio]{background:#fff;color:#111}.catalog-table-photo{display:none}body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.lab-inspector){box-shadow:none}}
+/* Reading refinements: keep every section in its established position. */
+body[data-design=studio] .app.editorial.statlane-next{--table-cell-block:12px;--table-cell-inline:14px}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td){padding:var(--table-cell-block) var(--table-cell-inline)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table{border-collapse:separate;border-spacing:0}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td):first-child{position:sticky;left:0;min-width:90px;width:90px;max-width:90px;box-sizing:border-box;z-index:2;background:var(--panel)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td):nth-child(2){position:sticky;left:90px;min-width:210px;max-width:270px;z-index:2;background:var(--panel);box-shadow:1px 0 var(--border)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table thead th:is(:first-child,:nth-child(2)){background:var(--soft);z-index:3}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history,.box-score-table) :is([data-sorted=true],th[aria-sort=ascending],th[aria-sort=descending]){background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history,.box-score-table) tbody tr:is(:hover,:focus-within)>:is(th,td){background:var(--soft)}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-table-identity,.catalog-player>span,.box-player-name){min-width:0;overflow-wrap:anywhere}
+body[data-design=studio] .app.editorial.statlane-next .catalog-table-player{white-space:normal;text-align:left;line-height:1.5}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table-scroll,.table-scroll,.box-score-table-scroll):focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-photo,.catalog-table-photo)>span{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+body[data-design=studio] .app.editorial.statlane-next .catalog-photo[data-image-state=loading]{background:var(--soft)}
+body[data-design=studio] .app.editorial.statlane-next .news-story-media[data-image-state=failed]{display:grid;place-items:center;color:var(--muted);background:var(--soft)}
+body[data-design=studio] .app.editorial.statlane-next .news-story-copy{min-width:0;overflow-wrap:anywhere}
+body[data-design=studio] .app.editorial.statlane-next :is(.section-recovery,.analysis-empty-state){border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:clamp(18px,2vw,28px);line-height:1.65}
+body[data-design=studio] .app.editorial.statlane-next .section-recovery{border-left:3px solid var(--red)}
+body[data-design=studio] .app.editorial.statlane-next .section-recovery>svg{color:var(--red)}
+body[data-design=studio] .app.editorial.statlane-next .section-recovery h3{margin:10px 0 8px;font-size:18px}
+body[data-design=studio] .app.editorial.statlane-next .section-recovery p{color:var(--muted);max-width:64ch}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-view-toggle,.news-tabs,.box-team-tabs) button[aria-pressed=true]{font-weight:700;box-shadow:inset 0 -2px currentColor}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-card-actions,.catalog-table-actions) button[aria-pressed=true]{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 14%,var(--panel));color:var(--brand-link)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-update-status{line-height:1.6;gap:12px;flex-wrap:wrap}
+body[data-design=studio] .app.editorial.statlane-next .catalog-update-status button{flex-shrink:0}
+body[data-design=studio] dialog{max-height:calc(100dvh - 24px);max-width:calc(100vw - 24px);overflow:auto;overscroll-behavior:contain}
+@media(min-width:761px) and (max-width:1200px){body[data-design=studio] .app.editorial.statlane-next{--table-cell-block:10px;--table-cell-inline:12px}}
+@media(max-width:760px){
+ body[data-design=studio] .app.editorial.statlane-next :is(.catalog-table-heading,.catalog-player){gap:12px}
+ body[data-design=studio] .app.editorial.statlane-next .catalog-name-button{overflow-wrap:anywhere;line-height:1.3;text-align:left}
+ body[data-design=studio] .app.editorial.statlane-next :is(.news-tabs,.catalog-view-toggle) button{min-height:44px}
+ body[data-design=studio] .app.editorial.statlane-next .history-card h3{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline}
+}
+@media(max-width:400px){
+ body[data-design=studio] .app.editorial.statlane-next .stat-result-card .catalog-player{gap:8px}
+ body[data-design=studio] .app.editorial.statlane-next .stat-result-card .catalog-photo{width:44px;flex-basis:44px;height:64px}
+ body[data-design=studio] .app.editorial.statlane-next .stat-result-card .catalog-player strong.catalog-name-row{font-size:17px;gap:4px}
+}

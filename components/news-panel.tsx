@@ -24,10 +24,11 @@ export default function NewsPanel({playerId,expanded=false,layout='compact'}:{pl
 
 function NewsStory({article:a,featured}:{article:NewsArticle;featured:boolean}){
  const image=newsImageUrl(a.imageUrl),[failed,setFailed]=useState<string|null>(null),showImage=!!image&&failed!==image;
- return <article className={'news-item news-story'+(featured?' news-story-featured':'')+(showImage?'':' news-story-text-only')}>
-  {showImage&&<div className="news-story-media">
+ return <article className={'news-item news-story'+(featured?' news-story-featured':'')+(image?'':' news-story-text-only')}>
+  {image&&<div className="news-story-media" data-image-state={showImage?undefined:'failed'}>
+   {!showImage&&<Newspaper size={28} aria-hidden="true"/>}
    {/* Images are supplied by the news provider; no article scraping or server-side proxy. */}
-    <NextImage unoptimized src={image} alt="" width={480} height={270} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(image)}/>
+   {showImage&&<NextImage unoptimized src={image} alt="" width={480} height={270} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={()=>setFailed(image)}/>}
   </div>}
   <div className="news-story-copy"><div className="news-story-meta"><span>{a.source}</span>{a.category!=='general'&&<span className={'news-category '+a.category}>{categories[a.category]}</span>}</div><a className="news-story-title" href={a.url} target="_blank" rel="noopener noreferrer"><strong>{a.title}</strong><ExternalLink size={13} aria-hidden="true"/></a><time dateTime={a.publishedAt??a.indexedAt}>{date(a.publishedAt??a.indexedAt)} ARG</time></div>
  </article>;

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {mockBrowserData,dataset,game} from './browser-fixtures.mjs';
 import {integralCommunityFixture,communityReviewData} from './integral-community-fixture.mjs';
+import {verifyDesignPolish} from './verify-design-polish.mjs';
 let fixture;
 export async function verifyIntegralDesign({page,width,origin,output}){
  await page.unrouteAll({behavior:'ignoreErrors'});await mockBrowserData(page);await page.setViewportSize({width,height:960});
@@ -20,5 +21,6 @@ export async function verifyIntegralDesign({page,width,origin,output}){
  await page.getByRole('button',{name:'Editar perfil',exact:true}).click();const dialog=page.locator('dialog[open]');await dialog.waitFor();assert.equal(await dialog.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight}),true);await page.keyboard.press('Escape');
  await page.getByRole('button',{name:'Chat',exact:true}).click();const channels=page.getByRole('group',{name:'Canales de la comunidad'});await channels.waitFor();await channels.getByRole('button',{name:'# nba',exact:true}).click();await page.getByRole('log',{name:'Chat nba'}).waitFor();assert.equal(await fits(),true);await page.screenshot({path:join(output,'integral-community-chat-'+width+'.png')});
  await page.evaluate(()=>document.documentElement.dataset.theme='light');assert.equal(await fits(),true);await page.screenshot({path:join(output,'integral-social-light-'+width+'.png')});
+ await verifyDesignPolish({page,width,origin,output});
  console.log('✓ Integral design '+width+': table/card navigation, portrait, preserved analysis sections, access, community, profile editor, light/dark and viewport bounds');
 }
