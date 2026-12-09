@@ -27,7 +27,7 @@ export default function CollectionCatalog({players,favorites,following,market,wi
  const {reduced}=useReadingPreferences();
  const accountScope=useContinuityScope();
  const [layout,saveLayout]=useChartSelection('catalog-display');
- const desktop=useSyncExternalStore(desktopSubscribe,desktopSnapshot,()=>false),table=desktop&&layout==='table';
+ const desktop=useSyncExternalStore(desktopSubscribe,desktopSnapshot,()=>false),table=desktop&&layout!=='cards';
  const selection=reduced?{...settings,sort:'name',minRate:0,minLine:0,maxLine:Infinity}:settings;
  const [limit,setLimit]=useState(initialLimit);
  const limitKey='statlane:catalog-size:'+JSON.stringify([accountScope,competition,season,market,windowSize,following,settings,initialLimit]);

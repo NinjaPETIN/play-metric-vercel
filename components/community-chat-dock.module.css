@@ -17,3 +17,7 @@
 :global(body:has(.live-score-dock)) .launcher {right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:66;width:44px;height:44px;min-height:44px;padding:0;}
 :global(body:has(.live-score-dock.is-collapsed)) .launcher {bottom:calc(6px + env(safe-area-inset-bottom));}
 :global(body:has(.live-score-dock.is-collapsed)) .root[data-community-chat=closed] {--dock-space:calc(56px + env(safe-area-inset-bottom));}
+
+/* Same violet/ink as the research workspace; dock anchoring and sizing are unchanged. */
+.root{--social-accent:#7955d7}.launcher,.signin>a:not(.explore){background:#7955d7;background-image:none;border-color:#9d86f7;color:#fff;box-shadow:0 8px 24px #0003}.launcher:hover{background:#6843c3}.panel{border-radius:12px;background:var(--panel);border-color:var(--border)}.panel>header{background:var(--panel)}.panel>header>div>svg,.signin>svg{color:var(--brand-link)}.panel>header>button,.panel>header>a{min-width:44px;min-height:44px;border-radius:8px}.root :is(button,a):focus-visible{outline-color:var(--brand-link)}
+@media(max-width:700px){.panel{border-radius:12px}}

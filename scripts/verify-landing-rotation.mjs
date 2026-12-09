@@ -12,15 +12,15 @@ export async function verifyLandingRotation({page:parent,width,origin,output}){
   // Flush queued hydration/layout frames after the font and feed responses settle.
   await page.clock.runFor(100);await page.mouse.move(0,0);assert.equal(await hero.getAttribute('data-slide'),'shai');assert.equal(await hero.getByRole('button').count(),0,'No player controls');
   const layout=()=>hero.evaluate(e=>{const size=node=>{const box=node.getBoundingClientRect(),style=getComputedStyle(node);return {height:box.height,width:box.width,font:style.fontFamily,fontSize:style.fontSize,lineHeight:style.lineHeight};};return {hero:size(e),copy:size(e.children[0]),heading:size(e.querySelector('h1')),paragraph:size(e.querySelector('p')),art:size(e.children[1]),stage:size(e.querySelector('[data-hero-preview]').parentElement),previews:[...e.querySelectorAll('[data-hero-preview]')].map(size),score:size(e.querySelector('[aria-label="Marcador de la jornada"]'))};});const initialLayout=await layout();
-  const initial=await hero.boundingBox(),cta=await hero.getByRole('link',{name:'Abrir el laboratorio',exact:true}).boundingBox();
-  for(const [id,name,heading,hits] of [['luka','Luka Dončić','Más allá del promedio.',6],['jokic','Nikola Jokić','Los números cambian. El contexto importa.',8],['curry','Stephen Curry','Tu próxima pregunta empieza acá.',7],['shai','Shai Gilgeous-Alexander','Cada partido. Otra lectura.',7]]){
+  const initial=await hero.boundingBox(),cta=await hero.getByRole('link',{name:'Crear cuenta gratis',exact:true}).boundingBox();
+  for(const [id,name,heading,hits] of [['luka','Luka Dončić','Más allá del promedio.',6],['jokic','Nikola Jokić','Los números cambian. El contexto importa.',8],['curry','Stephen Curry','Tu próxima pregunta empieza acá.',7],['shai','Shai Gilgeous-Alexander','La NBA, con otra mirada.',7]]){
    await page.clock.fastForward(8100);await page.waitForFunction(id=>document.querySelector('[data-landing-rotation]')?.dataset.slide===id,id);
    assert.equal(await hero.locator('h1').getAttribute('aria-label'),heading);assert.equal(await hero.locator('img[data-active=true]').getAttribute('alt'),name);
    const preview=hero.locator('[data-hero-preview][data-active=true]');assert.equal(await preview.locator('[data-hit=true]').count(),hits);assert.equal(await preview.getByText(name,{exact:true}).count(),1);
    assert.equal(await hero.getByRole('link',{name:'Analizar jugadores',exact:true}).count(),1,'Hidden previews cannot add tab stops');
    assert.equal(await hero.locator('h1').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true,'Every slogan fits');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-   const next=await hero.boundingBox(),button=await hero.getByRole('link',{name:'Abrir el laboratorio',exact:true}).boundingBox();assert.ok(Math.abs(initial.height-next.height)<1,JSON.stringify({id,initial:initialLayout,next:await layout()}));assert.ok(Math.abs(cta.y-button.y)<1,'Buttons must not jump between slogans');
+   const next=await hero.boundingBox(),button=await hero.getByRole('link',{name:'Crear cuenta gratis',exact:true}).boundingBox();assert.ok(Math.abs(initial.height-next.height)<1,JSON.stringify({id,initial:initialLayout,next:await layout()}));assert.ok(Math.abs(cta.y-button.y)<1,'Buttons must not jump between slogans');
   }
   const advance=async()=>{const before=await hero.getAttribute('data-slide');await page.clock.fastForward(8100);await page.waitForFunction(before=>document.querySelector('[data-landing-rotation]').dataset.slide!==before,before);};
   await hero.locator('[data-hero-preview][data-active=true]').hover();await advance();await advance();

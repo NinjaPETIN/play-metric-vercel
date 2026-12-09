@@ -1,0 +1,14 @@
+// Isolated client review; never adds a public route or bypasses real community authorization.
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {dirname,resolve} from 'node:path';
+const require=createRequire(import.meta.url);
+export const communityReviewData={me:{id:'qa-design',handle:'design-review',name:'Cuenta de prueba',bio:'Estadísticas, contexto y comunidad.',badges:['ceo'],avatar:null,banner:null,joined:1796000000000,posts:1,followers:0,following:0,followed:false,blocked:false,admin:true,canModerate:true,muted:false},entries:[{id:1,kind:'post',body:'Comparé los últimos diez partidos con la misma línea y el mismo período.',link:null,created:1796000000000,author:{id:'qa-design',handle:'design-review',name:'Cuenta de prueba',avatar:null,badges:['ceo']},likes:0,comments:0,liked:false,saved:false}],people:[],activity:[],reports:[],active:1,canPost:true,canModerate:true,latest:1};
+export async function integralCommunityFixture(){
+ const {build}=require(require.resolve('esbuild',{paths:[dirname(require.resolve('tsx'))]}));
+ const source=`import React from 'react';import{createRoot}from'react-dom/client';import Community from './components/community';import{ReadingPreferencesProvider}from'./components/reading-preferences';createRoot(document.getElementById('fixture')).render(<ReadingPreferencesProvider><Community initial={${JSON.stringify(communityReviewData)}}/></ReadingPreferencesProvider>);`;
+ const result=await build({stdin:{contents:source,resolveDir:resolve('.'),sourcefile:'community-design-review.tsx',loader:'tsx'},bundle:true,write:false,outdir:'review',format:'iife',platform:'browser',jsx:'automatic',loader:{'.css':'local-css'},define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'review-next',setup(api){api.onResolve({filter:/^next\/(image|link)$/},args=>({path:args.path,namespace:'review'}));api.onLoad({filter:/.*/,namespace:'review'},args=>({contents:args.path==='next/image'?`import React from 'react';export default function Image({fill,priority,unoptimized,quality,loader,...props}){return <img {...props}/>;}`:`import React from 'react';export default function Link({prefetch,...props}){return <a {...props}/>;}`,loader:'jsx',resolveDir:resolve('.')}));}}],logLevel:'silent'});
+ const layout=await readFile('app/layout.tsx','utf8'),styles=await Promise.all([...layout.matchAll(/import '\.\/(.+\.css)';/g)].map(([,file])=>readFile('app/'+file,'utf8')));
+ const css=result.outputFiles.find(file=>file.path.endsWith('.css'))?.text??'',js=result.outputFiles.find(file=>file.path.endsWith('.js')).text;
+ return '<!doctype html><html lang="es" data-theme="dark"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+styles.join('\n').replace(/@import[^;]+;/g,'')+css+'</style></head><body data-design="studio"><div id="fixture"></div><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+}

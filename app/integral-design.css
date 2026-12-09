@@ -1,0 +1,121 @@
+/* Statlane's approved sports interface. Geometry stays with each feature's layout. */
+@font-face{font-family:StatlaneScore;src:url('/fonts/barlow-condensed-latin-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+html[data-theme=dark]{--bg:#101218;--panel:#191d27;--soft:#202633;--border:#343b4c;--text:#f4f5f9;--muted:#aeb8ca;--text-secondary:#aeb8ca;--brand:#9d86f7;--brand-action:#7955d7;--brand-link:#b49bff;--chart-hit:#42cba5;--chart-miss:#ef7485;--green:#42cba5;--red:#ef7485}
+html[data-theme=light]{--bg:#f3f5f9;--panel:#fff;--soft:#edf0f6;--border:#d5dce7;--text:#192235;--muted:#566279;--text-secondary:#566279;--brand:#7955d7;--brand-action:#7955d7;--brand-link:#6741bc;--chart-hit:#168464;--chart-miss:#b63e59;--green:#168464;--red:#b63e59}
+body[data-design=studio]{font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body[data-design=studio] :is(button,input,select,textarea){font-family:inherit}
+body[data-design=studio] :is(input,select,textarea){color-scheme:inherit}
+body[data-design=studio] :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand-link);outline-offset:4px}
+body[data-design=studio] .app.editorial.statlane-next{--finish-action:var(--brand-action);--finish-action-text:#fff;--finish-edge:var(--border);--finish-shadow:0 6px 20px #0000000b;--muted:var(--text-secondary);color:var(--text);background:var(--bg);font-size:13px}
+body[data-design=studio] .app.editorial.statlane-next :is(.topbar,.product-navigation){background:var(--bg);border-color:var(--border);box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .topbar{gap:16px}
+body[data-design=studio] .app.editorial.statlane-next :is(.search,.header-tools select,.more-analysis-actions>summary){background:var(--soft);border:1px solid var(--border);border-radius:9px;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .product-navigation a{border-radius:8px;border-color:transparent;font-size:13px;font-weight:500}
+body[data-design=studio] .app.editorial.statlane-next .product-navigation a[aria-current=page]{background:color-mix(in srgb,var(--brand) 12%,var(--bg));border-color:transparent;color:var(--brand-link);box-shadow:inset 0 -2px var(--brand);font-weight:600}
+body[data-design=studio] .app.editorial.statlane-next :is(.button,.more-analysis-actions>summary){border-radius:8px;font-size:12px;font-weight:600;min-height:44px}
+body[data-design=studio] .app.editorial.statlane-next .button:not(.subtle):not(.highlight):not(:disabled){background:var(--brand-action)!important;color:#fff!important;border-color:transparent;box-shadow:inset 0 1px #ffffff15}
+body[data-design=studio] .app.editorial.statlane-next .button.subtle{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.research-section,.lab-inspector,.reference-stats-card,.stat-result-card,.team-box-score,.team-overview-hero,.live-recent-panel,.live-box-team){background:var(--panel);background-image:none;border-color:var(--border);border-radius:12px;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next :is(.heading h1,.team-overview-hero h1,.team-overview-hero h2){font-size:clamp(25px,2.5vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.04em}
+body[data-design=studio] .app.editorial.statlane-next :is(.card h3,.research-section h3,.player-card h3){font-family:Poppins,Arial,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.45}
+body[data-design=studio] .app.editorial.statlane-next :is(.eyebrow,.news-eyebrow,.pricing-eyebrow){letter-spacing:.1em;font-size:10px;color:var(--muted)}
+body[data-design=studio] .app.editorial.statlane-next :is(.reference-primary-tabs,.profile-section-nav,.segmented){border-radius:9px;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next.player-workspace .reference-primary-tabs button[aria-pressed=true],body[data-design=studio] .app.editorial.statlane-next .lab-inspector-direction button[aria-pressed=true]{background:var(--brand-action);color:#fff;border-color:transparent;box-shadow:inset 0 1px #ffffff18}
+body[data-design=studio] .app.editorial.statlane-next .profile-section-nav a[aria-current=location]{color:var(--brand-link);background:color-mix(in srgb,var(--brand) 8%,var(--panel));box-shadow:inset 0 -2px var(--brand)}
+body[data-design=studio] .app.editorial.statlane-next.player-workspace .player-overview{background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next.player-workspace .player-overview .editorial-player{box-shadow:none;padding-bottom:0}
+body[data-design=studio] .app.editorial.statlane-next.player-workspace .player-overview .editorial-team{border:0;padding-left:0}
+body[data-design=studio] .app.editorial.statlane-next.player-workspace .player-overview .editorial-identity h2{font-size:clamp(20px,1.8vw,28px);font-weight:700}
+body[data-design=studio] .app.editorial.statlane-next .profile-focus{background:transparent;border-radius:0;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next :is(.profile-focus-facts strong,.editorial-averages strong,.stats-grid strong,.catalog-average){font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+body[data-design=studio] .app.editorial.statlane-next :is(.ux-chart-column,.catalog-chart-canvas rect){box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .ux-chart-column{border-radius:4px 4px 0 0}
+body[data-design=studio] .app.editorial.statlane-next :is(.lab-inspector,.profile-side-context>.card){padding:20px}
+body[data-design=studio] .app.editorial.statlane-next .lab-inspector h2{font-size:22px}
+body[data-design=studio] .app.editorial.statlane-next :is(.lab-inspector,.filter-panel,.analysis-quick-fields) :is(input:not([type=checkbox]):not([type=range]),select){background:var(--soft);border-color:var(--border);border-radius:8px;min-height:44px}
+/* Signed-in home: the existing headline, image, stories, news and score strip. */
+body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1{font-family:Poppins,Arial,sans-serif;font-size:clamp(35px,4.2vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.05em;margin-block:24px}
+body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1 em{font-family:inherit;font-style:normal;font-weight:700;color:var(--brand-link)}
+body[data-design=studio] .app.editorial.statlane-next .edition-cover{border:1px solid var(--border);border-radius:12px;background:radial-gradient(ellipse at 65% 30%,#7754ba,#292338 75%);overflow:hidden}
+body[data-design=studio] .app.editorial.statlane-next .edition-cover>span{opacity:.08}
+body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font:600 clamp(20px,2vw,30px)/1.2 Poppins,Arial,sans-serif;letter-spacing:-.035em;max-width:15ch}
+body[data-design=studio] .app.editorial.statlane-next .edition-cover .button{background:#7955d7!important;color:#fff!important;border-color:#9d86f7!important;white-space:normal}
+body[data-design=studio] .app.editorial.statlane-next .edition-stories{border:0;padding-left:0;gap:16px}
+body[data-design=studio] .app.editorial.statlane-next .edition-stories article{border:1px solid var(--border);background:var(--panel);padding:22px;border-radius:12px;box-shadow:none;background-image:none}
+body[data-design=studio] .app.editorial.statlane-next .edition-stories h2{font:600 clamp(21px,2vw,29px)/1.25 Poppins,Arial,sans-serif;letter-spacing:-.035em}
+body[data-design=studio] .app.editorial.statlane-next .edition-stories p{font-size:13px;line-height:1.75;color:var(--muted)}
+body[data-design=studio] .app.editorial.statlane-next .edition-stories a{display:inline-flex;align-items:center;min-height:44px;color:var(--brand-link);font-size:12px;font-weight:600}
+body[data-design=studio] .app.editorial.statlane-next :is(.edition-masthead,.arena-schedule-label small){color:var(--muted);font-size:10px}
+body[data-design=studio] .app.editorial.statlane-next :is(.live-score-strip,.arena-schedule){border-color:var(--border);background:var(--panel);border-radius:10px}
+body[data-design=studio] .app.editorial.statlane-next :is(.news-panel,.news-story){border-color:var(--border);background:var(--panel);box-shadow:none;border-radius:12px}
+body[data-design=studio] .app.editorial.statlane-next .news-story-media{overflow:hidden;border-radius:9px;background:var(--soft)}
+body[data-design=studio] .app.editorial.statlane-next .news-story-media img{object-fit:cover;object-position:center}
+body[data-design=studio] .app.editorial.statlane-next .news-story-title{font-size:15px;font-weight:600;line-height:1.45;letter-spacing:-.02em}
+body[data-design=studio] .app.editorial.statlane-next .news-story-meta{font-size:10px;color:var(--muted)}
+/* Player lists keep the table/card choice and the same filters and sources. */
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table-scroll{border-color:var(--border);border-radius:12px;background:var(--panel)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td){padding:12px 14px;vertical-align:middle;font-size:12px}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table tbody tr:hover{background:var(--soft)}
+.catalog-table-person{display:flex;align-items:center;gap:10px;min-width:0}
+.catalog-table-photo{display:block;position:relative;isolation:isolate;width:36px;height:44px;flex:none;border-radius:7px;background:var(--soft);overflow:hidden}
+.catalog-table-photo>span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:var(--muted)}
+.catalog-table-photo img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+body[data-design=studio] .app.editorial.statlane-next .catalog-table-player{font-size:12px;font-weight:600}
+body[data-design=studio] .app.editorial.statlane-next .catalog-table-heading h2{font-size:23px;line-height:1.3;letter-spacing:-.035em}
+body[data-design=studio] .app.editorial.statlane-next .stat-result-card{border-color:var(--border);box-shadow:0 3px 14px #0000000a;background-image:none}
+body[data-design=studio] .app.editorial.statlane-next .stat-result-card::before{opacity:.25}
+/* Team identity and distribution remain in their current rows and columns. */
+body[data-design=studio] .app.editorial.statlane-next .team-overview-hero{padding:24px;border:1px solid var(--border);border-left:3px solid var(--brand);background:var(--panel);align-items:flex-start;gap:16px}
+body[data-design=studio] .app.editorial.statlane-next .team-overview-hero>div:first-child{flex:1;min-width:0}
+.team-overview-facts{display:flex;align-items:flex-start;flex-wrap:wrap;gap:20px 32px;margin:20px 0 0;padding-top:18px;border-top:1px solid var(--border)}
+.team-overview-facts>div{min-width:0}.team-overview-facts dt{color:var(--muted);font-size:10px;line-height:1.6}.team-overview-facts dd{margin:5px 0 0;font-size:22px;font-weight:700;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:-.035em}.team-overview-facts small{font-size:10px;color:var(--muted)}
+.team-overview-facts .team-form-pills{display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-height:31px}.team-form-pills>span:not(.team-form-unavailable){display:grid;place-items:center;width:27px;height:27px;border-radius:6px;background:color-mix(in srgb,var(--chart-miss) 16%,var(--panel));color:var(--chart-miss);font-size:11px;font-weight:700}.team-form-pills>span[data-won=true]{background:color-mix(in srgb,var(--chart-hit) 16%,var(--panel));color:var(--chart-hit)}.team-overview-facts .team-form-unavailable{color:var(--muted);font-size:12px;font-weight:400;letter-spacing:0}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photos{background:var(--soft);border-radius:9px;overflow:hidden}
+body[data-design=studio] .app.editorial.statlane-next .team-rank-list>div{border-color:var(--border)}
+body[data-design=studio] .app.editorial.statlane-next :is(.history,.box-score-table,.live-box-team table){font-variant-numeric:tabular-nums}
+/* Live/final states and one-current-shot court keep their existing logic. */
+body[data-design=studio] .app.editorial.statlane-next :is(.jornada-score,.match-score,.score-value){font-family:StatlaneScore,Poppins,Arial,sans-serif;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+body[data-design=studio] .app.editorial.statlane-next :is(.jornada-game,.calendar-game,.jornada-context,.live-court-panel,.live-playback,.live-box-team){background:var(--panel);border-color:var(--border);border-radius:12px;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .jornada-board{gap:18px}
+body[data-design=studio] .app.editorial.statlane-next :is(.live-play-list,.live-recent-list){scrollbar-color:var(--border) transparent}
+body[data-design=studio] .app.editorial.statlane-next :is(.live-box-team th,.live-box-team td){border-color:var(--border)}
+body[data-design=studio] .app.editorial.statlane-next .live-box-team thead th{background:var(--soft);color:var(--muted)}
+/* Account, plans, Elite library and affiliate/admin surfaces share the same system. */
+body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page,.elite-library){font-family:Poppins,Arial,sans-serif;color:var(--text)}
+body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page) :is(h1,h2,h3){font-family:Poppins,Arial,sans-serif;letter-spacing:-.035em;line-height:1.3}
+body[data-design=studio] :is(.pricing-studio .plan-card.pricing-tier,.account-panel,.affiliate-card,.affiliate-terms,.elite-item,.admin-stat,.admin-chart){background:var(--panel);background-image:none;border-color:var(--border);border-radius:12px;box-shadow:none}
+body[data-design=studio] .pricing-studio .pricing-hero h1{font-size:clamp(32px,4vw,52px);font-weight:700}
+body[data-design=studio] .pricing-studio .plan-card.pricing-tier{padding:26px 24px;border-radius:12px}
+body[data-design=studio] .pricing-studio .pricing-tier.tier-pro{background:var(--panel);border-color:var(--brand)}
+body[data-design=studio] .pricing-studio .pricing-tier.tier-elite{background:var(--panel);border-color:color-mix(in srgb,var(--brand) 45%,var(--border))}
+body[data-design=studio] .pricing-tier.tier-elite::before{background:var(--brand)}
+body[data-design=studio] .pricing-cta.primary{background:var(--brand-action);border-color:var(--brand-action);color:#fff}
+body[data-design=studio] :is(.account-studio,.affiliate-page) .button:not(.subtle):not(:disabled){background:var(--brand-action)!important;color:#fff!important;border-radius:8px}
+body[data-design=studio] :is(.account-studio,.affiliate-page) :is(input:not([type=checkbox]),select,textarea){background:var(--soft);border-color:var(--border);border-radius:8px;color:var(--text)}
+body[data-design=studio] :is(.account-sidebar,.account-mobile-top){background:var(--panel);border-color:var(--border)}
+body[data-design=studio] .admin-overview-heading h2{font-size:clamp(26px,3vw,40px)}
+body[data-design=studio] :is(.pricing-tier ul,.affiliate-table,.account-table-scroll){border-color:var(--border)}
+body[data-design=studio] .affiliate-terms b{font-family:StatlaneScore,Poppins,Arial,sans-serif;font-size:36px}
+@media(max-width:760px){
+ body[data-design=studio] .app.editorial.statlane-next{font-size:13px}
+ body[data-design=studio] .app.editorial.statlane-next .topbar{gap:10px}
+ body[data-design=studio] .app.editorial.statlane-next .product-navigation a{font-size:12px;min-height:44px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1{font-size:clamp(31px,8.2vw,46px);line-height:1.1;margin-block:20px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-stories article{padding:18px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-stories h2{font-size:22px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-cover>div{gap:12px;padding:18px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font-size:21px}
+ body[data-design=studio] .app.editorial.statlane-next .edition-cover .button{font-size:11px;padding:10px}
+ body[data-design=studio] .app.editorial.statlane-next .team-overview-hero{padding:18px}
+ body[data-design=studio] .app.editorial.statlane-next .team-overview-hero>.team-logo{width:44px!important;height:44px!important;flex:none;align-self:flex-start}
+ body[data-design=studio] .app.editorial.statlane-next .heading{flex-wrap:wrap;align-items:flex-start;gap:12px}
+ body[data-design=studio] .app.editorial.statlane-next .heading>div:first-child{flex:1 1 100%;min-width:0}
+ body[data-design=studio] .app.editorial.statlane-next .heading h1{max-width:none;overflow-wrap:break-word}
+ body[data-design=studio] .app.editorial.statlane-next.player-workspace .player-overview .editorial-identity h2{font-size:clamp(18px,4.7vw,24px)}
+ body[data-design=studio] .app.editorial.statlane-next .news-story-title{font-size:14px}
+ body[data-design=studio] .pricing-studio .plan-card.pricing-tier{padding:23px 20px}
+}
+@media(hover:hover){body[data-design=studio] .app.editorial.statlane-next .button.subtle:hover{background:var(--soft);color:var(--text)}body[data-design=studio] .app.editorial.statlane-next .button:not(.subtle):not(:disabled):hover{filter:brightness(1.07)}}
+@media(prefers-reduced-motion:no-preference){body[data-design=studio] :is(.button,.product-navigation a,.pricing-cta){transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease}}
+@media(prefers-reduced-motion:reduce){body[data-design=studio] :is(.button,.product-navigation a,.pricing-cta){transition:none}}
+@media print{body[data-design=studio]{background:#fff;color:#111}.catalog-table-photo{display:none}body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.lab-inspector){box-shadow:none}}

@@ -34,3 +34,7 @@
  .compact .composer textarea {min-height:44px;max-height:70px;}
  .compact .composer :global(.draft-feedback)>span {max-width:24ch;}
 }
+
+/* Integrated community message surfaces, preserving channel and composer behavior. */
+.chat{--social-accent:#7955d7;background:var(--panel);border-color:var(--border);border-radius:12px}.channels{background:var(--panel);border-color:var(--border)}.channels button{border-radius:8px;min-height:44px}.channels button[aria-pressed=true]{background:#7955d7;background-image:none;border-color:transparent;color:#fff;box-shadow:none}.composer{background:var(--panel);border-color:var(--border)}.composer textarea{background:var(--soft);border-color:var(--border);border-radius:8px;color:var(--text)}.composer button,.dialog form>button,.confirmDelete button{background:#7955d7;background-image:none;color:#fff;border-color:transparent;border-radius:8px;box-shadow:none;min-height:44px}.message{border-color:var(--border)}.message p{font-size:13px;line-height:1.75}.avatar{background:var(--soft);border-radius:9px}.dialog{border-radius:12px}.chat :is(button,a,textarea):focus-visible,.dialog :is(button,a,textarea):focus-visible{outline-color:var(--brand-link)}
+@media(hover:hover){.composer button:not(:disabled):hover,.dialog form>button:not(:disabled):hover,.confirmDelete button:not(:disabled):hover{background:#6843c3;border-color:transparent}}
