@@ -25,8 +25,8 @@ test('international opponents have checked box scores without inventing NBA play
 });
 test('health distinguishes archived seasons, source checks, failed attempts and invalid timestamps',()=>{
  const now=Date.parse('2026-10-13T21:00:00Z'),old='2026-10-01T10:00:00Z';assert.equal(dataFeedHealth({fetchedAt:old,season:2025,currentSeason:2026},now).status,'archived');
- const checked=dataFeedHealth({fetchedAt:old,season:2026,currentSeason:2026,checkedAt:'2026-10-13T20:00:00Z',attemptStatus:'ready'},now);assert.equal(checked.status,'ready');assert.equal(checked.importStatus,'stale');assert.equal(checked.fetchedAt,old);
- assert.equal(dataFeedHealth({fetchedAt:old,season:2026,currentSeason:2026,checkedAt:'2026-10-13T20:00:00Z',attemptStatus:'failed'},now).status,'failed');assert.equal(dataFeedHealth({fetchedAt:'bad',season:2026,currentSeason:2026},now).status,'pending');
+ const checked=dataFeedHealth({fetchedAt:old,season:2026,currentSeason:2026,checkedAt:'2026-10-13T20:40:00Z',attemptStatus:'ready'},now);assert.equal(checked.status,'ready');assert.equal(checked.importStatus,'stale');assert.equal(checked.fetchedAt,old);
+ assert.equal(dataFeedHealth({fetchedAt:old,season:2026,currentSeason:2026,checkedAt:'2026-10-13T20:40:00Z',attemptStatus:'failed'},now).status,'failed');assert.equal(dataFeedHealth({fetchedAt:'bad',season:2026,currentSeason:2026},now).status,'pending');
 });
 test('following comparisons keep line changes separate from percentage point changes',()=>{
  const before={average:20,rate:.5,minutes:30,n:10,line:20.5,lastGameDate:'2026-10-10'},after={...before,average:22,rate:.7,minutes:32,lastGameDate:'2026-10-12'};
@@ -34,4 +34,10 @@ test('following comparisons keep line changes separate from percentage point cha
 });
 test('beta feedback rejects oversized, invalid and additional identity fields',()=>{
  const valid={tasks:[true,false,true,false,true],ease:3,note:'Me costó encontrar la línea'};assert.ok(betaFeedbackSchema.safeParse(valid).success);for(const invalid of [{...valid,ease:0},{...valid,tasks:[true]},{...valid,note:'x'.repeat(501)},{...valid,userId:'another-user'}])assert.equal(betaFeedbackSchema.safeParse(invalid).success,false);
+});
+
+test('missed automatic checks become stale even when a recent import timestamp still looks fresh',()=>{
+ const now=Date.parse('2026-12-10T03:00:00Z');
+ assert.equal(dataFeedHealth({fetchedAt:'2026-12-10T02:00:00Z',checkedAt:'2026-12-10T02:10:00Z',attemptStatus:'ready',season:2026,currentSeason:2026},now).status,'stale');
+ assert.equal(dataFeedHealth({fetchedAt:'2026-12-10T02:00:00Z',checkedAt:'2026-12-10T02:50:00Z',attemptStatus:'failed',season:2026,currentSeason:2026},now).status,'failed');
 });

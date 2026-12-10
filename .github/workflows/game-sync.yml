@@ -1,11 +1,11 @@
 name: Actualizar partidos terminados gratis
 on:
   schedule:
-    - cron: '41 */2 * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/nba_schedule.mjs', 'collector/sync_free.mjs', '.github/workflows/game-sync.yml']
+    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/nba_schedule.mjs', 'collector/reconciliation.mjs', 'collector/sync_free.mjs', '.github/workflows/game-sync.yml']
 permissions:
   contents: read
 concurrency:
@@ -14,7 +14,7 @@ concurrency:
 jobs:
   synchronize:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     env:
       PLAY_METRIC_URL: https://play-metric-vercel.vercel.app
       PLAY_METRIC_SERVICE_TOKEN: ${{ secrets.COLLECTOR_SECRET }}
@@ -29,10 +29,18 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           if((process.env.PLAY_METRIC_SERVICE_TOKEN??'').length<32)throw Error('Falta COLLECTOR_SECRET en Actions');
-          for(let i=0;i<20;i++){try{const r=await fetch(process.env.PLAY_METRIC_URL+'/api/status');const d=await r.json();if(d.calendarReceipts===true)process.exit(0);}catch{}await new Promise(r=>setTimeout(r,12000));}throw Error('No está publicada la API de sincronización');
+          for(let i=0;i<20;i++){try{const r=await fetch(process.env.PLAY_METRIC_URL+'/api/status',{signal:AbortSignal.timeout(10000)});const d=await r.json();if(d.calendarReceipts===true&&d.historicalSyncVersion===2)process.exit(0);}catch{}await new Promise(r=>setTimeout(r,12000));}throw Error('No está publicada la API de sincronización');
           NODE
-      - name: Verificar plantillas oficiales
-        continue-on-error: true
-        run: node collector/sync_rosters.mjs --upload
+      # Rosters have their own half-hourly workflow.
       - name: Reconciliar partidos NBA y box scores de respaldo
-        run: node collector/sync_free.mjs
+        run: |
+          for attempt in 1 2 3; do
+            if node collector/sync_free.mjs; then
+              echo "### Estadísticas verificadas e importadas" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then sleep 20; fi
+          done
+          echo "### Actualización pendiente: fallaron los tres intentos" >> "$GITHUB_STEP_SUMMARY"
+          echo "Se conserva el historial; la siguiente ejecución reintentará los partidos pendientes." >> "$GITHUB_STEP_SUMMARY"
+          exit 1
