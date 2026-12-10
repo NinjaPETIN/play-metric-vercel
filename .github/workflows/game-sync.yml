@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/sync_free.mjs', '.github/workflows/game-sync.yml']
+    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/nba_schedule.mjs', 'collector/sync_free.mjs', '.github/workflows/game-sync.yml']
 permissions:
   contents: read
 concurrency:
