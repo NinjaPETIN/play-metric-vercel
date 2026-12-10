@@ -38,6 +38,7 @@ export default function PlayerInjuryBadge({playerId,team}:{playerId:string;team?
  return <span className="player-injury-badge"><button ref={button} type="button" aria-label={'Lesión de '+injury.name} aria-expanded={open} aria-controls={open?id:undefined} aria-describedby={open?id:undefined}
   onPointerEnter={event=>{if(event.pointerType==='mouse')show();}} onPointerLeave={event=>{if(event.pointerType==='mouse')leave();}}
   onFocus={event=>{if(event.currentTarget.matches(':focus-visible'))show();}} onBlur={close}
+  onKeyDown={event=>{if(!open||!popup.current)return;const direction={ArrowDown:40,ArrowUp:-40,PageDown:popup.current.clientHeight,PageUp:-popup.current.clientHeight}[event.key as 'ArrowDown'|'ArrowUp'|'PageDown'|'PageUp'];if(direction){event.preventDefault();popup.current.scrollBy({top:direction});}}}
   onClick={()=>{if(pinned.current&&open)close();else{pinned.current=true;show();}}}><Plus size={20} strokeWidth={3.5} aria-hidden="true"/></button>
   {open&&createPortal(<div ref={popup} id={id} data-injury-popup role="tooltip" className="injury-popup" style={position} onPointerEnter={cancelClose} onPointerLeave={leave}>
    <strong>{injury.name}<span className="injury-status">{injury.status}</span></strong><p className="injury-reason">{injury.reason}</p>

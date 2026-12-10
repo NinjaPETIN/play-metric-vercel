@@ -2,7 +2,7 @@
 @font-face{font-family:StatlaneScore;src:url('/fonts/barlow-condensed-latin-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 html[data-theme=dark]{--bg:#101218;--panel:#191d27;--soft:#202633;--border:#343b4c;--text:#f4f5f9;--muted:#aeb8ca;--text-secondary:#aeb8ca;--brand:#9d86f7;--brand-action:#7955d7;--brand-link:#b49bff;--chart-hit:#42cba5;--chart-miss:#ef7485;--green:#42cba5;--red:#ef7485}
 html[data-theme=light]{--bg:#f3f5f9;--panel:#fff;--soft:#edf0f6;--border:#d5dce7;--text:#192235;--muted:#566279;--text-secondary:#566279;--brand:#7955d7;--brand-action:#7955d7;--brand-link:#6741bc;--chart-hit:#168464;--chart-miss:#b63e59;--green:#168464;--red:#b63e59}
-body[data-design=studio]{font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body[data-design=studio]{--studio-space:clamp(16px,1.5vw,24px);--studio-radius:12px;font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 body[data-design=studio] :is(button,input,select,textarea){font-family:inherit}
 body[data-design=studio] :is(input,select,textarea){color-scheme:inherit}
 body[data-design=studio] :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand-link);outline-offset:4px}
@@ -54,8 +54,7 @@ body[data-design=studio] .app.editorial.statlane-next .news-story-title{font-siz
 body[data-design=studio] .app.editorial.statlane-next .news-story-meta{font-size:10px;color:var(--muted)}
 /* Player lists keep the table/card choice and the same filters and sources. */
 body[data-design=studio] .app.editorial.statlane-next .catalog-data-table-scroll{border-color:var(--border);border-radius:12px;background:var(--panel)}
-body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td){padding:12px 14px;vertical-align:middle;font-size:12px}
-body[data-design=studio] .app.editorial.statlane-next .catalog-data-table tbody tr:hover{background:var(--soft)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td){vertical-align:middle;font-size:12px}
 .catalog-table-person{display:flex;align-items:center;gap:10px;min-width:0}
 .catalog-table-photo{display:block;position:relative;isolation:isolate;width:36px;height:44px;flex:none;border-radius:7px;background:var(--soft);overflow:hidden}
 .catalog-table-photo>span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:var(--muted)}
@@ -157,3 +156,51 @@ body[data-design=studio] dialog{max-height:calc(100dvh - 24px);max-width:calc(10
  body[data-design=studio] .app.editorial.statlane-next .stat-result-card .catalog-photo{width:44px;flex-basis:44px;height:64px}
  body[data-design=studio] .app.editorial.statlane-next .stat-result-card .catalog-player strong.catalog-name-row{font-size:17px;gap:4px}
 }
+/* Consistent reading rhythm and action hierarchy, without changing section geometry. */
+body[data-design=studio] .app.editorial.statlane-next :is(.research-section,.reference-stats-card,.profile-side-context>.card){padding:var(--studio-space)}
+body[data-design=studio] .app.editorial.statlane-next .stat-result-card{padding:clamp(16px,1.3vw,22px)}
+body[data-design=studio] .app.editorial.statlane-next :is(.card-title,.right-heading){gap:12px;align-items:center;flex-wrap:wrap}
+body[data-design=studio] .app.editorial.statlane-next :is(.card-title,.right-heading)>:is(h2,h3){margin-block:0;font-size:17px;line-height:1.4;letter-spacing:-.025em}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-primary-frequency,.catalog-average-cell>span,.sl-catalog-baseline,.catalog-history-context){font-size:11px;line-height:1.6}
+body[data-design=studio] .app.editorial.statlane-next .catalog-primary-frequency b{font-size:23px;line-height:1.25;font-variant-numeric:tabular-nums}
+body[data-design=studio] .app.editorial.statlane-next .catalog-frequency-sample{display:inline-block;white-space:nowrap}
+body[data-design=studio] .app.editorial.statlane-next .catalog-reference{display:inline-flex;max-width:100%;padding:5px 8px;font-size:11px;line-height:1.5;white-space:normal;border:1px solid color-mix(in srgb,var(--brand) 30%,var(--border));background:color-mix(in srgb,var(--brand) 8%,var(--panel));color:var(--brand-link)}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-window-rates,.stats-grid,.distribution-facts,.profile-focus-facts){font-variant-numeric:tabular-nums}
+body[data-design=studio] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts)>div{padding:16px;min-width:0}
+body[data-design=studio] .app.editorial.statlane-next :is(.stats-grid,.distribution-facts)>div>small{font-size:11px;line-height:1.6;color:var(--muted)}
+body[data-design=studio] .app.editorial.statlane-next :is(.catalog-numeric-cell,.history-number){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+body[data-design=studio] .app.editorial.statlane-next :is(th.catalog-numeric-cell,th.history-number)>button{width:100%;text-align:right;justify-content:flex-end}
+body[data-design=studio] .app.editorial.statlane-next .box-score-table :is(td,thead th:not(:first-child)){text-align:right;font-variant-numeric:tabular-nums}
+body[data-design=studio] .app.editorial.statlane-next .box-score-table thead th:not(:first-child)>button{width:100%;justify-content:flex-end;text-align:right}
+body[data-design=studio] .app.editorial.statlane-next .team-box-score .box-score-result{display:grid;grid-template-columns:minmax(0,1fr) minmax(64px,.85fr) minmax(0,1fr);gap:8px;padding:14px 12px}
+body[data-design=studio] .app.editorial.statlane-next .team-box-score .box-score-result>div{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0}
+body[data-design=studio] .app.editorial.statlane-next .team-box-score .box-team-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+body[data-design=studio] .app.editorial.statlane-next .team-box-score .box-team-tabs button{min-width:0;min-height:44px;padding:6px;font-size:11px;line-height:1.3;white-space:normal}
+body[data-design=studio] .app.editorial.statlane-next .box-team-tabs button .team-logo{flex-shrink:0}
+body[data-design=studio] .app.editorial.statlane-next .box-player-photo>.catalog-table-photo{width:100%;height:100%;border-radius:inherit}
+body[data-design=studio] .app.editorial.statlane-next .box-player-photo .catalog-table-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photos{padding:12px;gap:12px;align-items:stretch}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photos button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:8px 4px;border-radius:8px}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photos button>span:last-child{font-size:11px;line-height:1.5;margin-top:0;overflow-wrap:anywhere}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photos .team-featured-photo{position:relative;display:block;isolation:isolate;width:100%;height:110px;flex:none;border-radius:8px;overflow:hidden;margin:0;background:var(--panel)}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photo>span{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-size:18px;font-weight:600;color:var(--muted)}
+body[data-design=studio] .app.editorial.statlane-next .team-featured-photo img{position:relative;width:100%;height:100%;object-fit:contain;object-position:center bottom}
+body[data-design=studio] .app.editorial.statlane-next :is(.button,.more-analysis-actions>summary):active:not(:disabled){box-shadow:inset 0 2px 5px #0002}
+body[data-design=studio] .app.editorial.statlane-next .button:disabled{opacity:1;cursor:not-allowed;background:var(--soft);border-color:var(--border);color:var(--muted);box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .more-analysis-panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:8px}
+body[data-design=studio] .app.editorial.statlane-next .more-analysis-panel[data-placement=above]{top:auto;bottom:calc(100% + 8px)}
+body[data-design=studio] .app.editorial.statlane-next .more-analysis-panel .button:not(:disabled){background:transparent!important;color:var(--text)!important;box-shadow:none}
+body[data-design=studio] .app.editorial.statlane-next .more-analysis-panel .button:is(:hover,:focus-visible){background:var(--soft)!important}
+body[data-design=studio] .app.editorial.statlane-next .analysis-empty-state[data-ui-state=error] .empty-state-symbol{color:var(--red)}
+body[data-design=studio] .app.editorial.statlane-next .analysis-empty-state[data-ui-state=loading] .empty-state-symbol{color:var(--brand-link)}
+body[data-design=studio] .injury-popup{scrollbar-width:thin;scroll-padding-block:12px}
+@media(max-width:760px){
+ body[data-design=studio] .app.editorial.statlane-next :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){font-size:16px}
+ body[data-design=studio] .app.editorial.statlane-next .team-featured-photos{gap:8px;padding:10px}
+ body[data-design=studio] .app.editorial.statlane-next .team-featured-photo{height:88px}
+}
+@media(prefers-reduced-motion:no-preference){
+ body[data-design=studio] :is(.catalog-photo,.catalog-table-photo,.team-featured-photo) img{transition:opacity 160ms ease-out}
+ body[data-design=studio] .app.editorial.statlane-next .analysis-empty-state[data-ui-state=loading] .empty-state-symbol svg{animation:studio-spin 1.2s linear infinite}
+}
+@keyframes studio-spin{to{transform:rotate(360deg)}}

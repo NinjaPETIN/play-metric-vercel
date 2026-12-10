@@ -70,3 +70,8 @@
 .shell :global(.email-login input){background:#121620;border-color:#414a5d}.shell :global(.email-login .pm-auth-primary){box-shadow:inset 0 1px #ffffff18}
 @media(max-width:760px){.navigation{display:none}.card{padding:28px 24px}.main{padding:32px 16px}.court{opacity:.1}.cardBrand{margin-bottom:22px}}
 @media(max-width:359px){.card{padding:25px 18px}.card h1{font-size:23px}.main{padding-inline:12px}}
+.shell :global(.email-login input):focus{outline:2px solid var(--login-accent);outline-offset:3px;border-color:var(--login-accent)}
+.shell :global(.email-login button:disabled){opacity:1;background:#252b38;color:var(--login-muted);cursor:not-allowed;box-shadow:none}
+.shell :global(.email-login button):active:not(:disabled),.google:active{box-shadow:inset 0 2px 5px #0003}
+@media(max-width:760px){.shell :global(.email-login input){font-size:16px}}
+@media(prefers-reduced-motion:no-preference){.shell :global(.email-login input),.shell :global(.email-login button){transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}}

@@ -64,6 +64,9 @@
 @media(max-width:359px){.hero{padding-inline:16px}.heroPortraits{height:230px}.hero h1{font-size:32px}.hero .headlineFrame[data-long=true]{font-size:28px}.preview figcaption strong{font-size:14px}}
 
 /* Desktop: copy, portrait and research card share a row; portrait never stacks over data. */
+.page :is(a,button,summary):focus-visible{outline:2px solid var(--landing-accent);outline-offset:4px}
+.preview :is(.hit,.chart,.chartFoot),.plan{font-variant-numeric:tabular-nums}
+.content :is(.primary,.secondary):active{box-shadow:inset 0 2px 5px #0003}
 @media(min-width:761px){
  .hero{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);min-height:550px;gap:28px}
  .heroArt{display:grid;grid-template-columns:minmax(0,.9fr) minmax(300px,1.1fr);grid-template-rows:minmax(0,1fr);align-items:center;justify-content:normal;min-height:490px;padding:24px 0;gap:14px 18px}
