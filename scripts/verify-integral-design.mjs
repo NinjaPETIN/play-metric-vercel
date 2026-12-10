@@ -4,6 +4,7 @@ import {mockBrowserData,dataset,player} from './browser-fixtures.mjs';
 import {integralCommunityFixture,communityReviewData} from './integral-community-fixture.mjs';
 import {verifyDesignPolish} from './verify-design-polish.mjs';
 import {verifyComparisonSelection} from './verify-comparison-selection.mjs';
+import {verifyCatalogDistribution} from './verify-catalog-distribution.mjs';
 let fixture;
 export async function verifyIntegralDesign({page,width,origin,output}){
  await page.unrouteAll({behavior:'ignoreErrors'});await mockBrowserData(page);await page.setViewportSize({width,height:960});
@@ -26,5 +27,6 @@ export async function verifyIntegralDesign({page,width,origin,output}){
  await page.evaluate(()=>document.documentElement.dataset.theme='light');assert.equal(await fits(),true);await page.screenshot({path:join(output,'integral-social-light-'+width+'.png')});
  await verifyDesignPolish({page,width,origin,output});
  await verifyComparisonSelection({page,width,origin,output});
+ await verifyCatalogDistribution({page,width,origin,output});
  console.log('✓ Integral design '+width+': table/card navigation, portrait, preserved analysis sections, access, community, profile editor, light/dark and viewport bounds');
 }
