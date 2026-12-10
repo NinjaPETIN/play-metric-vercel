@@ -18,3 +18,8 @@ test('a missing earlier final is detected even if a newer game was processed; li
  const final={...update.teamGame,status:3};const calendar={games:[final,{...final,id:'0022601206',date:'2026-12-07'},{...final,id:'0022601207',status:2},{...final,id:'0022601208',date:'2026-12-11'}]};
  assert.deepEqual(missingFinals(calendar,new Set([final.id]),'2026-12-06','2026-12-10').map((g:{id:string})=>g.id),['0022601206']);
 });
+
+test('persisted field order and database record order do not trigger redundant imports',()=>{
+ const before=snapshot(),after=snapshot();after.players[0].games[0]=Object.fromEntries(Object.entries(row.game).reverse()) as typeof row.game;
+ assert.equal(unchangedSnapshot(before,after),true);
+});

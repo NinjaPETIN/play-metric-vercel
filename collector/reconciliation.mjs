@@ -11,7 +11,9 @@ export function assertReconciled(snapshot,updates){
 
 export function unchangedSnapshot(before,after){
  // Generation metadata changes even on a no-op. Compare the actual records.
- return !!before&&JSON.stringify({players:before.players,teamGames:before.teamGames??[]})===JSON.stringify({players:after.players,teamGames:after.teamGames??[]});
+ if(!before)return false;
+ const key=snapshot=>JSON.stringify({players:snapshot.players.map(p=>({...p,games:[...p.games].sort((a,b)=>String(a.gameId??a.date).localeCompare(String(b.gameId??b.date)))})).sort((a,b)=>a.id-b.id),teamGames:[...(snapshot.teamGames??[])].sort((a,b)=>a.id.localeCompare(b.id))},(_key,value)=>value&&typeof value==='object'&&!Array.isArray(value)?Object.fromEntries(Object.entries(value).sort(([a],[b])=>a.localeCompare(b))):value);
+ return key(before)===key(after);
 }
 
 export function missingFinals(calendar,seen,startDate,endDate){
