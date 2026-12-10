@@ -122,9 +122,9 @@ body[data-design=studio] .affiliate-terms b{font-family:StatlaneScore,Poppins,Ar
 body[data-design=studio] .app.editorial.statlane-next{--table-cell-block:12px;--table-cell-inline:14px}
 body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td){padding:var(--table-cell-block) var(--table-cell-inline)}
 body[data-design=studio] .app.editorial.statlane-next .catalog-data-table{border-collapse:separate;border-spacing:0}
-body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td):first-child{position:sticky;left:0;min-width:90px;width:90px;max-width:90px;box-sizing:border-box;z-index:2;background:var(--panel)}
-body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td):nth-child(2){position:sticky;left:90px;min-width:210px;max-width:270px;z-index:2;background:var(--panel);box-shadow:1px 0 var(--border)}
-body[data-design=studio] .app.editorial.statlane-next .catalog-data-table thead th:is(:first-child,:nth-child(2)){background:var(--soft);z-index:3}
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table :is(th,td):first-child{position:sticky;left:0;min-width:230px;width:270px;max-width:310px;box-sizing:border-box;z-index:2;background:var(--panel);box-shadow:1px 0 var(--border)}
+
+body[data-design=studio] .app.editorial.statlane-next .catalog-data-table thead th:first-child{background:var(--soft);z-index:3}
 body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history,.box-score-table) :is([data-sorted=true],th[aria-sort=ascending],th[aria-sort=descending]){background:color-mix(in srgb,var(--brand) 10%,var(--panel))}
 body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history,.box-score-table) tbody tr:is(:hover,:focus-within)>:is(th,td){background:var(--soft)}
 body[data-design=studio] .app.editorial.statlane-next :is(.catalog-table-identity,.catalog-player>span,.box-player-name){min-width:0;overflow-wrap:anywhere}
@@ -204,3 +204,24 @@ body[data-design=studio] .injury-popup{scrollbar-width:thin;scroll-padding-block
  body[data-design=studio] .app.editorial.statlane-next .analysis-empty-state[data-ui-state=loading] .empty-state-symbol svg{animation:studio-spin 1.2s linear infinite}
 }
 @keyframes studio-spin{to{transform:rotate(360deg)}}
+/* Visual player selection; the comparison tray stays in its existing catalog position. */
+body[data-design=studio] .app.editorial.statlane-next .comparison-pick{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:9px;background:var(--soft);color:var(--text);font-size:12px;font-weight:600;white-space:nowrap;flex:none}
+body[data-design=studio] .app.editorial.statlane-next .comparison-pick[aria-pressed=true]{color:var(--brand-link);border-color:var(--brand);background:color-mix(in srgb,var(--brand) 12%,var(--panel))}
+body[data-design=studio] .app.editorial.statlane-next .comparison-pick:disabled{color:var(--muted);cursor:not-allowed;opacity:.65}
+body[data-design=studio] .app.editorial.statlane-next .stat-result-card[data-compared=true]{border-color:var(--brand)}
+body[data-design=studio] .app.editorial.statlane-next .catalog-details-header{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--border);padding-top:12px}
+body[data-design=studio] .app.editorial.statlane-next .catalog-details-header .catalog-details-toggle{flex:1;min-width:0;width:auto;border:0;padding:6px 0;text-align:left}
+body[data-design=studio] .app.editorial.statlane-next .catalog-table-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+body[data-design=studio] .app.editorial.statlane-next .catalog-table-actions .comparison-pick{min-width:110px;text-align:center}
+body[data-design=studio] .app.editorial.statlane-next .comparison-tray{margin:16px 0;padding:var(--studio-space);border:1px solid var(--border);border-top:2px solid var(--brand);border-radius:12px;background:var(--panel)}
+.comparison-tray>header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.comparison-tray-eyebrow{display:flex;align-items:center;gap:8px;color:var(--brand-link);font-size:10px;letter-spacing:.08em}
+.comparison-tray h3{margin:8px 0 0;font-size:18px;line-height:1.4;letter-spacing:-.025em}
+.comparison-tray-count{font-size:12px;color:var(--muted);white-space:nowrap}
+.comparison-tray-players{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:18px 0}
+.comparison-person{display:flex;align-items:center;gap:10px;min-width:0;min-height:68px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--soft);color:var(--text);text-align:left}
+.comparison-person>span:nth-child(2){flex:1;min-width:0}.comparison-person strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12px;line-height:1.5;overflow-wrap:anywhere}.comparison-person small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.comparison-person>svg{flex:none;color:var(--muted)}
+.comparison-empty-slot{display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;padding:10px;border:1px dashed var(--border);border-radius:10px;color:var(--muted);font-size:12px;line-height:1.5}.comparison-empty-slot small{font-size:10px}.comparison-empty-slot>svg{flex:none}
+.comparison-tray>footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--border);padding-top:14px}.comparison-tray>footer p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}.comparison-tray>footer>div{display:flex;gap:8px;flex:none}
+@media(max-width:760px){.comparison-tray>header{align-items:flex-start;flex-wrap:wrap;gap:10px}.comparison-tray h3{font-size:17px}.comparison-tray-players{grid-template-columns:minmax(0,1fr)}.comparison-tray>footer{align-items:stretch;flex-direction:column;gap:12px}.comparison-tray>footer>div{display:grid;grid-template-columns:auto minmax(0,1fr)}body[data-design=studio] .app.editorial.statlane-next .catalog-details-header{gap:8px}body[data-design=studio] .app.editorial.statlane-next .catalog-details-header .catalog-details-toggle{font-size:11px}}
+@media(hover:hover){.comparison-person:hover{border-color:var(--brand)}body[data-design=studio] .app.editorial.statlane-next .comparison-pick:hover:not(:disabled){border-color:var(--brand)}}
