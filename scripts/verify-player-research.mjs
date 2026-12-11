@@ -1,3 +1,4 @@
+import {verifyPlayerShotMap} from './verify-player-shot-map.mjs';
 import {mockBrowserData,player} from './browser-fixtures.mjs';
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
@@ -17,5 +18,6 @@ export async function verifyPlayerResearch({page,width,origin,output}){
  await page.reload();await page.locator('#perfil-partidos').waitFor();assert.equal(await tabs.getByRole('link',{name:'Partidos',exact:true}).getAttribute('aria-current'),'location');await tabs.getByRole('link',{name:'Resumen',exact:true}).click();await bars.first().waitFor();
  const actions=page.locator('.research-export-actions');await actions.locator('.more-analysis-actions>summary').click();await actions.getByRole('button',{name:'Abrir filtros del análisis'}).click();const filters=page.getByRole('dialog',{name:'Filtros',exact:true});await filters.waitFor();await filters.getByRole('button',{name:'Cerrar',exact:true}).click();
  for(const theme of ['dark','light']){await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);await page.evaluate(()=>scrollTo(0,0));await page.evaluate(()=>document.fonts.ready);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await page.screenshot({path:join(output,'research-'+theme+'-'+width+'.png')});}
+ await verifyPlayerShotMap({page,width,output});
  console.log('✓ Player research '+width+': real section tabs, hit rates, sample, editable reference, advanced filters and light/dark bounds');
 }
