@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import {LogOut} from 'lucide-react';
 import {logout} from './action';
-import {AuthLayout,AuthLogo} from '../auth-ui';
-export default function Logout(){return <AuthLayout><section className="pm-auth-card"><AuthLogo/><h2>¿Querés cerrar sesión?</h2><p className="pm-auth-description">Tus favoritos y preferencias<br/>quedan guardados.</p><form action={logout}><button className="pm-auth-primary" type="submit">Cerrar sesión</button></form><Link className="pm-auth-secondary" href="/">Seguir explorando</Link></section></AuthLayout>}
+import LoginShell from '../../components/login-shell';
+import styles from '../login/login.module.css';
+export const metadata={title:'Cerrar sesión · Statlane',robots:{index:false,follow:false}};
+export default function Logout(){return <LoginShell title="¿Querés cerrar sesión?" description="Tus favoritos y preferencias quedan guardados."><div className={styles.sessionActions}><form action={logout}><button className={styles.sessionPrimary} type="submit"><LogOut size={17} aria-hidden="true"/>Cerrar sesión</button></form><Link className={styles.sessionSecondary} href="/">Seguir explorando</Link></div></LoginShell>;}
