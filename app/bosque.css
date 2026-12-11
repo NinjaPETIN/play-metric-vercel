@@ -141,6 +141,10 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-
 .bosque-analysis-sheet .catalog-game-tooltip>strong{font-size:12px}
 .bosque-analysis-sheet .catalog-game-tooltip>time{grid-column:1/-1}
 .bosque-live{align-self:start}
+.catalog-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:8px;font-size:11px}
+.catalog-detail-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:6px;background:var(--panel);color:var(--brand-link)}
+html[data-theme] body[data-design=studio] .button:not(.subtle):not(.highlight):not(:disabled),
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .button:not(.subtle):not(.highlight):not(:disabled){background:var(--brand-action)!important;color:var(--action-ink)!important;border-color:var(--brand-action)}
 .bosque-player-tabs>button>span:last-child{overflow-wrap:normal;word-break:normal}
 @media(max-width:760px){.bosque-analysis-sheet .catalog-game-tooltip{grid-template-columns:1fr;gap:4px}.bosque-analysis-sheet .catalog-game-tooltip>*{grid-column:1}.bosque-player-tabs>button{width:155px;min-width:155px}}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font-family:StatlaneScore,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:var(--text);letter-spacing:-.01em}
