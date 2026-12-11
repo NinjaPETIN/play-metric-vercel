@@ -154,3 +154,80 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-
 /* The team drawer must remain above its dismiss layer on every breakpoint. */
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .nav-backdrop{z-index:100;background:#06151080}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .sidebar.visible{z-index:110;background:var(--panel);border-color:var(--border)}
+/* One reading desk: compact analysis and a selected game at the same height. */
+.bosque-workbench{grid-template-columns:minmax(0,1fr) minmax(330px,.42fr);align-items:stretch;gap:16px;border:0;padding-bottom:0}
+.bosque-research{display:flex;flex-direction:column;padding:18px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+.bosque-desk-heading{margin-bottom:14px;gap:10px}
+.bosque-desk-heading h1{font-size:28px;text-transform:none}
+.bosque-player-tabs>button{min-height:50px}
+.bosque-analysis-sheet{padding:0;border:0;background:transparent;display:flex;flex-direction:column;flex:1}
+.bosque-analysis-sheet>header{margin-bottom:14px;gap:10px}
+.bosque-name>button{font-size:26px}
+.bosque-analysis-sheet>footer{margin-top:auto;padding-top:12px}
+.bosque-analysis-facts{margin-top:12px;padding:12px 0}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-analysis-sheet .catalog-chart-canvas{height:180px}
+.bosque-point-value{fill:var(--text);font:600 11px Poppins,Arial,sans-serif;pointer-events:none}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail{position:relative;grid-template-columns:minmax(0,1fr) auto;padding:12px 48px 12px 12px;margin-top:8px;gap:3px 18px;min-height:80px;background:var(--soft)}
+.bosque-analysis-sheet .is-compact-detail :is(strong,b,time,small){grid-column:1}
+.bosque-analysis-sheet .is-compact-detail>strong{font-size:12px}
+.bosque-analysis-sheet .is-compact-detail>span{grid-column:2;grid-row:auto;align-self:center}
+.bosque-analysis-sheet .is-compact-detail>small{display:none}
+.bosque-analysis-sheet .is-compact-detail>.catalog-detail-close{position:absolute;right:4px;top:4px;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:5px;background:transparent;color:var(--text);font-size:22px}
+.bosque-analysis-sheet .is-compact-detail>.catalog-detail-close:hover{background:var(--panel)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail{position:relative!important}
+.bosque-analysis-sheet .is-compact-detail>.catalog-detail-close{width:44px;height:44px}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail>strong{grid-column:1;grid-row:1}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail>time{grid-column:2;grid-row:1;text-align:right;font-size:10px}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail>b{grid-column:1/-1;grid-row:2}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail>span{grid-column:1/-1;grid-row:2}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail:has(>time)>span{grid-column:1;grid-row:3;text-align:left}
+.bosque-analysis-sheet .catalog-game-tooltip.is-compact-detail:has(>time)>span+span{grid-column:2;grid-row:3;text-align:right}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .bosque-point-value{opacity:1}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .bosque-point[data-outcome=miss]{stroke:var(--chart-miss)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend g[data-active=true] .bosque-point[data-outcome=miss]{fill:var(--chart-miss);stroke:var(--text)}
+.bosque-live{display:flex;flex-direction:column;align-self:stretch;min-height:0;gap:0;padding:16px}
+.bosque-live>header{flex:none}
+.bosque-live h3{font-size:23px}
+.bosque-game-picker{padding:12px 0;display:grid;gap:6px;flex:none}
+.bosque-game-picker>label{font-size:10px;color:#c5d6c8}
+html[data-theme] body[data-design=studio] .bosque-game-picker>select{width:100%;min-width:0;min-height:42px;border:1px solid #597467;border-radius:5px;background:#0b2b22;color:#f3f1e9;padding:8px 10px;font-size:12px;color-scheme:dark}
+.bosque-match-overview{display:grid;grid-template-columns:minmax(0,1fr) 125px;align-items:center;gap:12px;padding:8px 0 12px;flex:none}
+.bosque-match-score{min-width:0}
+.bosque-live .bosque-match-overview .bosque-court{grid-row:auto;grid-column:auto;max-width:125px;width:100%;margin:0}
+.bosque-match-overview .bosque-court svg{max-height:125px;display:block}
+.bosque-live .bosque-match-overview .bosque-score{padding-top:0;gap:7px}
+.bosque-live .bosque-score>strong{font-size:32px;gap:6px}
+.bosque-match-overview .bosque-game-clock{margin:8px 0;font-size:10px}
+.bosque-match-overview .bosque-current-play{min-height:0;font-size:11px;text-align:center;margin:4px 0}
+.bosque-match-score>small{display:block;color:#cad9c8;font-size:9px;text-align:center;margin-top:6px}
+.bosque-feed-heading{display:flex;align-items:center;gap:8px;border-top:1px solid #ffffff2b;padding:7px 0;flex:none}
+.bosque-feed-heading h4{font-size:12px;font-weight:600;margin:0}
+.bosque-feed-heading>span{color:#bed0c3;font-size:10px}
+.bosque-feed-heading>button{display:grid;place-items:center;width:36px;height:36px;margin-left:auto;border:1px solid #597467;border-radius:5px;color:#e9efdf}
+.bosque-play-list{flex:1;min-height:135px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;contain:size;scrollbar-color:#597467 #123b31}
+.bosque-play-list ol{list-style:none;padding:0;margin:0}
+.bosque-play-list li{border-top:1px solid #ffffff18}
+.bosque-play-row{display:grid;grid-template-columns:36px 30px minmax(0,1fr) auto;align-items:center;gap:8px;padding:10px 0;color:#f3f1e9}
+.bosque-play-row:hover{background:#ffffff09;color:#f3f1e9}
+.bosque-play-clock{font-size:9px;color:#b5cbbb;text-align:center;font-variant-numeric:tabular-nums}
+.bosque-play-clock b{display:block;font-weight:500;font-size:10px;margin-top:3px}
+.bosque-play-row .catalog-table-photo{width:28px;height:34px;display:block;border-radius:4px;overflow:hidden;background:#264c3c}
+.bosque-play-row .catalog-table-photo img{width:100%;height:100%;object-fit:cover}
+.bosque-play-row .live-box-portrait{width:28px;height:34px;min-width:28px;display:block;position:relative;border-radius:4px;overflow:hidden;background:#264c3c}
+.bosque-play-row .live-box-portrait img{width:100%;height:100%;object-fit:cover}
+.bosque-play-row .live-box-portrait>span{display:grid;place-items:center;position:absolute;inset:0;font-size:9px;color:#dbe7ce}
+.bosque-play-description{display:flex;flex-direction:column;gap:3px;min-width:0}
+.bosque-play-description strong{font-size:12px;line-height:1.35}
+.bosque-play-description>span{font-size:11px;color:#e0e9d8;line-height:1.4}
+.bosque-play-description small{font-size:10px;color:#b6cbbd;line-height:1.45;overflow-wrap:anywhere}
+.bosque-play-score{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;align-self:start;margin-top:3px}
+.bosque-feed-empty{flex:1;min-height:135px;padding:18px 8px;text-align:center;font-size:11px;color:#c5d6c8;line-height:1.6}
+.bosque-more-plays{width:100%;min-height:44px;color:#d4f45b;border-top:1px solid #ffffff2b;font-size:11px}
+.bosque-feed-warning{font-size:10px;line-height:1.6;padding:8px;color:#eed1aa;background:#ffffff08;border-radius:5px}
+.bosque-feed-warning button{display:inline-flex;min-height:36px;align-items:center;color:#d4f45b;text-decoration:underline;margin-left:8px}
+.bosque-live-footer{display:flex;gap:18px;border-top:1px solid #ffffff2b;padding-top:8px;margin-top:8px;flex:none}
+.bosque-live .bosque-live-footer a{flex:1;border:0;margin:0;min-height:36px;font-size:10px;gap:6px}
+@media(max-width:1100px){.bosque-workbench{grid-template-columns:minmax(0,1fr)}.bosque-live{height:540px;min-height:0}.bosque-match-overview{grid-template-columns:minmax(0,1fr) 125px}.bosque-play-list{min-height:100px}}
+@media(max-width:760px){.bosque-research{padding:14px}.bosque-desk-heading h1{font-size:26px}.bosque-desk-heading>span:last-child{font-size:9px}.bosque-name>button{font-size:23px}.bosque-analysis-sheet{padding:0}.bosque-primary-numbers{padding-top:10px;gap:18px}.bosque-primary-numbers strong{font-size:36px}.bosque-analysis-sheet>header{margin-bottom:12px}.bosque-analysis-sheet .is-compact-detail{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-right:45px;min-height:90px}.bosque-analysis-sheet .is-compact-detail>span{align-self:auto}.bosque-play-list{min-height:130px}.bosque-live{height:560px;padding:14px}.bosque-match-overview{grid-template-columns:minmax(0,1fr) 95px;gap:8px}.bosque-live .bosque-match-overview .bosque-court{max-width:95px}.bosque-live .bosque-score>strong{font-size:28px}.bosque-live h3{font-size:23px}.bosque-play-row{gap:6px;grid-template-columns:32px 28px minmax(0,1fr) auto}.bosque-point-value{font-size:9px}}
+
+@media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-analysis-sheet .catalog-chart-canvas{height:140px}}
