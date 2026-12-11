@@ -283,3 +283,6 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .profile-analysis-head h2,html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .profile-analysis-head .research-export-actions{grid-row:1}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .ux-chart-plot{height:215px}
 @media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .ux-chart-plot{height:180px}}
+
+/* Portraits inherit an absolute 50% offset from the legacy hero. */
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .has-player-profile .editorial-portrait img{left:0;top:0;right:auto;bottom:auto}
