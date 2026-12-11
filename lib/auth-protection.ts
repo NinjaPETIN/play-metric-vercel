@@ -11,12 +11,8 @@ export function authEmail(value:FormDataEntryValue|null){
  const email=value.trim().toLowerCase();
  return email.length<=254&&/^\S+@\S+\.\S+$/.test(email)?email:null;
 }
-export function newPasswordError(password:unknown,confirmation:unknown){
- if(typeof password!=='string'||Array.from(password).length<12)return 'Usá al menos 12 caracteres para tu nueva contraseña.';
- if(Buffer.byteLength(password,'utf8')>72)return 'La contraseña es demasiado larga. Elegí una frase más corta.';
- if(password!==confirmation)return 'Las contraseñas no coinciden.';
- return '';
-}
+export {newPasswordError} from './password-policy';
+
 export async function authRequestAllowed(email:string,operation:'password'|'recovery'|'signup',connection:string,now=Date.now()){
  // Only hashes enter the shared counters. Never store credentials or raw addresses.
  const limit=operation==='password'?12:4;

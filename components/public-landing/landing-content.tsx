@@ -7,7 +7,7 @@ import LandingHero from './landing-hero';
 import styles from './public-landing.module.css';
 
 const distributions=[{name:'Más regular',values:[1,2,4,8,12,8,4,2,1]},{name:'Más variable',values:[4,7,3,2,4,2,3,7,4]}];
-const plans=[{name:'Gratis',price:'$0',features:['Exploración diaria','Historial y estadísticas básicas'],label:'Empezar a explorar',href:'/?view=explore'},
+const plans=[{name:'Gratis',price:'$0',features:['Exploración diaria','Historial y estadísticas básicas'],label:'Empezar a explorar',href:'/?view=markets'},
  {name:'Pro',price:usd(paidPlans.pro.cents),features:['Consultas ilimitadas','Comparación y filtros avanzados'],label:'Ver beneficios de Pro',href:'/planes#plan-pro'},
  {name:'Elite',price:usd(paidPlans.elite.cents),features:['Todo lo que incluye Pro','Biblioteca privada y escenarios'],label:'Ver beneficios de Elite',href:'/planes#plan-elite'}];
 

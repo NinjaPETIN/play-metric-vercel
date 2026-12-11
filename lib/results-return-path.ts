@@ -1,0 +1,2 @@
+import {safeReturnPath} from './navigation';
+export function resultsReturnPath(raw:string|null){const safe=safeReturnPath(raw),url=new URL(safe,'https://statlane.invalid');if(url.pathname==='/'){if(!['markets','favorites','calendar'].includes(url.searchParams.get('view')??''))url.searchParams.set('view','markets');return url.pathname+url.search+url.hash;}return /^\/(equipos|partidos)\//.test(url.pathname)?safe:'/?view=markets';}
