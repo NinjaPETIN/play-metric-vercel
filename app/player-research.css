@@ -299,7 +299,7 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-selects select{width:100%;min-width:0;min-height:38px;font-size:11px;padding:7px;background:var(--soft);color:var(--text);border:1px solid var(--border);border-radius:6px}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-filters{display:flex;gap:4px;margin:9px 0;flex-wrap:wrap}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-filters button{font-size:10px;flex:1;min-height:38px;padding:7px 5px;background:var(--soft);color:var(--text);border:1px solid var(--border);border-radius:5px}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-filters button[aria-pressed=true]{background:var(--brand);color:var(--on-brand,#071c16);border-color:var(--brand)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-filters button[aria-pressed=true]{background:var(--brand-action);color:var(--action-ink);border-color:var(--brand-action)}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-legend{display:flex;gap:14px;font-size:10px;color:var(--muted)}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-legend span{display:flex;align-items:center;gap:5px}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .shot-court-legend i{width:7px;height:7px;border-radius:50%}
