@@ -66,8 +66,8 @@ export default function PlayerMatchupContext({ games, history, teamGames, team, 
     <div><span>Muestra actual</span><strong>{sample.rate === null ? '—' : percent.format(sample.rate)}</strong><small>{sample.hits}/{sample.n} cumplen</small></div>
     <div><span>Historial vs. {opponent}</span><strong>{versus.rate === null ? '—' : percent.format(versus.rate)}</strong><small>{versus.n ? versus.hits + '/' + versus.n + ' cumplen' : 'Sin partidos válidos'}</small></div>
    </div>
-   {!reduced&&<div className="profile-defense-ranks">
-    <h4>Defensa del rival</h4>
+   {!reduced&&<details className="profile-defense-ranks"><summary>Defensa del rival</summary>
+    
     {ranks.length ? <>
      {ranks.map(rank => <div key={rank.metric}>
       <div><span>{markets[rank.metric]}</span><strong>{rank.rank}.º de {rank.teams}</strong></div>
@@ -76,10 +76,10 @@ export default function PlayerMatchupContext({ games, history, teamGames, team, 
      </div>)}
      <p>El 1.º permite menos. La nota cruza el puesto con «{side === 'over' ? 'Más de' : 'Menos de'}».</p>
     </> : <p role="status">{result?.scope === scope ? 'Ranking no disponible para esta temporada y rival.' : 'Consultando el ranking defensivo…'}</p>}
-   </div>}
+   </details>}
    {!reduced&&<PositionDefenseView opponent={opponent} season={season} competition={competition}/>}
-   <div className="profile-rival-results">
-    <h4>Últimos partidos de {opponent}</h4>
+   <details className="profile-rival-results"><summary>Resultados recientes</summary>
+    
     {recent.length ? <ul>{recent.map(game => {
      const home = game.home === opponent;
      const scored = home ? game.homeScore : game.awayScore;
@@ -91,7 +91,7 @@ export default function PlayerMatchupContext({ games, history, teamGames, team, 
       <time dateTime={game.date}>{game.date.slice(8)}/{game.date.slice(5, 7)}</time>
      </Link></li>;
     })}</ul> : <p>Sin resultados recientes en el historial.</p>}
-   </div>
+   </details>
   </>}
   {!selected && <div className="profile-split-results">
    {[true, false].map(home => {

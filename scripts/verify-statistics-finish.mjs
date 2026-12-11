@@ -24,12 +24,12 @@ export async function verifyStatisticsFinish({page,width,output}){
  }
  await chart.screenshot({path:join(output,'statistics-chart-'+width+'.png')});
  await chart.getByRole('button',{name:'Limpiar selección del gráfico'}).click();
- const actions=page.locator('.analysis-export-actions');
+ const actions=page.locator('.research-export-actions');
  await actions.getByRole('button',{name:'Descargar análisis',exact:true}).click();
  const dialog=page.getByRole('dialog',{name:'Descargar análisis',exact:true});await dialog.waitFor();
  assert.equal(await dialog.evaluate(e=>{const b=e.getBoundingClientRect();return b.left>=0&&b.right<=innerWidth;}),true);
  await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
- if(width<1181){await actions.getByRole('button',{name:'Abrir filtros del análisis'}).click();const filters=page.getByRole('dialog',{name:'Filtros',exact:true});await filters.waitFor();await filters.getByRole('button',{name:'Cerrar',exact:true}).click();await filters.waitFor({state:'hidden'});}
+ if(width<1181){await actions.locator('.more-analysis-actions>summary').click();await actions.getByRole('button',{name:'Abrir filtros del análisis'}).click();const filters=page.getByRole('dialog',{name:'Filtros',exact:true});await filters.waitFor();await filters.getByRole('button',{name:'Cerrar',exact:true}).click();await filters.waitFor({state:'hidden'});}
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  console.log('✓ Statistics finish '+width+': tooltip bounds, first/last bars, mobile detail below chart, export preview and filters');
 }
