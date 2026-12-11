@@ -30,3 +30,5 @@
 .shotCard{background:var(--panel);color:var(--text);border-color:var(--border);box-shadow:var(--surface-shadow)}.shotCard>strong{background:#535ce0;color:#fff}.shotOutcome{background:var(--soft);color:var(--text)}.shotBody b{color:var(--text)}.shotBody small{color:var(--muted);text-align:left}
 .shotOutcome time{color:var(--text);font-weight:600}
 :global(html[data-theme] .app.editorial .recent-court) .shotCard>strong{color:#fff}:global(html[data-theme] .app.editorial .recent-court) .shotBody b{color:var(--text)}
+/* Current-play surface uses Bosque materials, independently of team colors. */
+.stage{background:var(--bg);border-color:var(--border)}.scoreboard,.shotCard{background:#123b31f5;border-color:#6e8b72;color:#f3f1e9;box-shadow:0 6px 18px #0002}.shotCard>strong{background:#264f39;color:#f3f1e9}.shotOutcome{background:#123b31;color:#f3f1e9}.shotOutcome time,.shotBody small,.shotBody em{color:#d5e1ce}.shotCard:focus-visible{outline-color:var(--brand-link)}

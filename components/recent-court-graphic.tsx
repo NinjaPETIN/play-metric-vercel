@@ -35,7 +35,7 @@ export default function RecentCourtGraphic({event,teams,game,onPlayer,frame,onSe
   <div className={styles.cameraControls} role="group" aria-label="Vista de la cancha"><button type="button" aria-pressed={perspective} onClick={()=>setPerspective(true)}>Perspectiva</button><button type="button" aria-pressed={!perspective} onClick={()=>setPerspective(false)}>Desde arriba</button></div>
   <div className={styles.stage+(perspective?' '+styles.perspective:'')}>
   <div ref={markupSurface} className={styles.markupSurface}><svg key={shot?`${shot.play.id}:${shot.made}:${startX}:${startY}:${replay}`:'court-idle'} viewBox="0 0 94 50" role="img" data-current-play={action?.id} aria-label={timeout?'Cancha durante el tiempo muerto':[outcome,coordinates].filter(Boolean).join(' · ')}>
-   <rect width="94" height="50" rx="1" fill="#14253d"/><rect x="3" y="17" width="18" height="16" fill="#545ce255"/><rect x="73" y="17" width="18" height="16" fill="#18b9a355"/>
+   <rect width="94" height="50" rx="1" fill="var(--bosque-live,#14253d)"/><rect x="3" y="17" width="18" height="16" fill="#8cab7055"/><rect x="73" y="17" width="18" height="16" fill="#527b5555"/>
    <g fill="none" stroke="white" strokeWidth=".45" opacity=".85">
     <rect x="3" y="2" width="88" height="46"/><path d="M47 2v46"/><circle cx="47" cy="25" r="6"/>
     <path d="M3 17h18v16H3M91 17H73v16h18"/><circle cx="21" cy="25" r="6"/><circle cx="73" cy="25" r="6"/>
