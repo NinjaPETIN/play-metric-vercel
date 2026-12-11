@@ -77,13 +77,13 @@ html[data-theme] body[data-design=studio] :is(.news-panel,.edition-stories,.acco
 @media(max-width:760px){.bosque-workbench{gap:12px;margin-top:12px}.bosque-desk-heading h2{font-size:38px}.bosque-desk-heading>span:last-child{font-size:9px}.bosque-analysis-sheet{padding:14px}.bosque-analysis-sheet>header{gap:12px}.bosque-analysis-sheet>header>div:first-child{flex-basis:calc(100% - 50px)}.bosque-primary-numbers{order:3;width:100%;padding-top:12px;border-top:1px solid var(--border);gap:24px}.bosque-primary-numbers>div{flex:1}.bosque-primary-numbers strong{font-size:43px}.bosque-player-tabs>button{flex:none;width:135px;min-width:135px}.bosque-analysis-sheet .catalog-chart-canvas{min-height:130px}.bosque-analysis-sheet .catalog-chart-canvas svg{max-height:180px}.bosque-analysis-facts{gap:8px}.bosque-analysis-facts small{font-size:9px}.bosque-analysis-facts strong{font-size:20px}.bosque-analysis-sheet>footer .button{width:100%}.bosque-live{padding:14px;grid-template-columns:minmax(0,1fr) minmax(105px,.7fr);column-gap:10px}.bosque-live h3{font-size:22px}.bosque-court svg{max-height:180px}.bosque-live .bosque-score>strong{font-size:30px;gap:5px}.bosque-score>span{font-size:9px}.bosque-current-play{font-size:10px}.bosque-live .bosque-tribuna-link{margin-top:8px}.bosque-desk-footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:no-preference){
  @view-transition{navigation:auto}
- .bosque-analysis-sheet{animation:bosque-reveal var(--polar-data) var(--polar-ease)}.bosque-line{stroke-dasharray:500;stroke-dashoffset:0;animation:bosque-line-in var(--polar-data) var(--polar-ease)}
+ .bosque-analysis-sheet{animation:bosque-reveal var(--polar-data) var(--polar-ease)}.bosque-line{stroke-dasharray:1;stroke-dashoffset:0;animation:bosque-line-in var(--polar-data) var(--polar-ease)}
  .bosque-shot path{animation:bosque-shot-travel 1.1s linear infinite}.bosque-rim-pulse{animation:bosque-hoop .9s ease-out 2}
  details[open]>.catalog-details-content,.admin-sync-feeds{animation:bosque-reveal var(--polar-panel) var(--polar-ease)}
  .bosque-player-tabs button{transition:background var(--polar-fast) var(--polar-ease),box-shadow var(--polar-fast) var(--polar-ease)}
  ::view-transition-old(root){animation:bosque-out 180ms ease-out}::view-transition-new(root){animation:bosque-reveal 280ms var(--polar-ease)}
 }
-@keyframes bosque-reveal{from{opacity:.4;translate:0 4px}to{opacity:1;translate:0 0}}@keyframes bosque-out{to{opacity:0}}@keyframes bosque-line-in{from{stroke-dashoffset:500}to{stroke-dashoffset:0}}@keyframes bosque-shot-travel{to{stroke-dashoffset:-14}}@keyframes bosque-hoop{0%{opacity:.5;scale:.7}65%{opacity:1;scale:1.25}100%{opacity:0;scale:1.4}}
+@keyframes bosque-reveal{from{opacity:.4;translate:0 4px}to{opacity:1;translate:0 0}}@keyframes bosque-out{to{opacity:0}}@keyframes bosque-line-in{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes bosque-shot-travel{to{stroke-dashoffset:-14}}@keyframes bosque-hoop{0%{opacity:.5;scale:.7}65%{opacity:1;scale:1.25}100%{opacity:0;scale:1.4}}
 @media(prefers-reduced-motion:reduce){html[data-theme] body[data-design=studio] :is(button,a,input,select,textarea){transition:none}.bosque-analysis-sheet,.bosque-line,.bosque-shot path,.bosque-rim-pulse{animation:none!important}}
 @media print{.bosque-live,.product-navigation,.holiday-snowfield{display:none!important}.bosque-workbench{display:block}.app.editorial.statlane-next{padding:0!important}}
 html[data-theme] body[data-design=studio] :is(.logo,.pm-auth-logo){font-family:StatlaneScore,Impact,'Arial Narrow',sans-serif;font-size:28px;letter-spacing:0;font-weight:700}
@@ -129,7 +129,20 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-
 html[data-theme] .holiday-snowfield{z-index:45}
 .bosque-chart-caption{margin:0 0 8px;font-size:9px;letter-spacing:.02em;color:var(--muted)}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .bosque-point{display:block;opacity:1;fill:var(--panel);stroke:var(--chart-hit)}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .catalog-line-marker text{font-size:8px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .catalog-line-marker text{font-size:11px}
+/* Line charts own their geometry; inspecting a point must never reveal bar styles. */
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend .sl-trend-hit{fill:transparent;stroke:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend g[data-active=true] .sl-trend-hit{fill:var(--brand-link);fill-opacity:.04;stroke:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .is-line-trend g[data-active=true] .bosque-point{fill:var(--brand-link);stroke:var(--text);stroke-width:2}
+.bosque-analysis-sheet .sl-trend-readout{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;font-size:11px}
+.bosque-analysis-sheet .sl-trend-readout:has(.catalog-detail-close){min-height:44px;margin-top:4px}
+.bosque-analysis-sheet .catalog-game-tooltip{display:grid;grid-template-columns:1fr 1fr;gap:4px 18px;padding:12px 14px;font-size:11px;border-radius:6px;box-shadow:none}
+.bosque-analysis-sheet .catalog-game-tooltip :is(strong,b,small){grid-column:1/-1}
+.bosque-analysis-sheet .catalog-game-tooltip>strong{font-size:12px}
+.bosque-analysis-sheet .catalog-game-tooltip>time{grid-column:1/-1}
+.bosque-live{align-self:start}
+.bosque-player-tabs>button>span:last-child{overflow-wrap:normal;word-break:normal}
+@media(max-width:760px){.bosque-analysis-sheet .catalog-game-tooltip{grid-template-columns:1fr;gap:4px}.bosque-analysis-sheet .catalog-game-tooltip>*{grid-column:1}.bosque-player-tabs>button{width:155px;min-width:155px}}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font-family:StatlaneScore,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:var(--text);letter-spacing:-.01em}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover{background:linear-gradient(135deg,#123b31,#28503b);color:#f3f1e9;border:1px solid var(--border);border-radius:6px}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover>span{color:#c8ddb72e}
