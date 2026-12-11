@@ -32,3 +32,7 @@
 :global(html[data-theme] .app.editorial .recent-court) .shotCard>strong{color:#fff}:global(html[data-theme] .app.editorial .recent-court) .shotBody b{color:var(--text)}
 /* Current-play surface uses Bosque materials, independently of team colors. */
 .stage{background:var(--bg);border-color:var(--border)}.scoreboard,.shotCard{background:#123b31f5;border-color:#6e8b72;color:#f3f1e9;box-shadow:0 6px 18px #0002}.shotCard>strong{background:#264f39;color:#f3f1e9}.shotOutcome{background:#123b31;color:#f3f1e9}.shotOutcome time,.shotBody small,.shotBody em{color:#d5e1ce}.shotCard:focus-visible{outline-color:var(--brand-link)}
+
+.eventState{display:flex;align-items:center;gap:8px;min-height:42px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border);font-size:11px;color:var(--text)}.eventState i{width:8px;height:8px;border-radius:50%;background:var(--muted);flex:none}.eventState strong{font-weight:600}.eventState>span{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}.eventState[data-court-state=made] i{background:#30bf9d}.eventState[data-court-state=missed] i{background:#ef7588}.eventState[data-court-state=timeout] i{background:#f2c763}.boardMade{color:#42e6ad;animation:board-signal .5s ease-in-out 3}.boardMissed{color:#ff7b8b;animation:board-signal .5s ease-in-out 2}@keyframes board-signal{50%{opacity:.3}}@media(prefers-reduced-motion:reduce){.boardMade,.boardMissed{animation:none}}
+
+:global(html[data-theme] .app.editorial .recent-court) .shotBody b{color:#f3f1e9}

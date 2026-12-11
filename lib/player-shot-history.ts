@@ -14,26 +14,24 @@ async function readShots(game: Game, name: string) {
   && new Date(match.startsAt).toLocaleDateString('en-CA', { timeZone: 'America/New_York' }) === game.date
   && (game.home ? match.home : match.away) === game.team
   && (game.home ? match.away : match.home) === game.opponent);
- if (matches.length !== 1) return [];
+ if (matches.length !== 1) return {shots:[],available:false};
  const match = matches[0];
  const box = await cachedNbaRead('historical-espn-box:' + match.id, async () =>
   normalizeLiveBoxscore(await readEspn('summary?event=' + match.id), match, date));
  const candidates = box.teams.find(team => team.code === game.team)?.players.filter(player =>
   !player.didNotPlay && identityName(player.name) === identityName(name) && player.points === game.points);
- if (candidates?.length !== 1) return [];
- return (box.context?.plays ?? []).flatMap(play =>
+ if (candidates?.length !== 1) return {shots:[],available:false};
+ const shots=(box.context?.plays ?? []).flatMap(play =>
   play.athleteId === candidates[0].id && play.team === game.team && play.shot && play.shot.value !== 1 && play.shotLocation
-   ? [{ id: match.id + ':' + play.id, date: game.date, opponent: game.opponent, made: play.shot.made, value: play.shot.value, ...play.shotLocation }]
+   ? [{ id: match.id + ':' + play.id, gameId:game.gameId??game.date, date: game.date, opponent: game.opponent, made: play.shot.made, value: play.shot.value, ...play.shotLocation }]
    : []);
+ return {shots,available:true};
 }
 
-export async function recentPlayerShots(games: Game[], name: string) {
- const recent = games.filter(game => game.played && game.minutes > 0 && game.team && game.gameId)
-  .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
- const results = await Promise.allSettled(recent.map(game => readShots(game, name)));
- const shots = results.flatMap(result => result.status === 'fulfilled' ? result.value : []);
- if (recent.length && results.every(result => result.status === 'rejected')) throw new Error('No se pudieron leer las jugadas.');
- return { shots, games: new Set(shots.map(shot => shot.id.split(':')[0])).size, checked: recent.length };
+export async function recentPlayerShots(games:Game[],name:string,reader=readShots){
+ const selected=games.filter(g=>g.played&&g.minutes>0&&g.team&&g.gameId),results:Awaited<ReturnType<typeof readShots>>[]=[];let cursor=0,errors=0;
+ await Promise.all(Array.from({length:Math.min(4,selected.length)},async()=>{while(cursor<selected.length){const game=selected[cursor++];try{results.push(await reader(game,name));}catch{errors++;}}}));
+ if(selected.length&&errors===selected.length)throw Error('No se pudieron leer las jugadas.');
+ const shots=results.flatMap(r=>r.shots);return {shots,games:new Set(shots.map(s=>s.gameId)).size,checked:games.length,covered:results.filter(r=>r.available).length,errors};
 }
-
-export type RecentPlayerShots = Awaited<ReturnType<typeof recentPlayerShots>>;
+export type RecentPlayerShots=Awaited<ReturnType<typeof recentPlayerShots>>;

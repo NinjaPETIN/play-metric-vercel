@@ -231,3 +231,27 @@ html[data-theme] body[data-design=studio] .bosque-game-picker>select{width:100%;
 @media(max-width:760px){.bosque-research{padding:14px}.bosque-desk-heading h1{font-size:26px}.bosque-desk-heading>span:last-child{font-size:9px}.bosque-name>button{font-size:23px}.bosque-analysis-sheet{padding:0}.bosque-primary-numbers{padding-top:10px;gap:18px}.bosque-primary-numbers strong{font-size:36px}.bosque-analysis-sheet>header{margin-bottom:12px}.bosque-analysis-sheet .is-compact-detail{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-right:45px;min-height:90px}.bosque-analysis-sheet .is-compact-detail>span{align-self:auto}.bosque-play-list{min-height:130px}.bosque-live{height:560px;padding:14px}.bosque-match-overview{grid-template-columns:minmax(0,1fr) 95px;gap:8px}.bosque-live .bosque-match-overview .bosque-court{max-width:95px}.bosque-live .bosque-score>strong{font-size:28px}.bosque-live h3{font-size:23px}.bosque-play-row{gap:6px;grid-template-columns:32px 28px minmax(0,1fr) auto}.bosque-point-value{font-size:9px}}
 
 @media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-analysis-sheet .catalog-chart-canvas{height:140px}}
+
+/* Readable winter masthead and an uncropped editorial portrait. */
+html[data-holiday=christmas]{--bosque-season:36px}
+html[data-theme] .holiday-ribbon{height:36px;min-height:36px;background:linear-gradient(90deg,#0b251d,#1d4938 50%,#0b251d);color:#fff8e9;border-bottom:1px solid #75987c}
+html[data-theme] .holiday-greeting{font:600 11px/1.4 Poppins,Arial,sans-serif;letter-spacing:.14em;gap:12px;padding:6px 16px;color:#fff8e9;text-shadow:0 1px 3px #0008}
+html[data-theme] .holiday-greeting svg{width:15px;height:15px;flex:none;color:#e5f0de}
+html[data-theme] .holiday-greenery{opacity:.9;width:190px;height:36px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover{isolation:isolate;overflow:hidden;min-height:420px;background:radial-gradient(ellipse at 50% 35%,#496a58 0%,#214536 48%,#102b23 100%);border-color:#789280;border-radius:12px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover>img{inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center top;transform:none;filter:none;opacity:1;z-index:1}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover::after{content:'';position:absolute;inset:68% 0 0;z-index:2;background:linear-gradient(transparent,#071c16ed);pointer-events:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover>span{z-index:0;color:#dcebd41c;pointer-events:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover>div{position:absolute;z-index:3;bottom:0;left:0;right:0;padding:22px;gap:16px;align-items:flex-end}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font-size:clamp(24px,2.2vw,36px);line-height:1.1;max-width:12ch;text-shadow:0 2px 10px #0008;margin:0}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover .button{flex:none;min-height:44px}
+/* Event symbols have a fixed square grid, independent of text wrapping. */
+html[data-theme] .app.editorial .live-recent-panel .recent-action-list li>div{display:grid;grid-template-columns:28px minmax(0,1fr);gap:5px 8px;align-items:start}
+html[data-theme] .app.editorial .live-recent-panel .recent-action-list li>div>.recent-event-mark,html[data-theme] .app.editorial .live-recent-panel .recent-feature .recent-event-mark{display:grid!important;place-items:center;align-self:start;width:28px;height:28px;min-width:28px;padding:0;margin:0;line-height:1;box-sizing:border-box;grid-column:1;grid-row:1;border-radius:7px}
+html[data-theme] .app.editorial .recent-event-mark svg{display:block;width:17px;height:17px;margin:0;flex:none}
+html[data-theme] .app.editorial .recent-action-list .recent-play-replay{grid-column:2;grid-row:1;align-self:center;text-align:left;line-height:1.5;padding:0;min-height:28px}
+html[data-theme] .app.editorial .recent-action-list .recent-event-score{grid-column:2;margin:0;line-height:1.5}
+html[data-theme] .app.editorial .recent-event-spacer{display:block;width:28px;height:28px;grid-column:1;grid-row:1}
+@media(max-width:760px){html[data-holiday=christmas]{--bosque-season:32px}html[data-theme] .holiday-ribbon{height:32px;min-height:32px}html[data-theme] .holiday-greeting{font-size:10px;letter-spacing:.1em;gap:9px}html[data-theme] .holiday-greenery{width:90px;height:32px;opacity:.8}html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover{min-height:380px}html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover>div{padding:18px;gap:12px}html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font-size:28px;max-width:13ch}}
+
+html[data-theme] .app.editorial .live-recent-panel .recent-action-list li{display:grid;grid-template-columns:38px 36px minmax(0,1fr);gap:10px;min-height:76px;padding:12px 0;align-items:start}

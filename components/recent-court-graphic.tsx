@@ -31,10 +31,12 @@ export default function RecentCourtGraphic({event,teams,game,onPlayer,frame,onSe
   ? `M ${startX} ${startY} Q ${Math.max(startX,11)} ${Math.min(startY,25)-9} 7 25 L 5 27`
   : `M ${startX} ${startY} Q ${Math.max(startX,13)} ${Math.min(startY,22)-9} 9 24 Q 12 20 15 16`;
 
+ const basketState=shot?(shot.made?'made':'missed'):timeout?'timeout':'idle';
  return <figure className={'recent-court'+(timeout?' is-timeout':'')}>
+  <div className={styles.eventState} data-court-state={basketState} role="status"><i aria-hidden="true"/><strong>{timeout?'Tiempo muerto':shot?outcome:ended?'Partido finalizado':action?courtPlayLabel(action):'Esperando jugada'}</strong><span>{action?'C'+action.period+' · '+action.clock:''}</span></div>
   <div className={styles.cameraControls} role="group" aria-label="Vista de la cancha"><button type="button" aria-pressed={perspective} onClick={()=>setPerspective(true)}>Perspectiva</button><button type="button" aria-pressed={!perspective} onClick={()=>setPerspective(false)}>Desde arriba</button></div>
   <div className={styles.stage+(perspective?' '+styles.perspective:'')}>
-  <div ref={markupSurface} className={styles.markupSurface}><svg key={shot?`${shot.play.id}:${shot.made}:${startX}:${startY}:${replay}`:'court-idle'} viewBox="0 0 94 50" role="img" data-current-play={action?.id} aria-label={timeout?'Cancha durante el tiempo muerto':[outcome,coordinates].filter(Boolean).join(' · ')}>
+  <div ref={markupSurface} className={styles.markupSurface}><svg key={shot?`${shot.play.id}:${shot.made}:${startX}:${startY}:${replay}`:'court-idle'} viewBox="0 0 94 50" data-basket-state={basketState} role="img" data-current-play={action?.id} aria-label={timeout?'Cancha durante el tiempo muerto':[outcome,coordinates].filter(Boolean).join(' · ')}>
    <rect width="94" height="50" rx="1" fill="var(--bosque-live,#14253d)"/><rect x="3" y="17" width="18" height="16" fill="#8cab7055"/><rect x="73" y="17" width="18" height="16" fill="#527b5555"/>
    <g fill="none" stroke="white" strokeWidth=".45" opacity=".85">
     <rect x="3" y="2" width="88" height="46"/><path d="M47 2v46"/><circle cx="47" cy="25" r="6"/>
@@ -42,6 +44,7 @@ export default function RecentCourtGraphic({event,teams,game,onPlayer,frame,onSe
     <path d="M3 5h10a24 24 0 0 1 0 40H3M91 5H81a24 24 0 0 0 0 40h10M6 22v6m82-6v6"/>
     <circle cx="7" cy="25" r=".8"/><circle cx="87" cy="25" r=".8"/>
    </g>
+   {shot&&<g className={shot.made?styles.boardMade:styles.boardMissed} data-basket-signal={shot.made?'made':'missed'}><path d={rightBasket?'M88 21v8':'M6 21v8'} strokeWidth="1.2" stroke="currentColor"/><circle cx={rightBasket?87:7} cy="25" r="2.8" fill="none" stroke="currentColor" strokeWidth=".8"/></g>}
    <text x="47" y="26" textAnchor="middle" fill="white" fontSize="3" fontWeight="700">STATLANE</text>
    {shot&&location&&<g data-current-shot={shot.play.id} transform={rightBasket?'translate(94 0) scale(-1 1)':undefined} key={shot.play.id+':'+shot.made} className={shot.made?'court-shot-made':'court-shot-missed'}>
     {location&&<>

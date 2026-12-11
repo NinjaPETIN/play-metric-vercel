@@ -1,6 +1,6 @@
 'use client';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
-import {Flag,ArrowRightLeft,CircleX,Pause} from 'lucide-react';
+import {Flag,ArrowRightLeft,CircleX,Pause,RotateCcw} from 'lucide-react';
 import {boxFeedSchema,type BoxFeed,type BoxData} from '../lib/live-boxscore';
 import type {ScheduledGame} from './calendar-panel';
 import Portrait from './match-player-portrait';
@@ -16,7 +16,7 @@ import MatchPreview from './match-preview';
 import {recentCourt} from '../lib/recent-court';
 import MatchCourtCenter from './match-court-center';
 import CourtPlayback from './court-playback';
-import {playbackFrame,type CourtSelection,type CourtPlay} from '../lib/court-playback';
+import {playbackFrame,courtShot,type CourtSelection,type CourtPlay} from '../lib/court-playback';
 import ScoreEvolution from './score-evolution';
 import LiveFollowing from './live-following';
 import ExplorerLineTracker from './explorer-line-tracker';
@@ -133,10 +133,15 @@ function LiveRecent({data,onFull,onPlayer,fresh}:{data:BoxData;onFull:()=>void;o
  </div></div><MatchCourtCenter key={data.game.nbaId??data.game.id} data={data} onPlayer={onPlayer}/> </section>;
 }
 function EventMark({play}:{play:NonNullable<BoxData['context']>['plays'][number]}){
+ const shot=courtShot(play);
+ if(shot&&!shot.made)return <span className="recent-event-mark is-miss" title="Tiro fallado" aria-label="Tiro fallado"><CircleX size={18}/></span>;
+ if(shot?.made)return <b className="recent-event-mark is-score" aria-label={shot.value+' puntos anotados'}>+{shot.value}</b>;
  if(play.pointsAdded)return <b className="recent-event-mark is-score" aria-label={play.pointsAdded+' puntos anotados'}>+{play.pointsAdded}</b>;
  if(/\bfoul\b/i.test(play.text))return <span className="recent-event-mark is-foul" title="Falta"><Flag size={20}/></span>;
  if(/\bmisses\b/i.test(play.text))return <span className="recent-event-mark is-miss" title="Tiro fallado"><CircleX size={20}/></span>;
  if(/enters the game/i.test(play.text))return <span className="recent-event-mark" title="Cambio"><ArrowRightLeft size={20}/></span>;
- return null;
+ if(/rebound/i.test(play.text))return <span className="recent-event-mark is-neutral" title="Rebote"><RotateCcw size={18}/></span>;
+ if(/time[ -]?out/i.test(play.text))return <span className="recent-event-mark is-neutral" title="Tiempo muerto"><Pause size={18}/></span>;
+ return <span className="recent-event-spacer" aria-hidden="true"/>;
 }
 

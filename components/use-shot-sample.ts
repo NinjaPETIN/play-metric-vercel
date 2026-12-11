@@ -1,0 +1,13 @@
+'use client';
+import {useEffect,useRef,useState} from 'react';
+import type {Game} from '../lib/analytics';import type {RecentPlayerShots} from '../lib/player-shot-history';import {shotBatchSize,shotSampleKeys} from '../lib/shot-map-sample';
+export function useShotSample(id:string,season:number,competition:string,games:Game[],historyAll:boolean){
+ const keys=shotSampleKeys(games),signature=JSON.stringify([id,season,competition,historyAll,keys]),[retry,setRetry]=useState(0),cache=useRef(new Map<string,{at:number;data:RecentPlayerShots}>()),[result,setResult]=useState<{key:string;shots:RecentPlayerShots['shots'];checked:number;covered:number;failed:boolean;done:boolean}|null>(null);
+ useEffect(()=>{if(!keys.length)return;const controller=new AbortController();let cursor=0,checked=0,covered=0,failed=false;const shots:RecentPlayerShots['shots']=[];const selected=JSON.parse(signature)[4] as string[],chunks=Array.from({length:Math.ceil(selected.length/shotBatchSize)},(_,i)=>selected.slice(i*shotBatchSize,(i+1)*shotBatchSize));
+ const publish=(done:boolean)=>{if(!controller.signal.aborted)setResult({key:signature+':'+retry,shots:[...shots].sort((a,b)=>keys.indexOf(a.gameId)-keys.indexOf(b.gameId)||a.id.localeCompare(b.id)),checked,covered,failed,done});};
+ void Promise.all(Array.from({length:Math.min(2,chunks.length)},async()=>{while(cursor<chunks.length&&!controller.signal.aborted){const batch=chunks[cursor++],params=new URLSearchParams({season:String(season),competition,games:batch.join(',')});if(historyAll)params.set('history','all');const url='/api/v1/players/'+id+'/shot-map?'+params;try{const saved=cache.current.get(url);let data:RecentPlayerShots;if(!retry&&saved&&Date.now()-saved.at<120000)data=saved.data;else{const response=await fetch(url,{cache:'no-store',signal:AbortSignal.any([controller.signal,AbortSignal.timeout(55000)])});if(!response.ok)throw Error();data=await response.json();if(!Array.isArray(data.shots))throw Error();if(cache.current.size>100)cache.current.clear();cache.current.set(url,{at:Date.now(),data});}shots.push(...data.shots);covered+=data.covered??data.games;failed ||=Boolean(data.errors);}catch{if(controller.signal.aborted)return;failed=true;}checked+=batch.length;publish(false);}})).then(()=>publish(true));return()=>controller.abort();
+ // signature contains the complete selected game list; arrays may be recreated on every render.
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ },[signature,retry]);
+ const current=result?.key===signature+':'+retry?result:null;return {shots:current?.shots??[],checked:current?.checked??0,covered:current?.covered??0,failed:current?.failed??false,busy:keys.length>0&&!current?.done,total:keys.length,reload:()=>setRetry(n=>n+1)};
+}
