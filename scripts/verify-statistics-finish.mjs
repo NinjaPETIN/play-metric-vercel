@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 
 export async function verifyStatisticsFinish({page,width,output}){
- assert.deepEqual(await page.locator('.profile-analysis-main [id^="perfil-"]').evaluateAll(nodes=>nodes.map(e=>e.id)),['perfil-tendencia','perfil-investigar','perfil-cronologia','perfil-tiro','perfil-partidos']);
+ assert.deepEqual(await page.locator('.profile-analysis-main [id^="perfil-"]').evaluateAll(nodes=>nodes.map(e=>e.id)),['perfil-tendencia','perfil-muestras','perfil-investigar','perfil-cronologia','perfil-tiro','perfil-partidos']);
  const chart=page.locator('#perfil-tendencia .ux-chart'),bars=chart.locator('.ux-chart-bar');
  await chart.scrollIntoViewIfNeeded();
  assert.ok(await bars.count()>0);
