@@ -30,3 +30,10 @@ Tablas nuevas e independientes `affiliate_partners`, `affiliate_referrals`, `aff
 Escrituras financieras bajo transacción, referencias únicas e idempotencia con comparación del contenido. Las referencias repetidas con otros datos se rechazan. Las devoluciones no pueden superar el cobro y las liquidaciones no pueden superar el saldo maduro. Auditoría separada y sin rutas de edición/borrado. CSRF, validación estricta, importes enteros y límites de solicitudes por cuenta. Rutas administrativas protegidas en el servidor. Respuestas privadas sin caché. El tipster no recibe los identificadores/correos de sus referidos ni las referencias originales de cobros o transferencias.
 
 `npm run check` cubre cálculos, primer pago, renovaciones, impuestos/gastos recuperados, ajustes después de liquidar, duplicados, concurrencia y denegación de acceso. `npm run check:browser` incluye solicitudes y consentimiento, gestión, formularios, CSV y diseño en PC y celular. Las pruebas usan datos sintéticos y no envían dinero ni escriben en cuentas reales.
+
+## Centro Partners (rediseño)
+- /partners: portada pública enlazada desde el pie del inicio; simulador en centavos basado en el catálogo vigente, con descuentos y costes editables. Las cifras son ejemplos de primer pago, nunca saldo ni promesa de ingresos.
+- Panel privado con navegación a secciones, saldo maduro, gráfico de seis meses según los cobros disponibles y conversión histórica registro/primer pago. Los cobros listados están limitados; los totales conservan todo el histórico.
+- Kit propio: texto que identifica el enlace comercial y piezas PNG/SVG de historia o publicación generadas en el navegador, sin enviar datos a terceros. Bloqueado mientras el código no esté activo.
+- Informe CSV personal sin referencias privadas; filtro por plan; tarjetas desplegables en celular y tabla en PC. El libro administrativo conserva los comprobantes.
+- Administrador: búsqueda y filtros de solicitudes/activos/pausados, accesos a revisiones y transferencias, operaciones externas confirmadas. Se preservan reglas, plazos y controles financieros.

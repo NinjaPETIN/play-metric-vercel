@@ -6,3 +6,205 @@
 .affiliate-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}.affiliate-metrics article{min-width:0;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--panel);display:flex;flex-direction:column;gap:8px}.affiliate-metrics span{font-size:11px;color:var(--muted)}.affiliate-metrics strong{font-size:clamp(24px,2.5vw,34px);line-height:1.2;letter-spacing:-.03em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.affiliate-metrics small{font-size:10px;color:var(--muted);line-height:1.6}.affiliate-status-message{font-size:12px;color:var(--chart-hit)}.affiliate-status-message:not(:empty){padding:14px 0}.affiliate-error{padding:14px;border:1px solid var(--border);border-left:3px solid var(--chart-miss,#d34b67);border-radius:12px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;font-size:12px;margin:16px 0}.affiliate-empty,.affiliate-loading{padding:20px;color:var(--muted);font-size:13px;line-height:1.8}
 .affiliate-table{max-width:100%;overflow:auto;overscroll-behavior-x:contain;border:1px solid var(--border);border-radius:12px;margin-top:20px}.affiliate-table table{width:100%;min-width:880px;border-collapse:collapse;font-variant-numeric:tabular-nums}.affiliate-table caption{padding:12px;text-align:left;font-size:10px;color:var(--muted)}.affiliate-table th,.affiliate-table td{padding:14px 12px;text-align:left;white-space:nowrap;border-top:1px solid var(--border);font-size:12px}.affiliate-table thead th{font-size:10px;letter-spacing:.03em;color:var(--muted);background:var(--soft)}.affiliate-table tbody th{font-weight:500}.affiliate-table small{display:block;font-size:10px;max-width:210px;overflow:hidden;text-overflow:ellipsis}.affiliate-section-heading{margin-bottom:14px}.affiliate-section-heading p{margin-bottom:0}.affiliate-section-heading>label{max-width:100%;width:240px}.affiliate-partners article{display:flex;align-items:center;gap:14px;border-top:1px solid var(--border);padding:18px 0;flex-wrap:wrap}.affiliate-partner-avatar{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--brand-link);font-size:18px;font-weight:700}.affiliate-partner-copy{flex:1;min-width:140px;display:grid;gap:5px}.affiliate-partner-copy strong{font-size:14px;overflow-wrap:anywhere}.affiliate-partner-copy>span{font-size:11px;color:var(--brand-link);font-family:ui-monospace,monospace}.affiliate-partner-copy small{font-size:10px}.affiliate-payouts{list-style:none;margin:0;padding:0}.affiliate-payouts li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px solid var(--border);font-size:13px}.affiliate-payouts small{display:block;overflow-wrap:anywhere}.affiliate-payouts strong{white-space:nowrap;font-variant-numeric:tabular-nums}.affiliate-operations details,.affiliate-faq details{border-top:1px solid var(--border);padding:16px 0}.affiliate-page summary{font-size:13px;font-weight:600;cursor:pointer;min-height:28px}.affiliate-page summary svg{vertical-align:middle;margin-right:8px}.affiliate-operations form{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}.affiliate-inline-form{grid-template-columns:minmax(0,320px) auto!important;justify-content:start;align-items:end;margin-bottom:14px}.affiliate-referral-notice{max-width:1100px;margin:18px auto;padding:14px 20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;line-height:1.7;background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:12px}.affiliate-referral-notice small{color:var(--muted)}
 @media(max-width:760px){.affiliate-top{margin-bottom:30px}.affiliate-top>a:first-child{font-size:18px}.affiliate-top .button{font-size:11px}.affiliate-heading{align-items:flex-start}.affiliate-terms{padding:18px;gap:18px}.affiliate-terms p{flex-basis:100%}.affiliate-code-card,.affiliate-apply{grid-template-columns:minmax(0,1fr);gap:22px}.affiliate-code-actions{grid-template-columns:minmax(0,1fr)}.affiliate-code-actions .button{justify-self:start}.affiliate-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.affiliate-metrics article{padding:14px}.affiliate-metrics strong{font-size:24px}.affiliate-metrics small{font-size:9px}.affiliate-operations form{grid-template-columns:minmax(0,1fr)}.affiliate-inline-form{grid-template-columns:minmax(0,1fr)!important}.affiliate-partner-actions{width:100%;padding-left:56px}.affiliate-partner-actions .button{width:100%}.affiliate-page summary{min-height:44px;line-height:1.7}.affiliate-referral-notice{margin:14px}.affiliate-payouts li{align-items:flex-start}.affiliate-partner-copy{min-width:130px}.affiliate-referral-notice>*{min-width:0;overflow-wrap:anywhere}}
+
+/* Partner studio: scoped to the private affiliate workspace. */
+html[data-theme] body[data-design=studio] .affiliate-page{max-width:1560px}
+[data-partner-studio]{min-width:0;--partner-accent:var(--brand-link);--partner-ink:var(--action-ink)}
+[data-partner-studio] :is(section[id],article[id]){scroll-margin-top:24px}
+[data-partner-studio] .affiliate-heading{margin-bottom:22px}
+[data-partner-studio] .affiliate-heading h1{font-size:clamp(24px,2.6vw,36px);margin:6px 0}
+[data-partner-studio] .affiliate-heading p{margin:6px 0;font-size:13px}
+[data-partner-studio] .affiliate-eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:10px;letter-spacing:.13em}
+.partner-hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,.8fr);gap:48px;padding:clamp(24px,4vw,56px);border:1px solid var(--border);border-radius:22px;background:radial-gradient(ellipse at 90% 0,color-mix(in srgb,var(--partner-accent) 13%,transparent),transparent 60%),var(--panel);position:relative;overflow:hidden}
+.partner-hero-copy{max-width:680px}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-hero h2{font-size:clamp(30px,3.5vw,49px);line-height:1.12;font-weight:700;letter-spacing:-.05em;margin:20px 0}
+.partner-hero-copy>p{max-width:480px;color:var(--muted);line-height:1.8;font-size:14px}
+.partner-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}
+.partner-hero-tags{display:flex;flex-wrap:wrap;gap:18px;font-size:10px;color:var(--muted)}
+.partner-hero-tags span{display:inline-flex;align-items:center;gap:6px}
+.partner-share{align-self:center;min-width:0;padding:28px;border:1px solid color-mix(in srgb,var(--partner-accent) 40%,var(--border));border-radius:18px;background:color-mix(in srgb,var(--soft) 75%,transparent);transform:rotate(2deg)}
+.partner-share>span{font-size:10px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.partner-share>strong{display:block;font-family:Poppins,Arial,sans-serif;font-size:clamp(68px,8vw,112px);line-height:1.2;letter-spacing:-.08em;color:var(--partner-accent);font-weight:700}
+.partner-share em{font-size:.5em;font-style:normal;letter-spacing:-.05em}
+.partner-share p{font-size:14px;margin:0 0 24px}
+.partner-split{display:flex;gap:4px;height:8px;margin:12px 0;border-radius:8px;overflow:hidden}
+.partner-split i:first-child{width:70%;background:var(--partner-accent)}
+.partner-split i:last-child{width:30%;background:var(--muted);opacity:.35}
+.partner-split-labels{display:flex;justify-content:space-between;font-size:11px}
+.partner-share>small{display:block;color:var(--muted);font-size:10px;margin-top:20px;line-height:1.7}
+.partner-nav{display:flex;gap:6px;overflow:auto;max-width:100%;padding:14px 0;margin:10px 0 16px;border-bottom:1px solid var(--border);scrollbar-width:thin}
+.partner-nav>a{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-height:44px;padding:0 16px;border-radius:10px;color:var(--muted);text-decoration:none;font-size:12px;transition:background .18s,color .18s}
+.partner-nav>a:hover,.partner-nav>a:focus-visible{background:var(--soft);color:var(--text)}
+[data-partner-studio] .affiliate-terms{padding:16px 20px;border-radius:12px;gap:22px;background:var(--soft)}
+[data-partner-studio] .affiliate-terms>span{font-size:11px}
+[data-partner-studio] .affiliate-terms b{font-size:22px}
+[data-partner-studio] .affiliate-terms p{font-size:10px}
+[data-partner-studio] .affiliate-payment-notice{margin:16px 0 22px;font-size:11px}
+.partner-performance{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:18px;margin:24px 0}
+.partner-balance,.partner-chart{min-width:0;border:1px solid var(--border);border-radius:18px;padding:26px;background:var(--panel)}
+.partner-balance{background:linear-gradient(145deg,color-mix(in srgb,var(--partner-accent) 12%,var(--panel)),var(--panel))}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-balance h2{font-size:14px;letter-spacing:-.02em;margin:22px 0 8px}
+.partner-balance>strong{font-family:Poppins,Arial,sans-serif;font-size:clamp(30px,3.2vw,44px);font-weight:700;letter-spacing:-.05em;overflow-wrap:anywhere}
+.partner-balance>p{font-size:11px;color:var(--muted);line-height:1.8}
+.partner-balance dl,.partner-estimate dl{display:grid;gap:14px;margin:24px 0}
+.partner-balance dl>div,.partner-estimate dl>div{display:flex;justify-content:space-between;gap:12px;font-size:12px}
+.partner-balance dt,.partner-estimate dt{color:var(--muted)}
+.partner-balance dd,.partner-estimate dd{margin:0;font-weight:600;white-space:nowrap}
+.partner-balance>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;color:var(--partner-accent)}
+.partner-chart>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-chart h2{font-size:18px;margin:8px 0}
+.partner-chart>header>span{font-size:10px;color:var(--muted)}
+.partner-bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:26px 0 18px}
+.partner-bars>div{display:grid;gap:9px;min-width:0;text-align:center}
+.partner-bars>div>span{font-size:10px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.partner-bar-track{height:125px;border-bottom:1px solid var(--border);display:flex;align-items:flex-end;justify-content:center}
+.partner-bar-track i{display:block;width:65%;border-radius:5px 5px 0 0;background:var(--partner-accent);min-height:2px;transition:height .3s}
+.partner-bars small{font-size:10px;color:var(--muted)}
+.partner-chart footer{display:flex;gap:22px;flex-wrap:wrap;border-top:1px solid var(--border);padding-top:16px}
+.partner-chart footer span{display:inline-flex;gap:7px;align-items:center;font-size:11px;color:var(--muted)}
+.partner-chart footer b{color:var(--text)}
+.partner-report-note{display:block;color:var(--muted);font-size:10px;line-height:1.7;margin-top:12px}
+[data-partner-studio] .affiliate-metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+[data-partner-studio] .affiliate-metrics article{padding:18px}
+[data-partner-studio] .affiliate-metrics strong{font-family:Poppins,Arial,sans-serif;font-size:26px}
+[data-partner-studio] .affiliate-metrics article:nth-child(5),[data-partner-studio] .affiliate-metrics article:nth-child(6){display:none}
+html[data-theme] body[data-design=studio] [data-partner-studio] .affiliate-card{padding:clamp(20px,2.5vw,32px);border-radius:18px}
+[data-partner-studio] .affiliate-code-card{border-top:3px solid var(--partner-accent)!important}
+[data-partner-studio] .affiliate-code-actions{background:var(--soft);padding:18px;border-radius:12px}
+[data-partner-studio] .affiliate-code-card h2{font-size:26px}
+.partner-calculator{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:32px}
+.partner-calculator-inputs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.partner-estimate{padding:26px;border:1px solid var(--border);border-radius:14px;background:var(--soft);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.partner-estimate>span{font-size:11px;color:var(--muted)}
+.partner-estimate output{font-family:Poppins,Arial,sans-serif;color:var(--partner-accent);font-size:clamp(32px,3vw,46px);font-weight:700;letter-spacing:-.05em;overflow-wrap:anywhere;margin:14px 0}
+.partner-estimate>small{line-height:1.8}
+.partner-resource-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+[data-partner-studio] textarea{resize:vertical;box-sizing:border-box;width:100%;border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:10px;padding:16px;font:inherit;line-height:1.8}
+.partner-resource-grid>div:first-child>button{margin-top:14px}
+.partner-creative{padding:24px;display:grid;gap:18px;border-radius:14px;background:var(--soft);border:1px solid var(--border);min-width:0}
+.partner-creative>strong{font-family:Poppins,Arial,sans-serif;font-size:30px;line-height:1.15;letter-spacing:-.04em}
+.partner-creative em{color:var(--partner-accent);font-style:normal}
+.partner-code-preview{padding:12px;background:var(--panel);border:1px dashed var(--border);border-radius:8px;font:600 14px ui-monospace,monospace;overflow-wrap:anywhere}
+.partner-activity-actions{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;min-width:0}
+.partner-activity-actions label{max-width:220px}
+.partner-filtered-payments>article{padding:18px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:16px;font-size:13px}
+.partner-filtered-payments small{display:block}
+.partner-admin-pulse{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}
+.partner-admin-pulse>a{display:flex;align-items:center;gap:12px;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--soft);color:var(--text);text-decoration:none}
+.partner-admin-pulse strong{font-size:24px}
+.partner-admin-pulse span{flex:1;font-size:12px}
+.partner-status-filters{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.partner-status-filters span{padding:2px 7px;border-radius:6px;background:var(--bg);font-size:10px}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-status-filters [aria-pressed=true]{border-color:var(--partner-accent);background:var(--soft);color:var(--partner-accent)}
+[data-partner-studio] .affiliate-partners article{padding:22px 0}
+[data-partner-studio] .affiliate-partner-avatar{width:46px;height:46px;border-radius:50%}
+[data-partner-studio] .affiliate-partner-copy small{line-height:1.8}
+[data-partner-studio] .affiliate-operations>p{max-width:740px}
+[data-partner-studio] .affiliate-apply ol{list-style:none;counter-reset:partner-step;padding:0;margin:28px 0}
+[data-partner-studio] .affiliate-apply li{counter-increment:partner-step;display:flex;gap:12px;align-items:center;line-height:1.8;margin:16px 0}
+[data-partner-studio] .affiliate-apply li:before{content:counter(partner-step,decimal-leading-zero);display:grid;place-items:center;flex-shrink:0;width:34px;height:34px;background:var(--soft);border:1px solid var(--border);border-radius:10px;color:var(--partner-accent);font-size:11px;font-weight:700}
+[data-partner-studio] .affiliate-apply form{padding:24px;background:var(--soft);border:1px solid var(--border);border-radius:14px}
+[data-partner-studio] .affiliate-faq h2{margin-bottom:24px}
+[data-partner-studio] :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--partner-accent);outline-offset:3px}
+@media(max-width:1000px){
+ .partner-hero{gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+ .partner-share{padding:22px;transform:none}
+ .partner-performance{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+ .partner-resource-grid,.partner-calculator{gap:18px}
+}
+@media(max-width:760px){
+ .partner-hero{grid-template-columns:minmax(0,1fr);padding:24px;gap:24px;border-radius:16px}
+ html[data-theme] body[data-design=studio] [data-partner-studio] .partner-hero h2{font-size:32px}
+ .partner-share{padding:20px;display:grid;grid-template-columns:1fr auto;column-gap:18px}
+ .partner-share>span{grid-column:1}
+ .partner-share>strong{grid-column:2;grid-row:1/3;font-size:68px;align-self:center}
+ .partner-share>p{grid-column:1;align-self:center;font-size:12px;margin:12px 0}
+ .partner-share>:is(.partner-split,.partner-split-labels,small){grid-column:1/-1}
+ .partner-share>small{margin-top:12px}
+ .partner-hero-actions .button{flex:1}
+ .partner-nav>a{padding:0 12px}
+ .partner-performance,.partner-calculator,.partner-resource-grid,.partner-admin-pulse{grid-template-columns:minmax(0,1fr)}
+ .partner-balance,.partner-chart{padding:22px}
+ [data-partner-studio] .affiliate-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-partner-studio] .affiliate-metrics strong{font-size:24px}
+ .partner-calculator-inputs{gap:12px}
+ .partner-calculator-inputs label{font-size:11px}
+ .partner-estimate{padding:22px}
+ .partner-chart footer{gap:12px}
+ .partner-bars{gap:6px}
+ .partner-bars>div>span{font-size:9px}
+ .partner-bars small{font-size:9px}
+ [data-partner-studio] .affiliate-code-actions .button{width:100%}
+ .partner-activity-actions{width:100%}
+ .partner-activity-actions label,.partner-activity-actions button{width:100%;max-width:none}
+ [data-partner-studio] .affiliate-partner-actions{padding-left:0}
+ [data-partner-studio] .affiliate-badge{font-size:9px}
+ [data-partner-studio] .affiliate-apply form{padding:18px}
+ [data-partner-studio] .affiliate-heading>.button{min-height:44px}
+}
+@media(max-width:360px){
+ .partner-hero{padding:20px}
+ .partner-hero-actions{flex-direction:column}
+ .partner-calculator-inputs{grid-template-columns:minmax(0,1fr)}
+ .partner-share{column-gap:10px;padding:16px}
+ .partner-share>strong{font-size:56px}
+ .partner-balance,.partner-chart{padding:18px}
+ [data-partner-studio] .affiliate-metrics article{padding:14px}
+ [data-partner-studio] .affiliate-metrics strong{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){.partner-bar-track i,.partner-nav>a{transition:none}}
+
+.partner-public-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.partner-public-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.partner-public-steps article>span{font-size:10px;letter-spacing:.12em;color:var(--brand-link)}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-public-steps h2{font-size:20px;margin:18px 0 12px}
+.partner-public-join{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.partner-public-join p{max-width:640px}
+.partner-public-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;border-top:1px solid var(--border);margin-top:40px;padding:28px 0;font-size:12px;color:var(--muted)}
+@media(max-width:760px){.partner-public-steps{grid-template-columns:minmax(0,1fr);gap:20px}.partner-public-steps article+article{border-top:1px solid var(--border);padding-top:20px}.partner-public-actions{gap:8px}.partner-public-join .button{width:100%}}
+
+/* Compact returning-partner dashboard; the public invitation keeps its larger hero. */
+.partner-hero[data-console=true]{padding:28px 32px;gap:32px;grid-template-columns:minmax(0,1.7fr) minmax(0,.7fr)}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-hero[data-console=true] h2{font-size:32px;max-width:640px;margin:14px 0}
+.partner-hero[data-console=true] .partner-hero-copy>p{font-size:12px;max-width:580px}
+.partner-hero[data-console=true] .partner-hero-actions{margin:18px 0 0}
+.partner-hero[data-console=true] .partner-hero-tags{display:none}
+.partner-hero[data-console=true] .partner-share{padding:20px;transform:none}
+.partner-hero[data-console=true] .partner-share>strong{font-size:64px}
+.partner-hero[data-console=true] .partner-share>p{font-size:12px;margin-bottom:12px}
+.partner-hero[data-console=true] .partner-share>small{margin-top:12px}
+[data-partner-studio] details.affiliate-terms{display:block;padding:12px 18px}
+[data-partner-studio] details.affiliate-terms>summary{font-size:11px;min-height:32px;line-height:1.8}
+[data-partner-studio] details.affiliate-terms>p{margin:12px 0 4px;max-width:960px;font-size:12px}
+[data-partner-studio] .affiliate-metrics[data-admin=true]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.partner-mobile-payments{display:none}
+@media(max-width:760px){
+ .partner-hero[data-console=true]{grid-template-columns:minmax(0,1fr);padding:24px;gap:20px}
+ html[data-theme] body[data-design=studio] [data-partner-studio] .partner-hero[data-console=true] h2{font-size:28px}
+ [data-partner-studio] .affiliate-metrics[data-admin=true]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-partner-studio] .affiliate-table>table{display:none}
+ [data-partner-studio] .affiliate-table{border:0}
+ .partner-mobile-payments{display:grid;list-style:none;padding:0;margin:0;gap:12px}
+ .partner-mobile-payments>li{border:1px solid var(--border);border-radius:12px;padding:16px;background:var(--soft);min-width:0}
+ .partner-mobile-payments header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;font-size:13px}
+ .partner-mobile-payments header strong{text-align:right;white-space:nowrap;font-size:18px}
+ .partner-mobile-payments header strong small{font-size:10px;font-weight:400}
+ .partner-mobile-payments small{display:block;font-size:10px;overflow-wrap:anywhere;max-width:none;white-space:normal;margin-top:4px}
+ .partner-mobile-payments details{border-top:1px solid var(--border);margin-top:14px;padding-top:8px}
+ .partner-mobile-payments summary{font-size:11px;font-weight:500;display:flex;align-items:center}
+ .partner-mobile-payments summary:after{content:'+';margin-left:auto}
+ .partner-mobile-payments details[open] summary:after{content:'−'}
+ .partner-mobile-payments dl{display:grid;gap:12px;font-size:11px}
+ .partner-mobile-payments dl>div{display:flex;justify-content:space-between;gap:12px}
+ .partner-mobile-payments dt{color:var(--muted)}
+ .partner-mobile-payments dd{margin:0;text-align:right}
+}
+
+html[data-theme] body[data-design=studio] .affiliate-page :is(.affiliate-top,.partner-public-footer) .pm-auth-logo{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-family:Poppins,Arial,sans-serif;font-size:22px;font-weight:800;white-space:nowrap;text-decoration:none}
+@media(max-width:760px){
+ .partner-hero[data-console=true] .partner-share>:is(.partner-split,.partner-split-labels,small){display:none}
+ .partner-hero[data-console=true] .partner-share{padding:14px 18px}
+ .partner-hero[data-console=true] .partner-share>p{margin:8px 0 0;font-size:11px}
+ .partner-hero[data-console=true] .partner-share>strong{font-size:54px}
+ html[data-theme] body[data-design=studio] .affiliate-page :is(.affiliate-top,.partner-public-footer) .pm-auth-logo{font-size:20px}
+}
