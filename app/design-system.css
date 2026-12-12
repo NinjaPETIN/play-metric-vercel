@@ -1,0 +1,196 @@
+/* Shared visual system. Layout and behavior remain with each feature. */
+html[data-theme=dark] {
+  --bg:#0b1713;
+  --panel:#14281f;
+  --soft:#20382c;
+  --border:#3b5345;
+  --text:#f2f5ee;
+  --muted:#b7c8bc;
+  --text-secondary:#b7c8bc;
+  --brand:#c4e898;
+  --brand-action:#c4e898;
+  --brand-link:#c4e898;
+  --action-ink:#15271a;
+  --chart-hit:#a8d89b;
+  --chart-miss:#e5a18d;
+  --green:#a8d89b;
+  --red:#e5a18d;
+  --bosque-rail:#102019;
+  --bosque-live:#18362a;
+  --bosque-live-text:#f2f5ee;
+  --surface-raised:#1b3026;
+  --surface-shadow:0 6px 24px #0000001f;
+  --surface-shadow-hover:0 12px 30px #0000002b;
+  --control-shadow:inset 0 1px 0 #ffffff08;
+}
+html[data-theme=light] {
+  --bg:#f3f6f0;
+  --panel:#ffffff;
+  --soft:#eaf0e5;
+  --border:#bdcbbb;
+  --text:#1c2d23;
+  --muted:#516354;
+  --text-secondary:#516354;
+  --brand:#28593a;
+  --brand-action:#28593a;
+  --brand-link:#28593a;
+  --action-ink:#ffffff;
+  --chart-hit:#3b734a;
+  --chart-miss:#a65646;
+  --green:#3b734a;
+  --red:#a65646;
+  --bosque-rail:#173a29;
+  --bosque-live:#173b2a;
+  --bosque-live-text:#f2f5ee;
+  --surface-raised:#f7faf4;
+  --surface-shadow:0 6px 24px #23422b09;
+  --surface-shadow-hover:0 12px 30px #23422b14;
+  --control-shadow:inset 0 1px 0 #ffffff80;
+}
+html[data-theme] body[data-design=studio] {
+  --studio-radius:14px;
+  --studio-shadow:var(--surface-shadow);
+  font-family:Poppins,Arial,sans-serif;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+html[data-theme] body[data-design=studio] :is(h1,h2) {
+  font-family:Poppins,Arial,sans-serif;
+  font-weight:700;
+  letter-spacing:-.04em;
+  line-height:1.25;
+  text-wrap:balance;
+}
+html[data-theme] body[data-design=studio] :is(h3,h4) {
+  letter-spacing:-.02em;
+  line-height:1.45;
+  text-wrap:balance;
+}
+html[data-theme] body[data-design=studio] :is(.catalog-average,.bosque-primary-numbers strong,.bosque-score>strong,.admin-kpi>strong,.research-kpis strong,.jornada-score strong,.live-game-score strong) {
+  font-family:StatlaneScore,Impact,'Arial Narrow',sans-serif;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:-.015em;
+}
+html[data-theme] body[data-design=studio] :is(.button,.pm-auth-primary,.auth-recovery-button,.pricing-cta,.more-analysis-actions>summary) {
+  border-radius:10px;
+  font-weight:600;
+  box-shadow:var(--control-shadow);
+  transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .18s ease;
+}
+html[data-theme] body[data-design=studio] :is(.button,.pm-auth-primary,.pricing-cta):disabled {
+  opacity:.48;
+  cursor:not-allowed;
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.button.subtle,.more-analysis-actions>summary) {
+  background:var(--panel);
+  color:var(--text);
+  border-color:var(--border);
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.button.subtle,.more-analysis-actions>summary):hover {
+  background:var(--soft);
+  border-color:color-mix(in srgb,var(--brand-link) 45%,var(--border));
+}
+html[data-theme] body[data-design=studio] :is(.search,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {
+  border-radius:9px;
+}
+html[data-theme] body[data-design=studio] :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--brand-link);
+  outline-offset:3px;
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.topbar,.catalog-command-bar,.filterbar) {
+  background:var(--panel);
+  border-color:var(--border);
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.research-section,.catalog-player-card,.bosque-research,.live-box-team,.live-recent-panel,.team-overview-hero,.calendar-match,.jornada-stage,.news-panel-showcase,.edition-stories>article) {
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--panel);
+  box-shadow:var(--surface-shadow);
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.research-section,.team-overview-hero,.jornada-stage) {
+  padding:clamp(16px,1.7vw,24px);
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-player-card,.bosque-player-tabs>button,.calendar-match,.news-card) {
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+@media(hover:hover) {
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-player-card,.calendar-match,.news-card):hover {
+    border-color:color-mix(in srgb,var(--brand-link) 55%,var(--border));
+    box-shadow:var(--surface-shadow-hover);
+  }
+}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-identity,.profile-analysis-head,.bosque-analysis-sheet>header) {gap:16px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.bosque-desk-heading h2,.bosque-desk-heading h1,.heading h1) {font:700 clamp(24px,2.2vw,34px)/1.25 Poppins,Arial,sans-serif;letter-spacing:-.045em;text-transform:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-name>button {font:700 clamp(18px,1.7vw,25px)/1.4 Poppins,Arial,sans-serif;text-transform:none;letter-spacing:-.035em}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-player-card {padding:20px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-name-button {font-weight:700;letter-spacing:-.03em;line-height:1.4}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-reference,.analysis-context-chips>button) {border-radius:7px;background:var(--soft);border:1px solid var(--border)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.profile-section-nav,.reference-primary-tabs,.segmented,.sample-pair-presets) {gap:5px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.profile-section-nav a,.reference-primary-tabs button,.sample-pair-presets button) {border-radius:8px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .profile-section-nav a[aria-current=location] {background:var(--soft);color:var(--brand-link);box-shadow:inset 0 -2px var(--brand-link)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .product-navigation a[aria-current=page] {background:var(--soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--border)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis>div {border:1px solid var(--border);border-radius:10px;padding:14px;background:var(--surface-raised)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis small {font-size:11px;line-height:1.5}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis strong {line-height:1.25}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .sample-pair-grid article {background:var(--surface-raised);border-radius:12px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history) :is(th,td) {border-color:var(--border)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history) thead th {background:var(--surface-raised);color:var(--muted);font-weight:600}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-data-table,.history) tbody tr:hover {background:var(--soft)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-featured-photos {background:linear-gradient(180deg,var(--soft),var(--panel));border:1px solid var(--border);border-radius:12px;padding-top:16px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-featured-photos figcaption {color:var(--text);font-weight:600;font-size:12px;padding:8px}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-overview-hero {background:linear-gradient(115deg,var(--panel),var(--soft))}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover {border:1px solid var(--border);border-radius:16px;box-shadow:var(--surface-shadow)}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.edition-stories h2,.edition-stories h3) {font-family:Poppins,Arial,sans-serif;text-transform:none;font-size:clamp(21px,1.7vw,28px);line-height:1.4}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next #arena-title {font:700 clamp(32px,3.7vw,60px)/1.16 Poppins,Arial,sans-serif;letter-spacing:-.055em}
+html[data-theme] body[data-design=studio] :is(.plan-card,.account-panel,.billing-section,.admin-kpi,.affiliate-card,.affiliate-panel,.elite-panel,.elite-library-card,.elite-report,.elite-selection) {border-color:var(--border);border-radius:14px;box-shadow:var(--surface-shadow);background:var(--panel)}
+html[data-theme] body[data-design=studio] :is(.account-content,.elite-workspace,.affiliate-page,.pricing-studio) :is(h1,h2) {font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em}
+html[data-theme] body[data-design=studio] .pricing-tier {padding:28px 24px}
+html[data-theme] body[data-design=studio] .pricing-tier.tier-elite {border-color:color-mix(in srgb,var(--brand-link) 70%,var(--border));background:linear-gradient(160deg,var(--surface-raised),var(--panel))}
+html[data-theme] body[data-design=studio] .pricing-price>strong {font-family:Poppins,Arial,sans-serif;font-weight:700;letter-spacing:-.055em}
+html[data-theme] body[data-design=studio] .pricing-quick-nav {border-radius:12px;background:var(--panel)}
+html[data-theme] body[data-design=studio] .account-sidebar nav a {border-radius:9px}
+html[data-theme] body[data-design=studio] .admin-kpi>span {font-size:12px;letter-spacing:0}
+html[data-theme] body[data-design=studio] .elite-navigation button[aria-pressed=true] {background:var(--soft);color:var(--brand-link);border-color:var(--brand-link)}
+html[data-theme] body[data-design=studio] .right-panel.is-filters {background:var(--panel);box-shadow:-12px 0 48px #00000020}
+html[data-theme] body[data-design=studio] .filter-panel {padding:16px;border:1px solid var(--border);background:var(--surface-raised);border-radius:12px}
+html[data-theme] body[data-design=studio] .filter-panel label {gap:8px;font-size:12px}
+html[data-theme] body[data-design=studio] :is(.filter-help,.pricing-tier-footnote,.sample-pair-note) {line-height:1.8}
+.workspace-skip-link:not(:focus){clip-path:inset(50%);pointer-events:none}
+@media(max-width:760px) {
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.research-section,.catalog-player-card,.bosque-research,.jornada-stage) {padding:16px;border-radius:12px}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis>div {padding:10px 9px}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis small {font-size:10px}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis strong {font-size:30px}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-name>button {font-size:20px;line-height:1.4}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-desk-heading h2 {font-size:24px}
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next #arena-title {font-size:clamp(30px,8vw,42px)}
+  html[data-theme] body[data-design=studio] .pricing-tier {padding:24px 20px}
+  html[data-theme] body[data-design=studio] .filter-panel {padding:14px}
+  html[data-theme] body[data-design=studio] :is(.filter-panel,.account-panel,.affiliate-card,.elite-dialog) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea) {font-size:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-player-card,.calendar-match,.news-card,.button,.bosque-player-tabs>button) {transition:none}
+}
+
+@media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next .research-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-live{border:1px solid var(--border);border-radius:14px;background:var(--bosque-live);color:var(--bosque-live-text);box-shadow:var(--surface-shadow)}
+
+/* Explicit section roots outrank the legacy condensed-heading rule. */
+html[data-theme] body[data-design=studio] :is(.app.editorial.statlane-next,[data-access-workspace],[data-public-workspace],[data-social-workspace],[data-community-chat],[role=dialog],.account-content,.affiliate-page,.plans-page,.elite-workspace,.info-page,.route-recovery) :is(h1,h2){font-family:Poppins,Arial,sans-serif}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font:700 clamp(32px,3.7vw,60px)/1.16 Poppins,Arial,sans-serif;letter-spacing:-.055em;text-transform:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font:700 clamp(20px,1.8vw,28px)/1.3 Poppins,Arial,sans-serif;letter-spacing:-.035em;text-transform:none}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.logo,.logo>span){font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+@media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font-size:clamp(30px,8vw,42px)}}
+
+html[data-theme] body[data-design=studio] .pm-auth-logo{font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis>div{padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised)}
+@media(max-width:760px){
+ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis>div{padding:12px}
+ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis small{font-size:11px;min-height:18px}
+ html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis span{font-size:10px}
+}
+
+html[data-theme] body[data-design=studio] #main-content{scroll-margin-top:calc(var(--profile-control-offset,100px) + 20px)}
