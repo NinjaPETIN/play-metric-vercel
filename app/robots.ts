@@ -1,2 +1,2 @@
-import type {MetadataRoute} from 'next';
-export default function robots():MetadataRoute.Robots{const origin=process.env.APP_URL??'https://play-metric-vercel.vercel.app';return {rules:{userAgent:'*',allow:'/',disallow:['/api/','/cuenta','/beta/','/login','/auth/','/logout']},sitemap:origin+'/sitemap.xml'};}
+import type {MetadataRoute} from 'next';import {siteOrigin} from '../lib/site-metadata';
+export default function robots():MetadataRoute.Robots{return {rules:{userAgent:'*',allow:'/',disallow:['/api/','/cuenta','/admin/','/afiliados','/elite','/perfil','/beta/','/login','/auth/','/logout','/r/']},sitemap:siteOrigin()+'/sitemap.xml'};}

@@ -1,3 +1,5 @@
+import LegalLinks from './legal-links';
+import PrivacyControls from './privacy-controls';
 import Link from 'next/link';
 import {ThemeToggle} from './workspace-theme';
 import {ArrowLeft} from 'lucide-react';
@@ -12,6 +14,6 @@ export default function LoginShell({title,description,children}:{title:string;de
    {children}
    <p className={styles.privacy}>Conocé cómo cuidamos tus datos en nuestra <Link href="/privacidad">Política de privacidad</Link>.</p>
   </section></main>
-  <footer className={styles.footer}><span>NBA · Estadísticas en contexto</span><Link href="/privacidad">Privacidad</Link></footer>
+  <footer className={styles.footer}><span>NBA · Estadísticas en contexto</span><LegalLinks/><PrivacyControls/></footer>
  </div>;
 }

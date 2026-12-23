@@ -1,3 +1,2 @@
-import type {MetadataRoute} from 'next';
-import {teamNames} from '../lib/team-overview';
-export default function sitemap():MetadataRoute.Sitemap{const origin=process.env.APP_URL??'https://play-metric-vercel.vercel.app';return [{url:origin,changeFrequency:'weekly',priority:1},{url:origin+'/jugadores/lebron-james',changeFrequency:'daily',priority:.8},{url:origin+'/privacidad',changeFrequency:'monthly',priority:.2},...Object.keys(teamNames).map(id=>({url:origin+'/equipos/'+id,changeFrequency:'daily' as const,priority:.6}))];}
+import type {MetadataRoute} from 'next';import {teamNames} from '../lib/team-overview';import {siteOrigin} from '../lib/site-metadata';
+export default function sitemap():MetadataRoute.Sitemap{const origin=siteOrigin();return [{url:origin,changeFrequency:'weekly',priority:1},{url:origin+'/jugadores/lebron-james',changeFrequency:'daily',priority:.8},...['/planes','/partners','/privacidad','/terminos','/cookies','/ayuda'].map(path=>({url:origin+path,changeFrequency:'monthly' as const,priority:path==='/planes'?.7:.3})),...Object.keys(teamNames).map(id=>({url:origin+'/equipos/'+id,changeFrequency:'daily' as const,priority:.6}))];}

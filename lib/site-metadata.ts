@@ -1,0 +1,3 @@
+import type {Metadata} from 'next';
+export function siteOrigin(){try{const u=new URL(process.env.APP_URL??'https://play-metric-vercel.vercel.app');if(['https:','http:'].includes(u.protocol))return u.origin;}catch{}return 'https://play-metric-vercel.vercel.app';}
+export function publicMetadata(path:string,title:string,description:string):Metadata{const origin=siteOrigin(),image={url:origin+'/opengraph-image',width:1200,height:630,alt:'Statlane: estadísticas NBA, contexto y comunidad'};return {title,description,alternates:{canonical:origin+path},openGraph:{title,description,url:origin+path,siteName:'Statlane',locale:'es_AR',type:'website',images:[image]},twitter:{card:'summary_large_image',title,description,images:[image.url]}};}

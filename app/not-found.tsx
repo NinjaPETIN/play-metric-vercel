@@ -1,0 +1,2 @@
+import Link from 'next/link';import LegalShell from '../components/legal-shell';
+export default function NotFound(){return <LegalShell title="No encontramos esta página" description="El enlace puede haber cambiado o estar incompleto. Podés continuar desde estas secciones."><div className="legal-not-found"><span aria-hidden="true">404</span><div><Link className="button" href="/">Ir al inicio</Link><Link className="button subtle" href="/?view=markets">Explorar jugadores</Link><Link className="button subtle" href="/ayuda">Pedir ayuda</Link></div></div></LegalShell>;}

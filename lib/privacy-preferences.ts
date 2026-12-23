@@ -1,0 +1,6 @@
+export const privacyEvent='pm:metrics:changed';
+let temporaryChoice:boolean|undefined;
+export function metricsAllowed(){if(temporaryChoice!==undefined)return temporaryChoice;try{return typeof window!=='undefined'&&localStorage.getItem('pm:metrics:consent')==='yes-v2';}catch{return false;}}
+export function privacyChosen(){if(temporaryChoice!==undefined)return true;try{return typeof window!=='undefined'&&(localStorage.getItem('pm:privacy:notice:v1')==='seen'||['yes-v2','no'].includes(localStorage.getItem('pm:metrics:consent')??''));}catch{return false;}}
+export function privacySubscribe(notify:()=>void){const storage=(event:StorageEvent)=>{if(event.key!==null&&event.key!=='pm:metrics:consent'&&event.key!=='pm:privacy:notice:v1')return;temporaryChoice=undefined;notify();};window.addEventListener(privacyEvent,notify);window.addEventListener('storage',storage);return()=>{window.removeEventListener(privacyEvent,notify);window.removeEventListener('storage',storage);};}
+export function savePrivacy(metrics:boolean){temporaryChoice=metrics;let saved=false;try{if(!metrics)localStorage.removeItem('pm:metrics:visitor');localStorage.setItem('pm:privacy:notice:v1','seen');localStorage.setItem('pm:metrics:consent',metrics?'yes-v2':'no');temporaryChoice=undefined;saved=true;}catch{}if(typeof window!=='undefined')window.dispatchEvent(new Event(privacyEvent));return saved;}

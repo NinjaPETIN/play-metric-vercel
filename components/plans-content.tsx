@@ -1,5 +1,7 @@
 'use client';
 import Link from 'next/link';
+import LegalLinks from './legal-links';
+import PrivacyControls from './privacy-controls';
 import {ThemeToggle} from './workspace-theme';
 import {ArrowLeft,ArrowUpRight,Check,Layers3,Sparkles,Star,Zap} from 'lucide-react';
 import {paidPlans,usd,type PlanTier} from '../lib/plan-catalog';
@@ -22,6 +24,6 @@ export default function PlansContent({tier='free',authenticated=false,admin=fals
   </section>;})}</div>
   <section className="pricing-comparison" aria-label="Comparación de planes"><header><h2>Lo que cambia, a simple vista.</h2><p>Elegí por el espacio que necesitás para trabajar.</p></header><div className="pricing-table-scroll" tabIndex={0} role="region" aria-label="Tabla comparativa de planes"><table><thead><tr><th scope="col">Incluido</th><th scope="col">Gratis</th><th scope="col">Pro</th><th scope="col">Elite</th></tr></thead><tbody><tr><th scope="row">Jugadores por día</th><td>5</td><td>Ilimitados</td><td>Ilimitados</td></tr><tr><th scope="row">Análisis sincronizados</th><td>8</td><td>8</td><td>24</td></tr><tr><th scope="row">Conservación en la nube</th><td>7 días</td><td>7 días</td><td>30 días</td></tr><tr><th scope="row">Comparación y perfiles avanzados</th><td>—</td><td>Incluido</td><td>Incluido</td></tr><tr><th scope="row">Jugadores por comparación</th><td>—</td><td>3</td><td>6 + varias estadísticas</td></tr><tr><th scope="row">Biblioteca, escenarios y plantillas</th><td>—</td><td>—</td><td>Incluido</td></tr><tr><th scope="row">Informes conjuntos PDF / CSV</th><td>—</td><td>—</td><td>Hasta 6 análisis</td></tr><tr><th scope="row">Tablero y cambios desde tu referencia</th><td>—</td><td>—</td><td>Incluido</td></tr><tr><th scope="row">Resultados y comunidad</th><td>Incluido</td><td>Incluido</td><td>Incluido</td></tr></tbody></table></div></section>
   <section className="pricing-faq"><h2>Antes de elegir.</h2><details><summary>¿Cómo se activa un plan?</summary><p>Por ahora, el acceso se activa con códigos desde tu cuenta. Los precios mensuales ya están publicados; los pagos en línea todavía no están disponibles y no se realizan cobros desde esta pantalla.</p></details><details><summary>¿Qué pasa con mi acceso Pro actual?</summary><p>Se conserva. Un código Elite mejora el nivel de tu cuenta durante su vigencia. Si tenés Pro permanente, lo recuperás cuando termine ese beneficio Elite.</p></details><details><summary>¿El descuento cambia los beneficios?</summary><p>No. La promoción modifica el precio publicado durante las fechas indicadas. Cada plan mantiene sus beneficios y la calidad de los datos.</p></details></section>
-  <footer>Tarifas mensuales en USD. Activación mediante código, sin renovación ni cobros automáticos. Las estadísticas históricas no garantizan resultados futuros.</footer>
+  <footer>Tarifas mensuales en USD. Activación mediante código, sin renovación ni cobros automáticos. Las estadísticas históricas no garantizan resultados futuros.<LegalLinks/><PrivacyControls/></footer>
  </main>;
 }

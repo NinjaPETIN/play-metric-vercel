@@ -1,0 +1,3 @@
+import Link from 'next/link';
+import {legalProfile} from '../lib/legal-profile';
+export default function LegalIdentity(){const p=legalProfile();return <section><h2>Información de contacto</h2><p>Statlane es un sitio de estadísticas y comunidad deportiva operado desde Argentina.</p>{p.name&&<p><strong>Responsable:</strong> {p.name}{p.taxId&&<> · CUIT: {p.taxId}</>}</p>}{p.address&&<p><strong>Domicilio de contacto:</strong> {p.address}</p>}{p.email&&<p><strong>Correo:</strong> <a href={'mailto:'+p.email}>{p.email}</a></p>}<p>Podés presentar consultas y solicitudes desde el <Link href="/ayuda">centro de atención</Link>, con o sin iniciar sesión. Recibís un número para conservar constancia.</p></section>;}

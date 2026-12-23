@@ -1,3 +1,4 @@
+import {legalProfile} from '../../lib/legal-profile';
 import AccountView from '../../components/account-view';
 import {readCommercialSettings} from '../../lib/commercial-store';
 import {profileFor} from '../../lib/account-profile';
@@ -15,5 +16,5 @@ export default async function Account(){
  ]);
  let stored:unknown=null;
  if(membership)try{stored=JSON.parse(membership.payload);}catch{}
- return <AccountView admin={admin} profile={profile} usage={usage} commercial={commercial} codes={codes} membership={stored}/>;
+ return <AccountView legalReady={legalProfile().complete} admin={admin} profile={profile} usage={usage} commercial={commercial} codes={codes} membership={stored}/>;
 }
