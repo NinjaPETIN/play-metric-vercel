@@ -6,3 +6,5 @@
 html[data-theme] body[data-design=studio] .pricing-cta.primary,html[data-theme] body[data-design=studio] .pricing-cta.primary:hover{color:var(--action-ink);background:var(--brand-action)}
 
 .legal-links a[href*="tipo="]{padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--soft);color:var(--text)!important;font-weight:600;text-decoration:none}.legal-links a[href*="tipo="]:hover{border-color:var(--brand-link)}
+
+.privacy-settings-link:disabled{opacity:.5;cursor:wait}

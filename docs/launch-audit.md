@@ -8,7 +8,7 @@ Revisión del 22 de diciembre de 2026. Alcance: Statlane, con los servicios y la
 | 2 | Términos | Página pública, precios existentes y activación por códigos; no promete cobros o liquidaciones automáticos. Incluye atención, bajas y arrepentimiento sin cuenta. **Pendiente: identificación del prestador y revisión legal final.** |
 | 3 | Secretos | Variables privadas permanecen en servidor; `.env*` excluido de Git salvo el ejemplo vacío. Inspección del paquete estático sin identificadores de secretos de servidor. APIs privadas rechazan invitados. No sustituye una auditoría de penetración. |
 | 4 | HTTPS | Despliegue HTTPS y cabecera HSTS de un año; se conservan CSP con nonce, bloqueo de frames y `nosniff`. Prueba HTTP del build verifica las cabeceras. |
-| 5 | Cookies | Elección explícita, métricas apagadas inicialmente, rechazo y retiro disponibles. No hay barrera para usar el producto. Se prueba ausencia de eventos antes del consentimiento y borrado del identificador al retirarlo. |
+| 5 | Cookies | Elección explícita, métricas apagadas inicialmente, rechazo y retiro disponibles. No hay barrera para usar el producto. Se prueba ausencia de eventos antes del consentimiento, borrado del identificador al retirarlo y espera segura de los controles mientras carga JavaScript. |
 | 6 | SEO | Títulos y descripciones propios, canonical de páginas públicas, consultas de trabajo excluidas de indexación. Pruebas de metadata y HTTP. |
 | 7 | Compartir | Imagen social de 1200 × 630 con tipografía local e identidad Bosque; Open Graph y Twitter con imagen grande. Se valida el PNG real generado. |
 | 8 | Favicon | SVG existente accesible y válido. Verificación HTTP. |
@@ -27,7 +27,7 @@ Revisión del 22 de diciembre de 2026. Alcance: Statlane, con los servicios y la
 
 ## Atención y derechos
 
-`/ayuda` admite consulta, acceso, rectificación, supresión, arrepentimiento y baja sin sesión. Devuelve una constancia después de persistir el pedido. `/admin/solicitudes` exige cuenta administradora y muestra hasta 100 pedidos vigentes, pendientes primero. Marcar como gestionado **solo cambia el estado**: el administrador debe responder, verificar identidad cuando corresponda y ejecutar la gestión efectiva por los medios adecuados.
+`/ayuda` admite consulta, acceso, rectificación, supresión, arrepentimiento y baja sin sesión ni aceptación de métricas o consentimiento opcional. Se informa del uso necesario de los datos sin añadir una casilla obligatoria para ejercer un derecho. Devuelve una constancia después de persistir el pedido. `/admin/solicitudes` exige cuenta administradora y muestra hasta 100 pedidos vigentes, pendientes primero. Marcar como gestionado **solo cambia el estado**: el administrador debe responder, verificar identidad cuando corresponda y ejecutar la gestión efectiva por los medios adecuados.
 
 Los pedidos caducan a los 180 días; los vencidos se excluyen y se depuran progresivamente al procesar actividad. No se envían correos, devoluciones o bajas automáticamente. La entrega de mensajes reales de recuperación/registro sigue dependiendo de Supabase y su configuración de correo.
 

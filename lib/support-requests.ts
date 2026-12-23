@@ -4,7 +4,7 @@ import {database} from './database-env';
 import {consumeBudget,connectionHash} from './metrics-budget';
 import {PlanError} from './account-plan';
 export {supportKinds} from './support-kinds';
-export const supportSchema=z.object({id:z.uuid(),kind:z.enum(['consulta','acceso','rectificacion','supresion','arrepentimiento','baja']),name:z.string().trim().min(2).max(100),email:z.email().max(254).transform(s=>s.toLowerCase()),message:z.string().trim().min(10).max(2000),accepted:z.literal(true),website:z.string().max(120).optional()}).strict();
+export const supportSchema=z.object({id:z.uuid(),kind:z.enum(['consulta','acceso','rectificacion','supresion','arrepentimiento','baja']),name:z.string().trim().min(2).max(100),email:z.email().max(254).transform(s=>s.toLowerCase()),message:z.string().trim().min(10).max(2000),accepted:z.boolean().optional(),website:z.string().max(120).optional()}).strict();
 export type SupportInput=z.infer<typeof supportSchema>;
 export type SupportRecord=Omit<SupportInput,'website'|'accepted'>&{createdAt:string;status:'pending'|'resolved';receipt:string};
 const prefix='sl:support:request:';
