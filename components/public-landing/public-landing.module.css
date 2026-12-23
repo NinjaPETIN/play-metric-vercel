@@ -103,3 +103,34 @@
 .divider{color:var(--muted);background:var(--panel);letter-spacing:.08em}
 .question{border-color:var(--border)}
 @media(max-width:760px){.content .heroCopy h1{font-size:clamp(34px,9vw,46px);line-height:1.18}.content :is(.featureCopy,.community,.questions,.pricing) h2{font-size:28px}.preview,.distribution,.courtPreview,.plan,.liveVisual{border-radius:12px}.plan{padding:22px}.primary,.secondary{min-height:48px}}
+
+/* Editorial hierarchy and decorative depth; data panels stay stationary. */
+.content .heroCopy h1,.content :is(.featureCopy,.community,.questions,.pricing) h2{text-transform:none}
+.hero{background:var(--bg)}
+.hero::before{content:'';position:absolute;z-index:-2;pointer-events:none;right:-8%;top:7%;width:62%;height:115%;border:1px solid var(--border);border-radius:50%;opacity:.45;transform:translate3d(0,var(--craft-depth,0px),0) rotate(-18deg)}
+.hero::after{content:'';position:absolute;z-index:-2;pointer-events:none;right:8%;top:19%;width:36%;height:82%;border:1px solid var(--border);border-radius:50%;opacity:.28;transform:translate3d(0,var(--craft-depth,0px),0) rotate(-18deg)}
+.kicker{display:flex;align-items:center;gap:10px;letter-spacing:.13em}
+.kicker::before{content:'';width:22px;height:2px;flex:none;background:currentColor;opacity:.75}
+.distribution,.courtPreview,.plan,.preview{background:var(--panel)}
+.distribution figcaption{padding-bottom:16px;border-bottom:1px solid var(--landing-border)}
+.distributionRow{padding-block:20px}
+.preview,.price,.hit,.chart{font-variant-numeric:tabular-nums}
+.textLink{transition:color 140ms ease}
+.textLink>svg{transition:translate 180ms cubic-bezier(.22,1,.36,1)}
+.questions summary{padding-block:12px;line-height:1.7;gap:20px}
+.desktopNav a{position:relative}
+.desktopNav a::after{content:'';position:absolute;height:2px;bottom:2px;left:0;right:0;transform:scaleX(0);transform-origin:left;background:var(--landing-accent);transition:transform 180ms cubic-bezier(.22,1,.36,1)}
+.desktopNav a:is(:hover,:focus-visible)::after{transform:scaleX(1)}
+@media(hover:hover){.textLink:hover>svg{translate:3px 0}}
+@media(max-width:760px){.hero::before{width:110%;right:-45%;top:28%;height:66%;opacity:.24}.hero::after{display:none}.kicker{font-size:9px}.distributionRow{padding-block:18px}.questions summary{min-height:56px}.footer{flex-wrap:wrap;row-gap:16px}}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero::after{transform:rotate(-18deg)}.desktopNav a::after,.textLink>svg{transition:none}}
+@media print{.hero::before,.hero::after{display:none}}
+
+/* Remove the remaining violet/white-only chart treatments in either theme. */
+.preview figcaption>div>span{background:var(--soft);border-color:var(--border);color:var(--text)}
+.chartFoot,.chartHeading small{color:var(--muted)}
+.chartFoot a{color:var(--landing-accent)}
+.bar>b{color:var(--landing-text)}
+.barTip{background:var(--landing-text);color:var(--landing-bg);box-shadow:var(--surface-shadow)}
+.playAvatar{background:var(--soft)}
+.playPreview>b{color:var(--chart-hit)}

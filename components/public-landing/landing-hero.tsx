@@ -59,13 +59,13 @@ export default function LandingHero(){
   return()=>{disposed=true;clearTimeout(timer);observer?.disconnect();events.forEach(event=>element?.removeEventListener(event,schedule));document.removeEventListener('visibilitychange',schedule);};
  },[]);
  const slide=landingSlides[index];
- return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-landing-rotation data-slide={slide.id}>
-  <div className={styles.heroCopy}><span className={styles.kicker}>NBA · ESTADÍSTICAS EN CONTEXTO</span>
+ return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-craft-depth data-landing-rotation data-slide={slide.id}>
+  <div className={styles.heroCopy} data-craft-reveal="lead"><span className={styles.kicker}>NBA · ESTADÍSTICAS EN CONTEXTO</span>
    <h1 id="arena-title" className={styles.rotatingHeading} aria-label={slide.heading.join(' ')}>{landingSlides.map((item,i)=><span key={item.id} className={styles.headlineFrame} data-active={i===index} data-long={i>=2} aria-hidden="true"><span>{item.heading[0]}</span><em>{item.heading[1]}</em></span>)}</h1>
    <p>Estadísticas, contexto y comunidad para entender la NBA.</p>
    <div className={styles.actions}><Link className={styles.primary} href="/login/registro?return_to=%2F%3Fview%3Dmarkets">Crear cuenta gratis <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/?view=markets">Explorar estadísticas</Link></div>
   </div>
-  <div className={styles.heroArt} data-seasonal-frost data-landing-hero-art>
+  <div className={styles.heroArt} data-craft-reveal="data" data-seasonal-frost data-landing-hero-art>
    <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 100vw, 55vw" loading="eager" fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);setFailed(old=>old.includes(i)?old.filter(value=>value!==i):old);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
    <div className={styles.previewStage}>{landingSlides.map((item,i)=><ResultsPreview key={item.id} slide={item} active={i===index}/>)}</div>
   </div>

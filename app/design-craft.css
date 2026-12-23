@@ -1,0 +1,26 @@
+/* Shared interaction language. Numerical charts retain their own geometry. */
+:root{--craft-quick:140ms;--craft-panel:220ms;--craft-ease:cubic-bezier(.22,1,.36,1)}
+html[data-theme] body[data-design=studio] :is(.button,.pm-auth-primary,.auth-recovery-button,.pricing-cta,.theme-toggle){transition-timing-function:var(--craft-ease)}
+html[data-theme] body[data-design=studio] :is(.account-popover,.sl-search-results,.metric-help-popover){box-shadow:0 16px 44px color-mix(in srgb,var(--text) 13%,transparent),0 2px 8px #0000000a;border-color:color-mix(in srgb,var(--border) 85%,var(--brand-link))}
+html[data-theme] body[data-design=studio] .account-popover{transform-origin:top right}
+html[data-theme] body[data-design=studio] .sl-search-results{transform-origin:top left}
+html[data-theme] body[data-design=studio] :is(.profile-section-nav a,.partner-nav a,.top-nav a){text-underline-offset:5px}
+html[data-theme] body[data-design=studio] :is(.catalog-reference,.analysis-context-chips>button,.affiliate-badge){font-variant-numeric:tabular-nums}
+html[data-theme] body[data-design=studio] :is(.catalog-name-button,.affiliate-partner-copy strong,.account-menu-identity strong){text-wrap:pretty}
+html[data-theme] body[data-design=studio] :is(.filter-panel,.account-popover,.sl-search-results) :is(input,select){box-shadow:var(--control-shadow)}
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme] body[data-design=studio] .account-popover{animation:craft-panel var(--craft-panel) var(--craft-ease)}
+ html[data-theme] body[data-design=studio] .sl-search-results{animation:craft-panel 180ms var(--craft-ease)}
+ html[data-theme] body[data-design=studio] :is([role=tooltip],.metric-help-popover:popover-open){animation:craft-tip var(--craft-quick) ease-out}
+ html[data-theme] body[data-design=studio] :is(.affiliate-faq,.affiliate-operations,.pricing-faq) details[open]>:not(summary){animation:craft-tip 180ms var(--craft-ease)}
+}
+@keyframes craft-panel{from{opacity:.5;scale:.975;translate:0 -4px}to{opacity:1;scale:1;translate:0 0}}
+@keyframes craft-tip{from{opacity:.55}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme] body[data-design=studio] :is(.account-popover,.sl-search-results,[role=tooltip],.metric-help-popover:popover-open){animation:none}
+}
+@media print{[data-craft-reveal]{opacity:1!important;transform:none!important}}
+
+html{--polar-fast:var(--craft-quick);--polar-panel:var(--craft-panel);--polar-ease:var(--craft-ease)}
+html[data-theme] body[data-design=studio] [data-partner-studio] .partner-hero{background:var(--panel)}
+html[data-theme] body[data-design=studio] :is(.catalog-average,.research-kpis strong,.affiliate-metrics strong,.partner-balance>strong,.partner-estimate output){font-variant-numeric:tabular-nums}
