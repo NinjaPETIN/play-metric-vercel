@@ -13,6 +13,7 @@ export const calendar={source:'nba_api',season:2026,fetchedAt:at,games:[{id:game
 export async function mockBrowserData(page){
  await page.route('**/_next/image?**',r=>r.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><rect width="100" height="100" fill="#40345e"/></svg>'}));
  await page.route('**/api/**',async route=>{const url=new URL(route.request().url()),path=url.pathname,json=(body,status=200)=>route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+  if(path.startsWith('/api/nba/team-logo/'))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><circle cx="32" cy="32" r="28" fill="#587b69"/></svg>'});
   if(path==='/api/nba/injuries')return json({fetchedAt:at,players:[{playerId:'2544',name:'LeBron James',team:'LAL',status:'Fuera',reason:'Tobillo · izquierdo',reportedAt:at,returnDate:new Date(now+3*86400000).toISOString().slice(0,10),note:'QA synthetic report'}]});
   if(path.startsWith('/api/nba/headshot/'))return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="260" height="190"><circle cx="130" cy="95" r="70" fill="#40345e"/></svg>'});
   if(path==='/api/nba/live')return json({provider:'ESPN',status:'ready',fetchedAt:new Date().toISOString(),checkedAt:new Date().toISOString(),games:[game]});

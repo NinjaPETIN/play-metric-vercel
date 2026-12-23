@@ -134,3 +134,13 @@
 .barTip{background:var(--landing-text);color:var(--landing-bg);box-shadow:var(--surface-shadow)}
 .playAvatar{background:var(--soft)}
 .playPreview>b{color:var(--chart-hit)}
+
+@media(max-width:760px){
+ .heroPortraits{height:280px}
+ .heroPortraits .heroPlayer{width:150%;height:100%;bottom:0;object-fit:contain;object-position:center bottom}
+}
+@media(max-width:359px){.heroPortraits{height:240px}}
+
+/* Legal controls occupy full rows instead of squeezing the public footer. */
+.footer{flex-wrap:wrap;gap:12px 24px}
+.footer :global(.legal-links),.footer :global(.privacy-controls){flex-basis:100%;width:100%;min-width:0}
