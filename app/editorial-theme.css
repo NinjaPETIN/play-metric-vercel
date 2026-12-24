@@ -1,0 +1,10 @@
+/* Shared identity for the new editorial experiences and existing tools. */
+html[data-theme=dark]{--bg:#121416;--panel:#191b1e;--soft:#24272c;--border:#44474c;--text:#f5f4ef;--muted:#b2b4b6;--text-secondary:#b2b4b6;--brand:#2855ff;--brand-action:#2855ff;--brand-link:#86a2ff;--action-ink:#fff;--chart-hit:#7698ff;--chart-miss:#ef9e8b;--green:#86a2ff;--red:#ef9e8b;--ink:#f5f4ef;--bosque-rail:#16181c;--bosque-live:#1b202b;--bosque-live-text:#f5f4ef;--surface-raised:#202328}
+html[data-theme=light]{--bg:#f4f1e9;--panel:#fffdf7;--soft:#e7e4dd;--border:#b8b7b1;--text:#121416;--muted:#5a5c60;--text-secondary:#5a5c60;--brand:#214ddc;--brand-action:#214ddc;--brand-link:#214ddc;--action-ink:#fff;--chart-hit:#2855db;--chart-miss:#a53d2d;--green:#214ddc;--red:#a53d2d;--ink:#121416;--bosque-rail:#202630;--bosque-live:#202630;--bosque-live-text:#f5f4ef;--surface-raised:#faf8f3}
+html[data-theme] body[data-design] .holiday-ribbon{background:var(--bg);color:var(--text);border-color:var(--border);box-shadow:none}
+html[data-theme] body[data-design] .holiday-greeting{color:var(--text);text-shadow:none}
+html[data-theme] body[data-design] .holiday-greeting :is(strong,svg){color:inherit}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.button:not(.subtle):not(.highlight),.segmented button.selected){background:var(--brand-action);color:var(--action-ink)}
+html[data-theme] body[data-design=studio] [data-public-workspace] :is(h1,h2,h3){font-family:Arial,Helvetica,sans-serif}
+html[data-theme] body[data-design=studio] [data-public-workspace] a{border-radius:3px}
+html[data-theme=light] .holiday-snowfield .holiday-particle.crystal{color:#69778b}html[data-theme=light] .holiday-snowfield .holiday-particle.grain{background:#748298;box-shadow:none}

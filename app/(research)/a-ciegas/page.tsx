@@ -1,0 +1,3 @@
+import BlindAnalysis from '../../../components/editorial/blind';
+export const metadata={title:'Análisis a ciegas · Statlane',robots:{index:false,follow:true}};
+export default async function BlindPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){const q=await searchParams,player=typeof q.player==='string'&&/^\d{1,10}$/.test(q.player)?q.player:'2544',game=typeof q.game==='string'&&/^\d{10}$/.test(q.game)?q.game:null,season=typeof q.season==='string'&&/^20\d{2}$/.test(q.season)?Number(q.season):null;return <BlindAnalysis key={[player,game,season].join(':')} initialPlayer={player} initialGame={game} initialSeason={season}/>;}

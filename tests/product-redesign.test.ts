@@ -15,6 +15,6 @@ test('navigation exposes all destinations with exactly one current page and comp
  const html=renderToStaticMarkup(createElement(ProductNavigation,{view:'calendar',onCompare:()=>{}}));
  assert.equal((html.match(/aria-current="page"/g)??[]).length,1);
  assert.match(html,/<a[^>]*aria-current="page"[^>]*href="\/\?view=calendar"/);
- for(const href of ['/?view=explore','/?view=markets','/?view=favorites','/comunidad'])assert.ok(html.includes('href="'+href+'"'));
+ for(const href of ['/radar','/mesa','/a-ciegas','/?view=favorites','/comunidad'])assert.ok(html.includes('href="'+href+'"'));
  assert.match(html,/<button[^>]*class="product-compare"/);
 });

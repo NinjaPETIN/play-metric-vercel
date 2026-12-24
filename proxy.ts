@@ -5,7 +5,7 @@ import {publicLiveRead} from './lib/live-refresh';
 const enforce=true;
 export async function proxy(request:NextRequest){
  const nonce=Buffer.from(crypto.randomUUID()).toString('base64'),policy=contentSecurityPolicy(nonce,process.env.NODE_ENV!=='production'),forward=new Headers(request.headers);
- forward.set('x-nonce',nonce);forward.set('content-security-policy',policy);
+ forward.set('x-nonce',nonce);forward.set('content-security-policy',policy);forward.set('x-statlane-path',request.nextUrl.pathname);
  const next=()=>NextResponse.next({request:{headers:forward}});let response=next();
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
  if(url&&key&&!publicLiveRead(request.nextUrl.pathname,request.method)){const client=createServerClient(url,key,{cookies:{getAll:()=>request.cookies.getAll(),setAll(values){values.forEach(({name,value})=>request.cookies.set(name,value));forward.set('cookie',request.headers.get('cookie')??'');response=next();values.forEach(({name,value,options})=>response.cookies.set(name,value,options));}}});await client.auth.getClaims();}

@@ -1,0 +1,12 @@
+// Isolated browser-only authenticated UI fixture. No app route or authentication bypass.
+import {readFile} from 'node:fs/promises';
+import {createRequire} from 'node:module';
+import {dirname,resolve} from 'node:path';
+const require=createRequire(import.meta.url);
+export async function editorialFixture(mode='mesa'){
+ const {build}=require(require.resolve('esbuild',{paths:[dirname(require.resolve('tsx'))]}));
+ const source=`import React from'react';import{createRoot}from'react-dom/client';import{AppRouterContext}from'next/dist/shared/lib/app-router-context.shared-runtime';import{WorkspaceTheme}from'./components/workspace-theme';import{ResearchIdentity}from'./components/editorial/data';import Mesa from'./components/editorial/mesa';import Blind from'./components/editorial/blind';import{defaultResearchSelection}from'./lib/editorial-research';import styles from'./components/editorial/editorial.module.css';const router={push:u=>location.assign(u),replace:u=>history.replaceState(null,'',u),back:()=>history.back(),forward:()=>history.forward(),refresh:()=>{},prefetch:async()=>{}};createRoot(document.getElementById('fixture')).render(<AppRouterContext.Provider value={router}><WorkspaceTheme><ResearchIdentity.Provider value={{name:'Analista de prueba',tier:'pro'}}><div className={styles.shell}>${mode==='mesa'?'<Mesa initial={{...defaultResearchSelection,players:["2544","201939"],season:2026}} initialBoard={null}/>':'<Blind initialPlayer="2544"/>'}</div></ResearchIdentity.Provider></WorkspaceTheme></AppRouterContext.Provider>);`;
+ const bundle=await build({stdin:{contents:source,resolveDir:resolve('.'),sourcefile:'editorial-review.tsx',loader:'tsx'},bundle:true,write:false,outfile:'editorial-review.js',format:'iife',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"','process.env':'{}'},loader:{'.module.css':'local-css'},logLevel:'silent'});
+ const layout=await readFile('app/layout.tsx','utf8'),globalStyles=await Promise.all([...layout.matchAll(/import '\.\/(.+\.css)';/g)].map(([,file])=>readFile('app/'+file,'utf8'))),css=bundle.outputFiles.filter(f=>f.path.endsWith('.css')).map(f=>f.text).join('\n'),js=bundle.outputFiles.find(f=>f.path.endsWith('.js')).text;
+ return '<!doctype html><html lang="es" data-theme="dark"><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>'+globalStyles.join('\n').replace(/@import[^;]+;/g,'')+'\n'+css+'</style></head><body data-design="editorial"><div id="fixture"></div><script>'+js.replace(/<\/script/gi,'<\\/script')+'</script></body></html>';
+}
