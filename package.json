@@ -19,7 +19,8 @@
     "audit:production": "npm audit --omit=dev --audit-level=moderate",
     "check:browser": "node --import tsx scripts/verify-browser.mjs",
     "check:editorial": "node --import tsx scripts/check-editorial.mjs",
-    "check:auth": "node scripts/verify-auth.mjs"
+    "check:auth": "node scripts/verify-auth.mjs",
+    "check:account": "node --import tsx scripts/check-account.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

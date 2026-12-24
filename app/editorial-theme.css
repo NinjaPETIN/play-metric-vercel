@@ -11,3 +11,6 @@ html[data-theme=light] .holiday-snowfield .holiday-particle.crystal{color:#69778
 body[data-design=editorial] [data-community-chat]{--dock-space:70px}body[data-design=editorial] [data-community-chat] button[data-seasonal-chat]{background:var(--brand-action);border-radius:12px;border-color:var(--brand-action);box-shadow:none}body[data-design=editorial] [data-community-chat] dialog{border-radius:14px;font-family:Arial,Helvetica,sans-serif}
 
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next{font-family:Arial,Helvetica,sans-serif}html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.button,.icon,select,input){border-radius:8px}html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card){border-radius:12px;border-color:var(--border)}
+
+/* Stable theme bridges prevent older workspace overrides from changing secondary pages. */
+html[data-theme]{--workspace-bg:var(--bg);--workspace-panel:var(--panel);--workspace-soft:var(--soft);--workspace-border:var(--border);--workspace-text:var(--text);--workspace-muted:var(--muted);--workspace-brand-action:var(--brand-action);--workspace-brand-link:var(--brand-link);--workspace-green:var(--green);--workspace-red:var(--red);}

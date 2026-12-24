@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // Disposable browser reports and generated review bundles.
+    ".test-results/**",
     "next-env.d.ts",
   ]),
 ]);

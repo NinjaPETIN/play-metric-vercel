@@ -1,0 +1,27 @@
+/* Secondary workspaces share the research interface's typography and controls. */
+html[data-theme] body[data-design] .plans-page.pricing-studio{font-family:Arial,Helvetica,sans-serif;color:var(--text);background:var(--bg);--bg:var(--workspace-bg);--panel:var(--workspace-panel);--soft:var(--workspace-soft);--border:var(--workspace-border);--text:var(--workspace-text);--muted:var(--workspace-muted);--brand-action:var(--workspace-brand-action);--brand-link:var(--workspace-brand-link);--green:var(--workspace-green);--red:var(--workspace-red)}
+html[data-theme] body[data-design] .pricing-studio :is(h1,h2,h3){font-family:Arial,Helvetica,sans-serif;font-weight:750;letter-spacing:-.035em;line-height:1.2;color:var(--text)}
+html[data-theme] body[data-design] .pricing-studio .pricing-hero h1{font-size:clamp(30px,3.2vw,48px);max-width:850px;line-height:1.12;letter-spacing:-1.3px}
+html[data-theme] body[data-design] .pricing-studio .pricing-hero p{font-size:14px;line-height:1.7;color:var(--muted)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tiers{gap:18px}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier{border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:none;padding:25px;min-width:0;color:var(--text)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier.elite{border-color:var(--brand-link);background:var(--panel);box-shadow:inset 0 3px 0 var(--brand-action)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier.pro{border-color:var(--border);background:var(--panel)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier h2{font-size:24px;line-height:1.2}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier-icon{border-radius:8px;background:var(--soft);color:var(--brand-link);border:1px solid var(--border)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier-description{font-size:13px;line-height:1.65;color:var(--muted)}
+html[data-theme] body[data-design] .pricing-studio .pricing-price strong{font-size:40px;letter-spacing:-1.3px;line-height:1.1;font-variant-numeric:tabular-nums}
+html[data-theme] body[data-design] .pricing-studio .pricing-price :is(span,small){font-size:12px;color:var(--muted)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier li{font-size:13px;line-height:1.65;color:var(--text)}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier li svg{color:var(--green)}
+html[data-theme] body[data-design] .pricing-studio .pricing-cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:11px 16px;border:1px solid var(--brand-action);border-radius:8px;background:var(--brand-action);color:#fff;font:650 13px/1.5 Arial,Helvetica,sans-serif;box-shadow:none}
+html[data-theme] body[data-design] .pricing-studio .pricing-current-plan{min-height:44px;border:1px solid var(--border);border-radius:8px;background:var(--soft);color:var(--text);font-size:12px;padding:11px 14px}
+html[data-theme] body[data-design] .pricing-studio .pricing-tier-footnote{font-size:11px;line-height:1.7;color:var(--muted)}
+html[data-theme] body[data-design] .pricing-studio :is(.pricing-comparison,.pricing-faq){border:1px solid var(--border);border-radius:12px;background:var(--panel);box-shadow:none}
+html[data-theme] body[data-design] .pricing-studio .pricing-table-scroll{max-width:100%;overflow:auto}
+html[data-theme] body[data-design] .pricing-studio .pricing-comparison :is(th,td){font-size:12px;padding:14px 13px;border-color:var(--border)}
+html[data-theme] body[data-design] .pricing-studio .pricing-comparison thead th{background:var(--soft);color:var(--text);font-weight:650}
+html[data-theme] body[data-design] .pricing-studio .pricing-faq summary{min-height:48px;font-size:14px;line-height:1.5;padding-block:14px;cursor:pointer}
+html[data-theme] body[data-design] .pricing-studio .pricing-faq p{font-size:13px;line-height:1.8;color:var(--muted)}
+html[data-theme] body[data-design] .pricing-studio .pricing-offer{background:var(--soft);border-color:var(--border);border-radius:10px}
+@media(max-width:650px){html[data-theme] body[data-design] .pricing-studio .pricing-tier{padding:21px 18px}html[data-theme] body[data-design] .pricing-studio .pricing-hero h1{font-size:32px;letter-spacing:-.9px}html[data-theme] body[data-design] .pricing-studio .pricing-hero p{font-size:13px}html[data-theme] body[data-design] .pricing-studio .pricing-tier li{font-size:12px}html[data-theme] body[data-design] .pricing-studio .pricing-price strong{font-size:37px}html[data-theme] body[data-design] .pricing-studio .pricing-comparison :is(th,td){padding:12px 10px}}
