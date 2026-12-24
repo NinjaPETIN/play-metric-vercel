@@ -1,4 +1,4 @@
-.shell{--login-text:var(--text);--login-muted:var(--muted);--login-border:var(--border);--login-accent:var(--brand-link);box-sizing:border-box;display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--login-text);color-scheme:dark;font-family:Poppins,Arial,sans-serif}
+.shell{--login-text:var(--text);--login-muted:var(--muted);--login-border:var(--border);--login-accent:var(--brand-link);box-sizing:border-box;display:flex;flex-direction:column;min-height:100dvh;background:var(--bg);color:var(--login-text);color-scheme:normal;font-family:Arial,Helvetica,sans-serif}
 :global(html[data-holiday=christmas]) .shell{min-height:calc(100dvh - 32px)}
 .shell *{box-sizing:border-box}
 .header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:84px;padding:20px clamp(24px,4vw,64px);border-bottom:1px solid var(--login-border)}
@@ -12,19 +12,19 @@
 .description{margin:0 0 30px;color:var(--login-muted);font-size:14px;line-height:1.65}
 .google{display:flex;align-items:center;justify-content:center;gap:14px;width:100%;min-height:50px;padding:12px 16px;border:1px solid var(--border);border-radius:10px;background:var(--panel);color:var(--login-text);font-size:14px;font-weight:600;line-height:1.5;text-decoration:none;transition:background .15s,border-color .15s}
 .google svg{flex:none;width:24px;height:24px}
-.google:hover{background:#252131;border-color:var(--login-accent)}
+.google:hover{background:var(--soft);border-color:var(--login-accent)}
 .shell :global(.email-login){margin-top:24px}
 .shell :global(.email-divider){gap:16px;margin-bottom:24px;color:var(--login-muted);font-size:12px;line-height:1.5}
-.shell :global(.email-divider)::before,.shell :global(.email-divider)::after{background:#60576e}
+.shell :global(.email-divider)::before,.shell :global(.email-divider)::after{background:var(--border)}
 .shell :global(.email-login form){gap:14px}
 .shell :global(.email-login label){gap:9px;color:var(--login-text);font-size:14px;font-weight:500;line-height:1.5}
-.shell :global(.email-login input){min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:#121620;color:var(--login-text);font:400 16px/1.5 Poppins,Arial,sans-serif;box-shadow:none}
-.shell :global(.email-login input)::placeholder{color:#b5aec3;opacity:1}
-.shell :global(.email-login button.pm-auth-primary){display:flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:12px 16px;border:1px solid transparent;border-radius:10px;background:var(--brand-action);color:#ffffff;font:600 14px/1.5 Poppins,Arial,sans-serif;transition:background .15s}
+.shell :global(.email-login input){min-width:0;min-height:50px;padding:12px 14px;border:1px solid var(--border);border-radius:9px;background:var(--surface-raised);color:var(--login-text);font:400 16px/1.5 Arial,Helvetica,sans-serif;box-shadow:none}
+.shell :global(.email-login input)::placeholder{color:var(--muted);opacity:1}
+.shell :global(.email-login button.pm-auth-primary){display:flex;align-items:center;justify-content:center;gap:14px;min-height:50px;padding:12px 16px;border:1px solid transparent;border-radius:10px;background:var(--brand-action);color:#ffffff;font:600 14px/1.5 Arial,Helvetica,sans-serif;transition:background .15s}
 .shell :global(.email-login button.pm-auth-primary):hover:not(:disabled){background:var(--brand-action);color:#ffffff}
 .shell :global(.email-login button.pm-auth-primary svg){flex:none}
-.shell :global(.email-login button.button.subtle){min-height:48px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--login-text);font:500 14px/1.5 Poppins,Arial,sans-serif;cursor:pointer}
-.shell :global(.email-login button.button.subtle):hover:not(:disabled){background:#252131}
+.shell :global(.email-login button.button.subtle){min-height:48px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--login-text);font:500 14px/1.5 Arial,Helvetica,sans-serif;cursor:pointer}
+.shell :global(.email-login button.button.subtle):hover:not(:disabled){background:var(--soft)}
 .shell :global(.email-login button):disabled{opacity:.65;cursor:wait}
 .shell :global(.pm-auth-note),.note{margin:0;color:var(--login-muted);font-size:12px;line-height:1.75;overflow-wrap:anywhere}
 .shell :global(.email-login .pm-auth-note){display:flex;align-items:flex-start;gap:8px}
@@ -37,7 +37,7 @@
 .footer{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px;padding:10px clamp(24px,4vw,64px);border-top:1px solid var(--login-border);color:var(--login-muted);font-size:11px;line-height:1.6}
 .footer a{display:inline-flex;align-items:center;min-height:40px;color:var(--login-muted);text-decoration:none}
 .back:hover,.footer a:hover{color:var(--login-accent)}
-.shell :is(a,button,input):focus-visible{outline:2px solid #d4b7ff;outline-offset:4px}
+.shell :is(a,button,input):focus-visible{outline:2px solid var(--brand-link);outline-offset:4px}
 @media(max-width:600px){.header{min-height:76px;padding:18px 24px;gap:12px}.header :global(.pm-auth-logo){font-size:22px}.back{width:44px;flex:none}.back span{display:none}.main{padding:36px 16px}.card{max-width:440px;padding:28px 24px;border-radius:18px}.card h1{font-size:26px;max-width:290px;letter-spacing:-.6px}.description{margin-bottom:26px;font-size:13px}.footer{padding:12px 20px;font-size:10px;gap:14px}.google{gap:10px;font-size:13px}.shell :global(.email-login label){font-size:13px}.shell :global(.email-login button.pm-auth-primary){font-size:13px}}
 @media(max-width:359px){.header{padding-inline:20px}.main{padding:28px 12px}.card{padding:26px 20px}.card h1{font-size:24px}.google{padding-inline:10px;gap:9px}.footer{padding-inline:16px;font-size:9px}}
 @media(prefers-reduced-motion:reduce){.google,.shell :global(.email-login button.pm-auth-primary){transition:none}}
@@ -47,7 +47,7 @@
 .shell :global(.password-input){position:relative;display:block}
 .shell :global(.password-input input){padding-right:52px}
 .shell :global(.password-input button){position:absolute;right:3px;top:3px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--login-muted);cursor:pointer}
-.shell :global(.password-input button):hover{background:#30273f;color:var(--login-text)}
+.shell :global(.password-input button):hover{background:var(--soft);color:var(--login-text)}
 .shell :global(.auth-success){display:flex;align-items:flex-start;gap:10px;margin:0 0 20px;padding:14px;border:1px solid #46705e;border-radius:9px;background:#1c3027;color:#c0ebd4;font-size:13px;line-height:1.75;overflow-wrap:anywhere}
 .shell :global(.auth-success svg){flex:none;margin-top:3px}
 .shell :global(.auth-success p){margin:0}
@@ -57,8 +57,8 @@
 .shell :global(.auth-recovery-button):hover{background:var(--brand-action)}
 
 .shell :global(.password-registration .auth-success){margin-bottom:20px}
-.shell :global(.auth-registration-retry){width:100%;min-height:48px;margin-top:14px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--login-text);font:500 13px/1.5 Poppins,Arial,sans-serif;cursor:pointer}
-.shell :global(.auth-registration-retry):hover{background:#252131}
+.shell :global(.auth-registration-retry){width:100%;min-height:48px;margin-top:14px;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--login-text);font:500 13px/1.5 Arial,Helvetica,sans-serif;cursor:pointer}
+.shell :global(.auth-registration-retry):hover{background:var(--soft)}
 
 /* Access uses the same court, ink and violet as the approved product screens. */
 .main{position:relative;isolation:isolate;overflow:hidden;padding-block:48px}
@@ -67,7 +67,7 @@
 .cardBrand{display:flex;justify-content:center;margin-bottom:26px}.cardBrand :global(.pm-auth-logo){color:var(--login-text);font-size:23px;letter-spacing:-.7px}.cardBrand :global(img){margin-right:8px}
 .card h1,.description{text-align:center}.card h1{letter-spacing:-.035em}.description{margin-bottom:24px}
 .navigation{display:flex;align-items:center;justify-content:center;gap:24px;margin-left:auto}.navigation a{display:inline-flex;align-items:center;min-height:44px;font-size:12px;color:var(--login-muted);text-decoration:none}.navigation a:hover{color:var(--login-accent)}
-.shell :global(.email-login input){background:#121620;border-color:var(--border)}.shell :global(.email-login .pm-auth-primary){box-shadow:inset 0 1px #ffffff18}
+.shell :global(.email-login input){background:var(--surface-raised);border-color:var(--border)}.shell :global(.email-login .pm-auth-primary){box-shadow:inset 0 1px #ffffff18}
 @media(max-width:760px){.navigation{display:none}.card{padding:28px 24px}.main{padding:32px 16px}.court{opacity:.1}.cardBrand{margin-bottom:22px}}
 @media(max-width:359px){.card{padding:25px 18px}.card h1{font-size:23px}.main{padding-inline:12px}}
 .shell :global(.email-login input):focus{outline:2px solid var(--login-accent);outline-offset:3px;border-color:var(--login-accent)}
@@ -75,7 +75,7 @@
 .shell :global(.email-login button):active:not(:disabled),.google:active{box-shadow:inset 0 2px 5px #0003}
 @media(max-width:760px){.shell :global(.email-login input){font-size:16px}}
 @media(prefers-reduced-motion:no-preference){.shell :global(.email-login input),.shell :global(.email-login button){transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}}
-.sessionActions{display:grid;gap:12px}.sessionActions form{margin:0}.sessionPrimary,.sessionSecondary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:12px 18px;border-radius:10px;font:600 14px/1.5 Poppins,Arial,sans-serif;text-decoration:none;cursor:pointer}.sessionPrimary{background:var(--brand-action);color:#fff;border:1px solid #9272e2;box-shadow:inset 0 1px #ffffff18}.sessionPrimary:hover{background:var(--brand-action)}.sessionSecondary{background:transparent;color:var(--login-text);border:1px solid var(--border)}.sessionSecondary:hover{border-color:var(--login-accent);background:#252131}.sessionPrimary:active,.sessionSecondary:active{transform:translateY(1px)}
+.sessionActions{display:grid;gap:12px}.sessionActions form{margin:0}.sessionPrimary,.sessionSecondary{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;padding:12px 18px;border-radius:10px;font:600 14px/1.5 Arial,Helvetica,sans-serif;text-decoration:none;cursor:pointer}.sessionPrimary{background:var(--brand-action);color:#fff;border:1px solid var(--brand-action);box-shadow:inset 0 1px #ffffff18}.sessionPrimary:hover{background:var(--brand-action)}.sessionSecondary{background:transparent;color:var(--login-text);border:1px solid var(--border)}.sessionSecondary:hover{border-color:var(--login-accent);background:var(--soft)}.sessionPrimary:active,.sessionSecondary:active{transform:translateY(1px)}
 /* Shared access palette in both themes. */
 .shell{--login-text:var(--text);--login-muted:var(--muted);--login-border:var(--border);--login-accent:var(--brand-link);background:var(--bg);color:var(--text);color-scheme:inherit}.card{background:var(--panel);border-color:var(--border);border-radius:7px;box-shadow:none}.card h1{font-family:StatlaneScore,Impact,sans-serif;font-size:32px;text-transform:uppercase}.google{background:var(--panel);border-color:var(--border);color:var(--text);border-radius:5px}.google:hover{background:var(--soft);border-color:var(--brand-link)}.court{color:var(--chart-hit);opacity:.12}.shell :global(.email-login input){background:var(--bg);color:var(--text);border-color:var(--border)}.shell :global(.email-login button.pm-auth-primary),.sessionPrimary{background:var(--brand-action);color:var(--action-ink);border-color:var(--brand-action);border-radius:5px}.sessionSecondary{background:var(--panel);color:var(--text);border-color:var(--border);border-radius:5px}.sessionSecondary:hover{background:var(--soft);border-color:var(--brand-link)}.shell :global(.email-login button.pm-auth-primary):hover:not(:disabled){background:color-mix(in srgb,var(--brand-action) 88%,var(--text));color:var(--action-ink)}.shell :global(.auth-text-link){color:var(--brand-link)}.shell :global(.auth-success){background:var(--soft);border-color:var(--chart-hit);color:var(--text)}
 @media(max-width:600px){.header{gap:8px;padding-inline:16px}.header :global(.pm-auth-logo){font-size:21px}.header :global(.theme-toggle){width:40px;height:40px;margin-left:auto}.back{width:40px}.card h1{font-size:29px}.card{border-radius:7px}}
@@ -85,7 +85,7 @@
 .header{background:var(--panel);border-color:var(--border)}
 .main{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--brand-link) 7%,transparent),transparent 65%)}
 .card{border-radius:18px;background:var(--panel);border-color:var(--border);box-shadow:var(--surface-shadow);padding:38px 40px}
-.card h1{font-family:Poppins,Arial,sans-serif;font-size:27px;font-weight:700;letter-spacing:-.045em;line-height:1.3}
+.card h1{font-family:Arial,Helvetica,sans-serif;font-size:27px;font-weight:700;letter-spacing:-.045em;line-height:1.3}
 .description{line-height:1.8}
 .google,.card :global(.pm-auth-primary),.card :global(.auth-recovery-button){min-height:50px;border-radius:10px;font-weight:600}
 .card :global(.email-login input){background:var(--surface-raised);border-color:var(--border);min-height:48px}
@@ -96,3 +96,5 @@
 @media(max-width:760px){.main{padding:28px 16px 40px}.card{border-radius:14px;padding:26px 20px}.card h1{font-size:24px}.card :global(.email-login input){font-size:16px}.header{gap:12px}.description{font-size:13px}}
 
 .card h1{text-transform:none}
+
+:global(html[data-theme=dark]) .shell{color-scheme:dark}:global(html[data-theme=light]) .shell{color-scheme:light}.card{box-shadow:var(--surface-shadow)}.card h1{font-size:29px;letter-spacing:-1px}.header{min-height:76px}.main{padding-block:52px}.card :global(.email-login label){font-size:13px}.card :global(.email-login input){border-radius:9px}.google:hover{background:var(--soft)}
