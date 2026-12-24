@@ -11,7 +11,7 @@ import {loadPlayerDashboard} from '../../../../lib/provider';
 import {cachedNbaRead} from '../../../../lib/read-cache';
 
 const id=z.string().uuid(),playerId=z.string().regex(/^\d{1,10}$/);
-const selection=z.object({players:z.array(playerId).min(1).max(6).refine(a=>new Set(a).size===a.length),market:z.enum(researchMarkets),last:z.union([z.literal(0),z.literal(5),z.literal(10),z.literal(20)]),venue:z.enum(['all','home','away']),opponent:z.string().refine(v=>v==='all'||Object.hasOwn(teamNames,v)),minutes:z.number().min(0).max(60),line:z.number().min(0).max(200).nullable(),season:z.number().int().min(2000).max(2100).nullable()}).strict();
+const selection=z.object({players:z.array(playerId).min(1).max(6).refine(a=>new Set(a).size===a.length),market:z.enum(researchMarkets),last:z.union([z.literal(0),z.literal(5),z.literal(10),z.literal(20),z.literal(30)]),venue:z.enum(['all','home','away']),opponent:z.string().refine(v=>v==='all'||Object.hasOwn(teamNames,v)),minutes:z.number().min(0).max(60),line:z.number().min(0).max(200).nullable(),season:z.number().int().min(2000).max(2100).nullable(),side:z.enum(['over','under']).optional(),excluded:z.array(z.string().regex(/^\d{10}$|^20\d{2}-\d{2}-\d{2}$/)).max(200).optional(),sample:z.array(z.string().regex(/^\d{10}$|^20\d{2}-\d{2}-\d{2}$/)).max(200).optional(),from:z.string().date().optional(),to:z.string().date().optional(),competition:z.enum(['regular','preseason','playoffs']).optional()}).strict();
 const schema=z.discriminatedUnion('action',[
  z.object({action:z.literal('create'),selection}).strict(),
  z.object({action:z.literal('join'),id}).strict(),
@@ -35,7 +35,7 @@ export async function POST(request:Request){try{
  const desk=await store.get(input.id,user.userId);if(!desk.joined)throw new PlanError(403,'Sumate a la mesa para anotar.');
  if(!desk.selection.players.includes(input.player))throw new PlanError(400,'Jugador ajeno a la mesa.');
  await authorizePlayer(input.player);
- const data=await cachedNbaRead('desk-note:'+input.player+':'+(desk.selection.season??'latest'),()=>loadPlayerDashboard(input.player,desk.selection.season??undefined,'regular'));
+ const data=await cachedNbaRead('desk-note:'+input.player+':'+(desk.selection.season??'latest')+':'+(desk.selection.competition??'regular'),()=>loadPlayerDashboard(input.player,desk.selection.season??undefined,desk.selection.competition??'regular'));
  if(!data.players.some(p=>p.id===input.player&&p.games.some(g=>(g.gameId??g.date)===input.game&&g.date===input.date)))throw new PlanError(400,'El partido no pertenece a este jugador.');
  return reply(await store.change(input.id,user.userId,{kind:'note',note:{player:input.player,game:input.game,date:input.date,body:input.body}}));
 }catch(e){return fail(e);}}

@@ -22,6 +22,7 @@ for(const stream of [server.stdout,server.stderr])stream.on('data',chunk=>logs=(
 try{
  for(let i=0;i<120;i++){try{if((await fetch(origin+'/robots.txt')).ok)break;}catch{}await new Promise(r=>setTimeout(r,250));}
  const publicRadar=await fetch(origin+'/api/research/radar?last=5');assert.equal(publicRadar.status,200);const radar=await publicRadar.json();assert.equal(radar.players.length,3);assert.ok(radar.players.every(p=>p.games.length===0&&p.catalogStats.points.n===5));
+ const combined=await (await fetch(origin+'/api/research/radar?last=30&market=pra')).json();assert.ok(combined.players.every(p=>p.games.length===0&&p.catalogStats.pra.n===20));assert.equal((await fetch(origin+'/api/research/radar?market=invalid')).status,400);
  const names=await (await fetch(origin+'/api/research/directory')).json();assert.deepEqual(Object.keys(names.players[0]).sort(),['id','name']);
  const before=await fetch(origin+'/api/research/blind?player=2544');assert.equal(before.status,200);const blind=await before.json();assert.ok(blind.case);assert.ok(blind.games.every(g=>g.date<blind.case.date));assert.equal(blind.reading,null);assert.equal(Object.hasOwn(blind.case,'points'),false);assert.equal(Object.hasOwn(blind.case,'homeScore'),false);
  assert.equal((await fetch(origin+'/api/research/blind?player=201939')).status,401);

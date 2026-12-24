@@ -12,7 +12,7 @@ export default function SavedAnalysisViews() {
         return; try {
         const raw = JSON.parse(localStorage.getItem(key) ?? '[]');
         if (Array.isArray(raw))
-            setViews(raw.filter(v => typeof v.name === 'string' && typeof v.id === 'string' && typeof v.path === 'string' && /^\/(?:\?|jugadores\/|partidos\/|equipos\/)/.test(v.path) && !v.path.includes('\\')).slice(0, 10));
+            setViews(raw.filter(v => typeof v.name === 'string' && typeof v.id === 'string' && typeof v.path === 'string' && /^\/(?:\?|mesa(?:\?|$)|jugadores\/|partidos\/|equipos\/)/.test(v.path) && !v.path.includes('\\')).slice(0, 10));
     }
     catch { } }); return () => { active = false; }; }, []);
     function persist(next: View[]) { try {

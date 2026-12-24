@@ -69,3 +69,10 @@ test('shared desks enforce membership, immutable authors, owner revisions, concu
   const simultaneous=await Promise.all(['A','B'].map(note=>store.reveal('reader','2544',games[24].gameId,{...reading,note})));assert.equal(simultaneous[0].note,simultaneous[1].note);
  }finally{db.close();const target=resolve(directory);assert.equal(dirname(target),resolve(tmpdir()));assert.ok(basename(target).startsWith('statlane-research-'));await rm(target,{recursive:true,force:true,maxRetries:12,retryDelay:50});}
 });
+
+test('restored Mesa keeps all markets, L30, under direction, exact dates and exclusions without backfilling the window',()=>{
+ const query=new URLSearchParams('players=2544&stat=steals&last=30&side=under&competition=playoffs&from=2025-11-03&to=2025-11-23&excluded='+games[22].gameId+'&sample='+games.slice(2,23).map(g=>g.gameId).join(',')),chosen=parseResearchSelection(query);
+ assert.equal(chosen.market,'steals');assert.equal(chosen.last,30);assert.equal(chosen.side,'under');assert.equal(chosen.competition,'playoffs');assert.deepEqual(parseResearchSelection(new URL(researchPath(chosen),'https://local.invalid').searchParams),chosen);
+ const selected={...defaultResearchSelection,players:['2544'],last:5,line:30,side:'under' as const,excluded:[games[24].gameId]};const actual=researchSummary(player,selected);assert.equal(actual.games.length,4);assert.equal(actual.games[0].gameId,games[23].gameId);assert.equal(actual.hits,actual.games.filter(g=>g.points<30).length);
+ const dated=researchSummary(player,{...chosen,market:'points',line:30});assert.ok(dated.games.every(g=>g.date>='2025-11-03'&&g.date<='2025-11-23'&&g.gameId!==games[22].gameId));assert.equal(dated.games.length,20);
+});
