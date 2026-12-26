@@ -33,3 +33,4 @@
 .minuteDelta{font-weight:650;color:var(--e-negative);font-variant-numeric:tabular-nums}.minuteDelta[data-up=true]{color:var(--e-positive)}
 @media(max-width:850px){.table .checkCell[data-cell=compare]{left:auto}}
 @media(max-width:600px){.page .filterButton{min-width:42px;padding-inline:10px}.page .filterButton>span{display:none}.page .control select{padding-right:20px}}
+.page.page .primary{color:#fff}.page.page .sideLink,.page.page .dialog a{color:var(--e-accent)}
