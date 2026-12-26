@@ -1,4 +1,5 @@
 .frame.frame{--product-top:0px;--rail-width:208px;--e-bg:var(--ui-bg);--e-panel:var(--ui-panel);--e-text:var(--ui-text);--e-muted:var(--ui-muted);--e-line:var(--ui-border);--e-accent:var(--ui-link);--e-action:var(--ui-action);--e-wash:var(--ui-soft);--e-negative:var(--ui-negative);--e-positive:var(--ui-positive);padding:0 28px 0 calc(var(--rail-width) + 28px);max-width:none;min-height:100dvh;background:var(--ui-bg);font-family:var(--ui-font,system-ui)}
+.frame.frame .navigation.navigation a>svg{display:block;flex:none}
 :global(html[data-holiday=christmas]) .frame.frame{--product-top:32px}
 .rail{position:fixed;inset:var(--product-top) auto 0 0;width:var(--rail-width);z-index:35;display:flex;flex-direction:column;padding:30px 14px 18px;border-right:1px solid var(--e-line);background:var(--ui-rail);overflow:auto;scrollbar-width:thin}
 .frame.frame .railBrand{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;padding:3px 8px 22px;font-size:21px;letter-spacing:-.8px;font-weight:800;color:var(--e-text);line-height:1.2}.railBrand>svg{width:23px;height:27px;flex:none;color:var(--e-action)}
