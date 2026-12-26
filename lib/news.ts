@@ -13,13 +13,14 @@ export function newsSource(url:string){try{const u=new URL(url),host=u.hostname.
 const words=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const otherSports=/\b(nfl|mlb|nhl|f ?1|formula ?(?:1|uno|one)|futbol|football|soccer|beisbol|baseball|hockey|tenis|tennis|rugby|cricket|nascar|moto ?gp|ufc|mma|fifa|champions league|premier league|super bowl|superbowl)\b/;
 const otherBasketball=/\b(wnba|ncaa|fiba|euroleague|euroliga|eurobasket|acb|liga endesa|nbl|g league|gleague|summer league|copa del mundo|world cup|juegos olimpicos|olympics)\b/;
+const personalLife=/\b(boda|casamiento|noviazgo|nueva pareja|ex pareja|su pareja|separacion|divorcio|vida amorosa|se casa|wedding|engagement|divorce|girlfriend|boyfriend|dating)\b/;
 const clearNbaTeam=/\b(lakers|celtics|knicks|76ers|sixers|nuggets|mavericks|timberwolves|cavaliers|clippers|grizzlies|pelicans|pistons|pacers|raptors|trail blazers|golden state warriors|san antonio spurs|miami heat|brooklyn nets|chicago bulls|oklahoma city thunder|atlanta hawks|sacramento kings|orlando magic|houston rockets|phoenix suns|utah jazz|washington wizards|charlotte hornets|milwaukee bucks)\b/;
 const basketballContext=/\b(points|assists|rebounds|triples|puntos|asistencias|rebotes|playoffs|finales|finals|draft|basketball|baloncesto|basquet|basquetbol|roster|plantilla|plantillas|rotation|rotacion|rotaciones|calendario|schedule|jornada|partidos|games|alineacion|alineaciones|equipos|disponibilidad|lesion|lesiones|injury|injuries|estadisticas|stats|cruces|temporada|season)\b/;
 /** A headline must be about the NBA, not a multi-sport roundup that mentions it. */
 export function isNbaArticle(article:Pick<NewsArticle,'title'|'url'|'playerIds'>):boolean{
  if(typeof article.title!=='string'||typeof article.url!=='string'||!newsSource(article.url))return false;
  const title=words(article.title),nbaMatch=/\b(nba|national basketball association)\b/.exec(title),nba=!!nbaMatch;
- if(otherSports.test(title))return false;
+ if(otherSports.test(title)||personalLife.test(title))return false;
  // Draft and transfer coverage can discuss where a future NBA player comes from.
  const otherLeague=otherBasketball.exec(title);
  const nbaTransition=nbaMatch&&(!otherLeague||nbaMatch.index<otherLeague.index)&&/\b(draft|ficha|fichaje|firma|contrato|traspaso|salto|rumbo|regresa|vuelve|signed|signs|joins|returns|nba bound)\b/.test(title);
