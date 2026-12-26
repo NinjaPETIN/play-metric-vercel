@@ -63,11 +63,6 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-l
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover{box-shadow:inset 0 1px #ffffff0b,0 10px 30px #00000014}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-feature{border-radius:16px}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.catalog-radar,.catalog-context) :is(h2,h3){font-family:Poppins,Arial,sans-serif;font-size:18px;line-height:1.4;letter-spacing:-.035em;text-transform:none}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-title{font-size:16px;line-height:1.65;letter-spacing:-.02em}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured .news-story-title{font-size:22px;line-height:1.5}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured{grid-template-columns:minmax(160px,.7fr) minmax(0,1.3fr)}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured.news-story-text-only{grid-template-columns:minmax(0,1fr)}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured .news-story-media{max-height:280px;align-self:center;border-radius:12px;margin:16px 0 16px 16px}
 
 @media(max-width:760px){
  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-player-card{padding:16px;gap:12px 8px;border-radius:14px}
@@ -86,9 +81,6 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-pan
  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-detail-slot .is-docked-detail>b{grid-row:3}
  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .catalog-detail-slot .catalog-detail-close{inset:0 0 auto auto;width:44px;height:44px;min-height:44px;min-width:44px}
  html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-research{padding:16px;border-radius:14px}
- html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured{grid-template-columns:minmax(0,1fr)}
- html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured .news-story-media{max-height:190px;margin:0;border-radius:10px}
- html[data-theme] body[data-design=studio] .app.editorial.statlane-next .news-panel-showcase .news-story-featured .news-story-title{font-size:19px}
 }
 @container(max-width:420px){
  .catalog-detail-slot{height:164px}

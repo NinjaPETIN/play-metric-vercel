@@ -1,3 +1,4 @@
+import {verifyVisualRegressions} from './verify-visual-regressions.mjs';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {createServer} from 'node:net';
@@ -31,5 +32,5 @@ try{
  console.log('PASS research HTTP real SQLite: bounded public summaries, metadata-only directory, strict prior history, hidden outcome, guest authorization before writes and private desk isolation');
  browser=await chromium.launch();
  const widths=process.env.EDITORIAL_WIDTHS?process.env.EDITORIAL_WIDTHS.split(',').map(Number):[1440,1024,768,390,320];
- for(const width of widths){const context=await browser.newContext({viewport:{width,height:1000},isMobile:width<=760,hasTouch:width<=760}),page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));try{await verifyEditorial({page,width,origin,output});assert.deepEqual(errors,[]);}catch(error){await page.screenshot({path:join(output,'failure-'+width+'.png'),fullPage:true}).catch(()=>{});console.log('BROWSER ERRORS',errors);console.log('SERVER',logs);throw error;}finally{await context.close();}}
+ for(const width of widths){const context=await browser.newContext({viewport:{width,height:1000},isMobile:width<=760,hasTouch:width<=760}),page=await context.newPage(),errors=[];page.on('pageerror',error=>errors.push(error.message));try{await verifyEditorial({page,width,origin,output});await verifyVisualRegressions({page,width,origin,output});assert.deepEqual(errors,[]);}catch(error){await page.screenshot({path:join(output,'failure-'+width+'.png'),fullPage:true}).catch(()=>{});console.log('BROWSER ERRORS',errors);console.log('SERVER',logs);throw error;}finally{await context.close();}}
 }finally{await browser?.close();server.kill();await once(server,'exit').catch(()=>{});const target=resolve(directory);assert.equal(dirname(target),resolve(tmpdir()));assert.ok(basename(target).startsWith('statlane-editorial-'));await rm(target,{recursive:true,force:true,maxRetries:12,retryDelay:50});}
