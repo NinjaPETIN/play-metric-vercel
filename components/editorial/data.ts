@@ -17,11 +17,11 @@ export async function researchRequest<T>(url:string,body?:unknown,signal?:AbortS
  const data=await response.json() as {error?:unknown};if(!response.ok)throw new DataReadError(response.status,typeof data.error==='string'?data.error:'No pudimos completar la consulta.');return data as T;
 }
 export function useResearchCatalog(last=5,market:import('../../lib/analytics').Market|'all'='all'){
- const [revision,setRevision]=useState(0),[result,setResult]=useState<{key:string;data:ResearchFeed|null;error:string}|null>(null),key=last+':'+market+':'+revision;
+ const [revision,setRevision]=useState(0),[result,setResult]=useState<{key:string;dataKey?:string;data:ResearchFeed|null;error:string}|null>(null),key=last+':'+market+':'+revision,sampleKey=last+':'+market;
  const reload=useCallback(()=>setRevision(n=>n+1),[]);useCompletedGameRefresh(reload);
- useEffect(()=>{let alive=true;loadCachedData<ResearchFeed>('/api/research/radar?last='+last+(market==='all'?'':'&market='+market),revision>0).then(data=>{if(alive)setResult({key,data:{...data,players:data.players.map(player=>player.catalogStats?player:{...player,catalogStats:summarizeCatalogPlayer(player,{...defaultCatalogOptions,market,last})})},error:data.dataStale?'Mostrando la última actualización disponible.':''});}).catch(error=>{if(alive)setResult(old=>({key,data:old?.data??null,error:error instanceof Error?error.message:'No pudimos cargar los jugadores.'}));});return()=>{alive=false;};},[key,last,market,revision]);
+ useEffect(()=>{let alive=true;loadCachedData<ResearchFeed>('/api/research/radar?last='+last+(market==='all'?'':'&market='+market),revision>0).then(data=>{if(alive)setResult({key,dataKey:sampleKey,data:{...data,players:data.players.map(player=>player.catalogStats?player:{...player,catalogStats:summarizeCatalogPlayer(player,{...defaultCatalogOptions,market,last})})},error:data.dataStale?'Mostrando la última actualización disponible.':''});}).catch(error=>{if(alive)setResult(old=>({key,dataKey:old?.dataKey,data:old?.data??null,error:error instanceof Error?error.message:'No pudimos cargar los jugadores.'}));});return()=>{alive=false;};},[key,last,market,revision,sampleKey]);
  useEffect(()=>{const refresh=()=>{if(document.visibilityState==='visible')setRevision(n=>n+1);};const timer=setInterval(refresh,120000);document.addEventListener('visibilitychange',refresh);return()=>{clearInterval(timer);document.removeEventListener('visibilitychange',refresh);};},[]);
- return {data:result?.data??null,error:result?.error??'',busy:result?.key!==key,reload};
+ return {data:result?.data??null,error:result?.error??'',busy:result?.key!==key,current:result?.dataKey===sampleKey,reload};
 }
 export function useResearchDirectory(enabled=true){
  const [retry,setRetry]=useState(0),[result,setResult]=useState<{data:{players:Pick<Player,'id'|'name'>[];seasons:number[]}|null;error:string}|null>(null);
