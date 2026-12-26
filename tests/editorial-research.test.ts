@@ -1,9 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createClient} from '@libsql/client';
-import {mkdtemp,rm} from 'node:fs/promises';
-import {join,resolve,dirname,basename} from 'node:path';
-import {tmpdir} from 'node:os';
 import {parseResearchSelection,researchPath,researchSample,researchSummary,researchAxis,blindCases,blindPrior,blindOutcome,defaultResearchSelection} from '../lib/editorial-research';
 import {ResearchStore,researchVersion} from '../lib/research-store';
 import {PlanError} from '../lib/account-plan';
@@ -51,7 +48,8 @@ test('only the explicit public Radar endpoint is browser-cacheable; private boar
  assert.equal(safePublicPayload('/api/research/radar',{players:[],account:{id:'secret'}}),false);
 });
 test('shared desks enforce membership, immutable authors, owner revisions, concurrent notes and isolated first blind readings',async()=>{
- const directory=await mkdtemp(join(tmpdir(),'statlane-research-')),db=createClient({url:'file:'+join(directory,'test.db')});
+ // These single-client concurrency assertions need SQLite, not a temporary file lock.
+ const db=createClient({url:'file::memory:'});
  try{
   await db.execute('create table provider_cache(key text primary key,payload text not null,expires_at text not null)');const store=new ResearchStore(db),selection={...defaultResearchSelection,players:['2544'],season:2025};
   const created=await store.create('owner','Dueño',selection),guest=await store.get(created.id,'reader');assert.equal(guest.isOwner,false);assert.equal(guest.joined,false);assert.ok(!JSON.stringify(guest).includes('owner'));
@@ -67,7 +65,7 @@ test('shared desks enforce membership, immutable authors, owner revisions, concu
   const reading={note:'Mi primera lectura',question:'Volumen de tiro',version:researchVersion(games),sample:blindPrior(player,games[24].date),at:new Date().toISOString(),outcome:blindOutcome(games[24],results[24])};
   assert.equal(await store.reading('owner','2544',games[24].gameId),null);await store.reveal('owner','2544',games[24].gameId,reading);const attempt=await store.reveal('owner','2544',games[24].gameId,{...reading,note:'Una edición después de ver el resultado',sample:[]});assert.equal(attempt.note,'Mi primera lectura');assert.deepEqual(attempt.sample,reading.sample);assert.equal(await store.reading('reader','2544',games[24].gameId),null);
   const simultaneous=await Promise.all(['A','B'].map(note=>store.reveal('reader','2544',games[24].gameId,{...reading,note})));assert.equal(simultaneous[0].note,simultaneous[1].note);
- }finally{db.close();const target=resolve(directory);assert.equal(dirname(target),resolve(tmpdir()));assert.ok(basename(target).startsWith('statlane-research-'));await rm(target,{recursive:true,force:true,maxRetries:12,retryDelay:50});}
+ }finally{db.close();}
 });
 
 test('restored Mesa keeps all markets, L30, under direction, exact dates and exclusions without backfilling the window',()=>{

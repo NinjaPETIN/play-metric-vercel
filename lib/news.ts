@@ -11,6 +11,24 @@ export type NewsFeed={articles:NewsArticle[];fetchedAt:string|null;checkedAt:str
 export const newsSources=['nba.com','espn.com','espndeportes.espn.com','cbssports.com','apnews.com','sportingnews.com','as.com','marca.com','infobae.com','eldiario.es','espn.com.ar','espn.com.mx','nbcsports.com','si.com','reuters.com'];
 export function newsSource(url:string){try{const u=new URL(url),host=u.hostname.toLowerCase().replace(/^www\./,'');if(u.protocol!=='https:'||u.username||u.password||u.port)return null;return newsSources.find(d=>host===d||host.endsWith('.'+d))?host:null;}catch{return null;}}
 const words=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const otherSports=/\b(nfl|mlb|nhl|f ?1|formula ?(?:1|uno|one)|futbol|football|soccer|beisbol|baseball|hockey|tenis|tennis|rugby|cricket|nascar|moto ?gp|ufc|mma|fifa|champions league|premier league|super bowl|superbowl)\b/;
+const otherBasketball=/\b(wnba|ncaa|fiba|euroleague|euroliga|eurobasket|acb|liga endesa|nbl|g league|gleague|summer league|copa del mundo|world cup|juegos olimpicos|olympics)\b/;
+const clearNbaTeam=/\b(lakers|celtics|knicks|76ers|sixers|nuggets|mavericks|timberwolves|cavaliers|clippers|grizzlies|pelicans|pistons|pacers|raptors|trail blazers|golden state warriors|san antonio spurs|miami heat|brooklyn nets|chicago bulls|oklahoma city thunder|atlanta hawks|sacramento kings|orlando magic|houston rockets|phoenix suns|utah jazz|washington wizards|charlotte hornets|milwaukee bucks)\b/;
+const basketballContext=/\b(points|assists|rebounds|triples|puntos|asistencias|rebotes|playoffs|finales|finals|draft|basketball|baloncesto|basquet|basquetbol|roster|plantilla|plantillas|rotation|rotacion|rotaciones|calendario|schedule|jornada|partidos|games|alineacion|alineaciones|equipos|disponibilidad|lesion|lesiones|injury|injuries|estadisticas|stats|cruces|temporada|season)\b/;
+/** A headline must be about the NBA, not a multi-sport roundup that mentions it. */
+export function isNbaArticle(article:Pick<NewsArticle,'title'|'url'|'playerIds'>):boolean{
+ if(typeof article.title!=='string'||typeof article.url!=='string'||!newsSource(article.url))return false;
+ const title=words(article.title),nbaMatch=/\b(nba|national basketball association)\b/.exec(title),nba=!!nbaMatch;
+ if(otherSports.test(title))return false;
+ // Draft and transfer coverage can discuss where a future NBA player comes from.
+ const otherLeague=otherBasketball.exec(title);
+ const nbaTransition=nbaMatch&&(!otherLeague||nbaMatch.index<otherLeague.index)&&/\b(draft|ficha|fichaje|firma|contrato|traspaso|salto|rumbo|regresa|vuelve|signed|signs|joins|returns|nba bound)\b/.test(title);
+ if(otherLeague&&!nbaTransition)return false;
+ if(nba||clearNbaTeam.test(title)||Array.isArray(article.playerIds)&&article.playerIds.length>0)return true;
+ const url=new URL(article.url),nbaSection=/(?:^|\/)nba(?:\/|[-_]|$)/i.test(url.pathname);
+ const official=url.hostname==='nba.com'||url.hostname.endsWith('.nba.com');
+ return nbaSection||official&&basketballContext.test(title);
+}
 export function distinctNewsStories(articles: NewsArticle[]) {
  const seen = new Set<string>();
  return articles.filter(article => {
@@ -35,8 +53,7 @@ export function normalizeNews(input:unknown,directory:Array<{id:string;name:stri
   const publishedAt=typeof r.publishedAt==='string'?r.publishedAt:undefined;if(publishedAt&&(!Number.isFinite(Date.parse(publishedAt))||Date.parse(publishedAt)>now+300_000||Date.parse(publishedAt)<now-7*86400_000))continue;
   const title=r.title.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim().slice(0,240);if(title.length<12)continue;
   const normalized=' '+words(title)+' ',playerIds=[...identities].filter(([name,ids])=>ids.length===1&&normalized.includes(' '+name+' ')).map(([,ids])=>ids[0]);
-  // A broad article search may match NBA in the body only. Keep basketball relevance in the displayed headline.
-  if(!playerIds.length&&!/\b(nba|basketball|baloncesto|lakers|celtics|knicks|76ers|warriors|nuggets|thunder|spurs|rockets|bucks|cavaliers|mavericks|timberwolves|hawks|nets|hornets|bulls|pistons|pacers|clippers|grizzlies|heat|pelicans|magic|suns|blazers|kings|raptors|jazz|wizards)\b/.test(normalized))continue;
+  if(!isNbaArticle({title,url:r.url,playerIds}))continue;
   const u=new URL(r.url);u.hash='';for(const key of [...u.searchParams.keys()])if(/^(utm_|fbclid|gclid)/i.test(key))u.searchParams.delete(key);
   const url=u.toString(),titleKey=words(title);if(seen.has(url)||titles.has(titleKey))continue;seen.add(url);titles.add(titleKey);
   out.push({id:url,title,url,source,indexedAt,...(newsImageUrl(r.image)?{imageUrl:newsImageUrl(r.image)}:{}),...(publishedAt?{publishedAt}:{}),language:typeof r.language==='string'?r.language.slice(0,30):'',category:newsCategory(title),playerIds});

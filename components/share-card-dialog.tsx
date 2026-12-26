@@ -132,14 +132,15 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
   const bounds = event.currentTarget.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
  }}>
-  <button type="button" className="icon sl-dialog-close" aria-label="Cerrar tarjeta para compartir" onClick={onClose}><X size={20}/></button>
+  <header className="sl-share-header"><h2 id={heading}>{title}</h2><button type="button" className="icon sl-dialog-close" aria-label="Cerrar tarjeta para compartir" onClick={onClose}><X size={20}/></button></header>
+  <div className="sl-share-body">
   <div className="sl-share-preview">
    <canvas data-palette={preferences.palette} ref={canvas} width={width} height={height} hidden aria-hidden="true"/>
    {downloadUrl?<NextImage className="share-png-preview" unoptimized src={downloadUrl} width={width} height={height} alt={triggerLabel}/>:<div className="share-preview-loading" style={{aspectRatio:`${width}/${height}`}} role="status">Preparando vista previa…</div>}
    {downloadUrl&&<p className="share-ready">Vista previa y PNG · {width} × {height} px</p>}
   </div>
   <div className="sl-share-options">
-   <h2 id={heading}>{title}</h2>{controls}
+   {controls}
    {images&&Object.entries(assets).some(([key,src])=>src&&!images[key])&&<div className="ux-export-warning" role="status">No se pudieron cargar algunas fotos o escudos. <button type="button" className="button subtle" onClick={()=>{setImages(null);setSharedFile(null);setAssetRevision(v=>v+1);}}>Reintentar imágenes</button></div>}
    <div className="sl-share-setting">
     <span>Formato · {width} × {height} px</span>
@@ -162,6 +163,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
     {url && <button type="button" className="button subtle" onClick={() => copy(url, 'Enlace copiado.')}><Link size={17}/> Copiar enlace</button>}
    </div>
    <p className="sl-share-message" role="status">{message}</p>
+  </div>
   </div>
  </dialog>;
 }

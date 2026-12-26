@@ -99,4 +99,8 @@
 .yAxis{bottom:48px}@media(max-width:760px){.yAxis{bottom:46px}}
 
 /* A selected player is still readable when removing the last selection is disabled. */
+.shell :is(button,input,select,textarea):focus-visible{outline:2px solid var(--e-accent);outline-offset:-2px}
+.searchDialog>.dialogHead,.sheet>.dialogHead{position:sticky;top:0;z-index:4;background:var(--e-panel);padding-block:6px}
+:global(html[data-theme=dark]) .shell input[type=date]{color-scheme:dark}
+:global(html[data-theme=light]) .shell input[type=date]{color-scheme:light}
 .selectedPlayers button:disabled{opacity:1;color:var(--e-text);cursor:default}

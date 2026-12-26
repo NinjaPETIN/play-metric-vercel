@@ -36,7 +36,11 @@ export async function verifyVisualRegressions({page,width,origin,output}){
  let failed=false,expanded=false;
  const at=new Date().toISOString(),imageUrl='https://a.espncdn.com/visual-regression-large.png';
  await page.route(imageUrl,route=>failed?route.fulfill({status:404,body:''}):route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="6000" height="4000"><rect width="6000" height="4000" fill="#315a46"/><circle cx="3000" cy="2000" r="1200" fill="#61d7b4"/></svg>'}));
- await page.route('**/api/news',route=>route.fulfill({json:{status:'ready',provider:'GDELT',fetchedAt:at,checkedAt:at,lastAttempt:'ready',articles:Array.from({length:6},(_,i)=>({id:'visual-'+i,title:'NBA: '+['El calendario de la jornada y los próximos partidos','Una nueva rotación para el cierre del encuentro','Actualización de disponibilidad para la próxima jornada','La previa de los próximos cruces de la liga','Los equipos preparan sus alineaciones','Las estadísticas de la semana'][i],url:'https://www.nba.com/news/visual-'+i,source:'nba.com',language:'es',category:i===2?'availability':'general',indexedAt:at,playerIds:[],...(i%3!==1?{imageUrl:imageUrl+(expanded?'?second=1':'')}:{} )}))}}));
+ const articles=()=>[
+  ...Array.from({length:6},(_,i)=>({id:'visual-'+i,title:'NBA: '+['El calendario de la jornada y los próximos partidos','Una nueva rotación para el cierre del encuentro','Actualización de disponibilidad para la próxima jornada','La previa de los próximos cruces de la liga','Los equipos preparan sus alineaciones','Las estadísticas de la semana'][i],url:'https://www.nba.com/news/visual-'+i,source:'nba.com',language:'es',category:i===2?'availability':'general',indexedAt:at,playerIds:[],...(i%3!==1?{imageUrl:imageUrl+(expanded?'?second=1':'')}:{} )})),
+  ...['Mundial, F1, NBA y NFL: el resumen deportivo','WNBA: las novedades del calendario','Euroliga: la jornada de baloncesto'].map((title,i)=>({id:'off-topic-'+i,title,url:'https://www.infobae.com/deportes/off-topic-'+i,source:'infobae.com',language:'es',category:'general',indexedAt:at,playerIds:[]})),
+ ];
+ await page.route('**/api/news',route=>route.fulfill({json:{status:'ready',provider:'GDELT',fetchedAt:at,checkedAt:at,lastAttempt:'ready',articles:articles()}}));
  await page.goto(origin+'/radar');
  const news=page.getByRole('region',{name:'Noticias y contexto',exact:true});await news.locator('.news-story').first().waitFor();
  for(const theme of ['dark','light']){
@@ -48,7 +52,9 @@ export async function verifyVisualRegressions({page,width,origin,output}){
   await news.screenshot({path:join(output,'fixed-news-'+theme+'-'+width+'.png')});
  }
  await news.getByRole('button',{name:'Ver más noticias',exact:false}).click();assert.equal(await news.locator('.news-story').count(),6);
+ assert.doesNotMatch(await news.innerText(),/Mundial|NFL|WNBA|Euroliga/,'Mixed-sport and non-NBA stories never appear, even if an old response contains them');
  await news.getByRole('button',{name:'Lesiones',exact:true}).click();assert.equal(await news.locator('.news-story').count(),1);
+ assert.equal(await news.locator('.news-story').evaluate(e=>e.getBoundingClientRect().width>=e.parentElement.clientWidth-2),true,'A single NBA story fills the available news row');
  await news.getByRole('button',{name:'Todas',exact:true}).click();assert.equal(await news.locator('.news-story').count(),3);
  failed=true;expanded=true;await page.route(imageUrl+'?second=1',route=>route.fulfill({status:404,body:''}));
  await news.getByRole('button',{name:'Actualizar noticias',exact:true}).click();await news.locator('[data-image-state=failed]').first().waitFor();

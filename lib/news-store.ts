@@ -1,13 +1,13 @@
 import {database} from './database-env';
 import directory from './player-directory.json';
-import {normalizeNews,newsFeedStatus,type NewsFeed,type NewsProvider} from './news';
+import {normalizeNews,newsFeedStatus,isNbaArticle,type NewsFeed,type NewsProvider} from './news';
 import {requestCurrents,requestGdelt,NewsProviderError} from './news-providers';
 const key='pm:news:v1',interval=15*60_000;
 type Saved=Omit<NewsFeed,'status'>&{configuredProvider?:NewsProvider;nextRefreshAt?:string;failures?:number;lastError?:string};
 const desired=():NewsProvider=>process.env.CURRENTS_API_KEY?'Currents':'GDELT';
 const empty=():Saved=>({articles:[],fetchedAt:null,checkedAt:null,lastAttempt:null,provider:'GDELT',configuredProvider:'GDELT'});
 async function save(saved:Saved){
- const articles=saved.articles.filter(a=>Date.parse(a.publishedAt??a.indexedAt)>Date.now()-7*86400_000);
+ const articles=saved.articles.filter(a=>isNbaArticle(a)&&Date.parse(a.publishedAt??a.indexedAt)>Date.now()-7*86400_000);
  await database.prepare("insert into provider_cache(key,payload,expires_at) values(?,?,?) on conflict(key) do update set payload=excluded.payload,expires_at=excluded.expires_at where json_extract(provider_cache.payload,'$.checkedAt') is null or json_extract(provider_cache.payload,'$.checkedAt')<=json_extract(excluded.payload,'$.checkedAt')").bind(key,JSON.stringify({...saved,articles}),new Date(Date.now()+7*86400_000).toISOString()).run();
 }
 async function read():Promise<Saved>{const row=await database.prepare('select payload from provider_cache where key=?').bind(key).first<{payload:string}>();if(!row)return empty();try{const d=JSON.parse(row.payload);return Array.isArray(d.articles)?{...empty(),...d,configuredProvider:d.configuredProvider??d.provider??'GDELT'}:empty();}catch{return empty();}}
@@ -40,7 +40,7 @@ export async function readNews():Promise<NewsFeed>{
    await database.prepare("update provider_cache set expires_at=? where key=? and (select json_extract(payload,'$.checkedAt') from provider_cache where key=?)=?").bind(saved.nextRefreshAt??new Date(at+interval).toISOString(),lease,key,saved.checkedAt).run();
   }
  }
- const articles=saved.articles.filter(a=>Date.parse(a.publishedAt??a.indexedAt)>Date.now()-7*86400_000);
+ const articles=saved.articles.filter(a=>isNbaArticle(a)&&Date.parse(a.publishedAt??a.indexedAt)>Date.now()-7*86400_000);
  if(articles.length!==saved.articles.length)await save({...saved,articles});
  return {articles,fetchedAt:saved.fetchedAt,checkedAt:saved.checkedAt,lastAttempt:saved.lastAttempt,provider:saved.provider,status:articles.length?newsFeedStatus(saved):'unavailable'};
 }
