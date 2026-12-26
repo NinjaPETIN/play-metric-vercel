@@ -40,7 +40,7 @@ export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlay
  const [liveStarted,setLiveStarted]=useState(()=>!!initialFeed?.data&&initialFeed.data.game.nbaId===match.id&&['live','final'].includes(initialFeed.data.game.state));
  const [section,setSection]=useState<'summary'|'stats'|'plays'|'preview'|'following'>('summary');
  useEffect(()=>{const query=new URLSearchParams(window.location.search),requested=query.get('liveSection');const timer=setTimeout(()=>{if(query.has('courtPlay'))setSection('summary');if(requested==='plays'||requested==='stats'||requested==='following'||requested==='preview')setSection(requested);const player=query.get('player'),quarter=Number(query.get('period'));if(player&&/^\d{1,12}$/.test(player)){setSelectedPlayer(player);setSection('stats');if(Number.isInteger(quarter)&&quarter>=1&&quarter<=20)setPeriod(quarter);}},0);return()=>clearTimeout(timer);},[]);
- 
+
  const [feed,setFeed]=useState<BoxFeed|null>(initialFeed),[failed,setFailed]=useState(false),[now,setNow]=useState(()=>Date.now());
  useEffect(()=>{
   let active=true,busy=false;let controller:AbortController|undefined;
@@ -70,7 +70,7 @@ export default function LiveBoxscore({match,initialFeed=null,onHistorical,onPlay
   {navigation}
   {tracker}
   {person&&selectedTeam&&<MatchPlayerSheet key={person.id} competition={match.competition} data={data} person={person} initialPeriod={period!==null&&period<=matchPeriodCount(data)?period:null} onPlay={id=>{closePlayer();setFocusedPlay(id);setSection('plays');}} team={selectedTeam.code} status={person.didNotPlay&&game.state==='final'?'No participó':courtKnown(selectedTeam,game.state,stale)?person.onCourt?'En cancha':'Banco':unavailableCourt} profileId={nbaPlayerId(person.name,identities)} followKey={livePlayerKey(person,identities)} onClose={closePlayer} onCompare={onCompare&&((id)=>{closePlayer();onCompare(id);})}/>}
-  
+
   <MatchPlayerAlerts key={game.id} data={data} fresh={!stale}/>
   {(game.state==='final'||section==='summary'||section==='following')&&<div className="match-utility-row">{(section==='summary'||section==='following')&&<details key={section} className="live-following-disclosure" open={section==='following'||undefined}><summary>Mis jugadores en vivo</summary><LiveFollowing embedded games={[data]} fresh={!stale} competition={match.competition} identities={identities} onOpen={id=>{setPeriod(null);setSelectedPlayer(id);}}/></details>}{game.state==='final'&&<ShareMatchResult data={data}/>}</div>}
   {section==='following'?null:section==='plays'?<LivePlays data={data} focusedPlay={focusedPlay} onPlayer={(id,quarter)=>{setPeriod(quarter);setSelectedPlayer(id);}}/>:<div className={'live-game-layout '+(section==='summary'?'is-overview':'is-boxscore')}>
@@ -134,7 +134,7 @@ function LiveRecent({data,onFull,onPlayer,fresh}:{data:BoxData;onFull:()=>void;o
 }
 function EventMark({play}:{play:NonNullable<BoxData['context']>['plays'][number]}){
  const shot=courtShot(play);
- if(shot&&!shot.made)return <span className="recent-event-mark is-miss" title="Tiro fallado" aria-label="Tiro fallado"><CircleX size={18}/></span>;
+ if(shot&&!shot.made)return <span className="recent-event-mark is-miss" role="img" title="Tiro fallado" aria-label="Tiro fallado"><CircleX size={18}/></span>;
  if(shot?.made)return <b className="recent-event-mark is-score" aria-label={shot.value+' puntos anotados'}>+{shot.value}</b>;
  if(play.pointsAdded)return <b className="recent-event-mark is-score" aria-label={play.pointsAdded+' puntos anotados'}>+{play.pointsAdded}</b>;
  if(/\bfoul\b/i.test(play.text))return <span className="recent-event-mark is-foul" title="Falta"><Flag size={20}/></span>;

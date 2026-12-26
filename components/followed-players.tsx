@@ -12,7 +12,7 @@ import LiveFollowing from './live-following';
 export default function FollowedPlayers({catalog}:{catalog:Player[]}){
  const {watch}=useWatchlist(),[expanded,setExpanded]=useState(false);
  if(!watch.players.length)return null;
- return <details className="card sl-inline-following" onToggle={e=>setExpanded(e.currentTarget.open)}><summary>Tus jugadores <span>{watch.players.length}</span></summary>{expanded&&<FollowedContent catalog={catalog}/>}</details>;
+ return <details className="card sl-inline-following section-surface" data-section-design="following" onToggle={e=>setExpanded(e.currentTarget.open)}><summary>Tus jugadores <span>{watch.players.length}</span></summary>{expanded&&<FollowedContent catalog={catalog}/>}</details>;
 }
 function FollowedContent({catalog}:{catalog:Player[]}){
  const {watch,error}=useWatchlist(),live=useLiveScores(),[boxes,setBoxes]=useState<Record<string,BoxFeed>>({}),[calendar,setCalendar]=useState<Calendar|null>(null),[gameFilter,setGameFilter]=useState('all');
