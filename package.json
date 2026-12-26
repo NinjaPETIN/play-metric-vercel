@@ -20,7 +20,8 @@
     "check:browser": "node --import tsx scripts/verify-browser.mjs",
     "check:editorial": "node --import tsx scripts/check-editorial.mjs",
     "check:auth": "node scripts/verify-auth.mjs",
-    "check:account": "node --import tsx scripts/check-account.mjs"
+    "check:account": "node --import tsx scripts/check-account.mjs",
+    "check:product": "node --import tsx scripts/check-product.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",

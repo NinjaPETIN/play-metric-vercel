@@ -1,0 +1,60 @@
+/* Product foundation. Existing data, permissions and workflows use one visual contract. */
+html[data-theme=dark]{--ui-bg:#0b1017;--ui-panel:#121a25;--ui-soft:#1a2635;--ui-rail:#101720;--ui-text:#edf2f8;--ui-muted:#a3b0c2;--ui-border:#2a3748;--ui-action:#3264e7;--ui-link:#a7c2ff;--ui-positive:#63d6b4;--ui-negative:#f0a3b1;--ui-shadow:0 12px 35px #0002;color-scheme:dark}
+html[data-theme=light]{--ui-bg:#f5f7fa;--ui-panel:#fff;--ui-soft:#edf2f8;--ui-rail:#fff;--ui-text:#17253b;--ui-muted:#56667c;--ui-border:#d7e0eb;--ui-action:#285bdb;--ui-link:#2453c5;--ui-positive:#087b5b;--ui-negative:#af3c53;--ui-shadow:0 8px 26px #13264006;color-scheme:light}
+html[data-theme] body[data-generation=next]{--bg:var(--ui-bg);--panel:var(--ui-panel);--soft:var(--ui-soft);--border:var(--ui-border);--text:var(--ui-text);--muted:var(--ui-muted);--text-secondary:var(--ui-muted);--brand:var(--ui-action);--brand-action:var(--ui-action);--brand-link:var(--ui-link);--action-ink:#fff;--green:var(--ui-positive);--red:var(--ui-negative);--chart-hit:var(--ui-positive);--chart-miss:var(--ui-negative);--ink:var(--ui-text);--surface-raised:var(--ui-soft);--surface-shadow:var(--ui-shadow);--workspace-bg:var(--ui-bg);--workspace-panel:var(--ui-panel);--workspace-soft:var(--ui-soft);--workspace-border:var(--ui-border);--workspace-text:var(--ui-text);--workspace-muted:var(--ui-muted);--workspace-brand-action:var(--ui-action);--workspace-brand-link:var(--ui-link);--workspace-green:var(--ui-positive);--workspace-red:var(--ui-negative);background:var(--ui-bg);color:var(--ui-text);font-family:Arial,Helvetica,sans-serif}
+html[data-theme] body[data-generation=next] :is([data-social-workspace],.account-studio,.pricing-studio,.app.statlane-next){--bg:var(--ui-bg);--panel:var(--ui-panel);--soft:var(--ui-soft);--border:var(--ui-border);--text:var(--ui-text);--muted:var(--ui-muted);--brand-action:var(--ui-action);--brand-link:var(--ui-link);--green:var(--ui-positive);--red:var(--ui-negative);color:var(--ui-text);background:var(--ui-bg);font-family:Arial,Helvetica,sans-serif}
+html[data-theme] body[data-generation=next] :where(button,input,select,textarea){font-family:Arial,Helvetica,sans-serif}
+html[data-theme] body[data-generation=next] :where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--ui-link);outline-offset:3px}
+html[data-theme] body[data-generation=next] .holiday-ribbon{background:var(--ui-rail);border-bottom:1px solid var(--ui-border);color:var(--ui-text);box-shadow:none}
+/* Account and administration */
+html[data-theme] body[data-generation=next] .billing-page.account-studio{grid-template-columns:208px minmax(0,1fr)}
+html[data-theme] body[data-generation=next] .account-studio .account-sidebar{padding:30px 18px 20px;background:var(--ui-rail);border-right:1px solid var(--ui-border)}
+html[data-theme] body[data-generation=next] .account-studio .account-logo{font-size:21px;letter-spacing:-.7px}
+html[data-theme] body[data-generation=next] .account-studio .account-content{width:100%;max-width:1640px;padding:34px clamp(24px,3vw,50px) 26px;margin:0 auto}
+html[data-theme] body[data-generation=next] .account-studio .account-page-heading{padding-bottom:25px;margin-bottom:25px;border-bottom:1px solid var(--ui-border)}
+html[data-theme] body[data-generation=next] .account-studio .account-page-heading h1{font-size:30px;letter-spacing:-1px}
+html[data-theme] body[data-generation=next] .account-studio :is(.account-plan-card,.account-data-card,.admin-kpi,.admin-panel,.admin-skeleton-panel){border-radius:12px;box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .account-studio .admin-kpi{position:relative;border-top:2px solid var(--ui-action);padding:21px}
+html[data-theme] body[data-generation=next] .account-studio .admin-kpi>strong{font-size:36px;letter-spacing:-1.2px}
+html[data-theme] body[data-generation=next] .account-studio .account-sidebar nav a{min-height:43px;border-radius:8px;font-size:12px}
+/* Plans share the same card and type hierarchy as the product. */
+html[data-theme] body[data-generation=next] .pricing-studio{max-width:1360px;padding:24px clamp(20px,4vw,60px) 60px;margin:auto}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-hero{padding:38px 0 30px;text-align:left;border-bottom:1px solid var(--ui-border);margin-bottom:26px}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-hero h1{font-size:clamp(35px,4.1vw,62px);line-height:1.08;letter-spacing:-.045em;font-style:normal;max-width:800px}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-hero h1 em{font-style:normal;color:var(--ui-link)}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier{padding:27px;border-radius:14px;background:var(--ui-panel);border:1px solid var(--ui-border);box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .pricing-studio .tier-elite{border-color:var(--ui-link);background:var(--ui-panel)}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier h2{font-size:21px;letter-spacing:-.6px;line-height:1.35}
+html[data-theme] body[data-generation=next] .pricing-studio :is(.pricing-quick-nav,.pricing-comparison,.pricing-faq){border-radius:11px}
+/* Calendar, live matches, team pages and the full statistical catalogue. */
+html[data-theme] body[data-generation=next] .app.statlane-next{max-width:none;margin:0;font-family:Arial,Helvetica,sans-serif;--bosque-rail:var(--ui-rail);--bosque-live:var(--ui-soft);--bosque-live-text:var(--ui-text)}
+html[data-theme] body[data-generation=next] .app.statlane-next :is(h1,h2,h3,h4){font-family:Arial,Helvetica,sans-serif;text-transform:none;letter-spacing:-.025em}
+html[data-theme] body[data-generation=next] .app.statlane-next .topbar{background:var(--ui-rail);border-bottom:1px solid var(--ui-border);min-height:70px;box-shadow:none}
+html[data-theme] body[data-generation=next] .app.statlane-next .sidebar{background:var(--ui-rail);border-right:1px solid var(--ui-border);box-shadow:none}
+html[data-theme] body[data-generation=next] .app.statlane-next :is(.card,.calendar-game,.match-court-center,.profile-section,.prematch-panel,.match-boxscore){border-color:var(--ui-border);border-radius:12px;background:var(--ui-panel);box-shadow:none}
+html[data-theme] body[data-generation=next] .app.statlane-next :is(.button,.segmented,select,input[type=search]){border-radius:8px}
+html[data-theme] body[data-generation=next] .app.statlane-next :is(.calendar-heading h1,.page-heading h1){font-size:30px;line-height:1.2;letter-spacing:-1px}
+html[data-theme] body[data-generation=next] .app.statlane-next :is(.history,.boxscore-table){font-variant-numeric:tabular-nums}
+/* Community and social profiles */
+html[data-theme] body[data-generation=next] [data-social-workspace]{width:100%;max-width:1480px;grid-template-columns:208px minmax(0,820px) minmax(230px,1fr);margin:auto}
+html[data-theme] body[data-generation=next] [data-social-workspace] :is(h1,h2,h3){font-family:Arial,Helvetica,sans-serif;letter-spacing:-.03em;text-transform:none}
+@media(max-width:1100px){html[data-theme] body[data-generation=next] [data-social-workspace]{grid-template-columns:76px minmax(0,1fr) 250px}}
+@media(max-width:960px){html[data-theme] body[data-generation=next] [data-social-workspace]{grid-template-columns:76px minmax(0,1fr)}}
+@media(max-width:760px){html[data-theme] body[data-generation=next] .billing-page.account-studio{display:block}html[data-theme] body[data-generation=next] .account-studio .account-sidebar{padding:17px 16px;border-right:0;border-bottom:1px solid var(--ui-border)}html[data-theme] body[data-generation=next] .account-studio .account-content{padding:24px 16px}html[data-theme] body[data-generation=next] .account-studio .account-page-heading h1{font-size:26px}html[data-theme] body[data-generation=next] .account-studio .admin-kpi{padding:16px}html[data-theme] body[data-generation=next] .account-studio .admin-kpi>strong{font-size:29px}html[data-theme] body[data-generation=next] .pricing-studio{padding:18px 16px 40px}html[data-theme] body[data-generation=next] .pricing-studio .pricing-hero{padding:28px 0 24px}html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier{padding:24px 20px}html[data-theme] body[data-generation=next] [data-social-workspace]{display:block;max-width:none}html[data-theme] body[data-generation=next] .app.statlane-next :is(.calendar-heading h1,.page-heading h1){font-size:26px}}
+@media(prefers-reduced-motion:no-preference){html[data-theme] body[data-generation=next] :where(button,a){transition:background-color 140ms ease,border-color 140ms ease,color 140ms ease}html[data-theme] body[data-generation=next] :where(dialog[open]){animation:product-dialog-enter 160ms ease-out}@keyframes product-dialog-enter{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}}
+@media(min-width:701px) and (max-width:1100px){html[data-theme] body[data-generation=next] [data-social-workspace]{display:grid;grid-template-columns:76px minmax(0,1fr)}}
+@media(max-width:700px){html[data-theme] body[data-generation=next] [data-social-workspace]{display:block}}
+@media(max-width:850px){html[data-theme] body[data-generation=next] .billing-page.account-studio{display:block}html[data-theme] body[data-generation=next] .account-studio .account-sidebar{border-right:0}}
+/* Legal and privacy controls always occupy full rows, including narrow screens. */
+html[data-theme] body[data-generation=next] .pricing-studio>footer{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;text-align:left;padding:26px 0;margin-top:30px;line-height:1.8;font-size:11px}
+html[data-theme] body[data-generation=next] .pricing-studio>footer>*{width:100%;min-width:0;max-width:100%;margin:0}
+html[data-theme] body[data-generation=next] .pricing-studio>footer .legal-links{display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px}
+html[data-theme] body[data-generation=next] .pricing-studio>footer .legal-links a{min-height:40px;display:inline-flex;align-items:center}
+/* Utility pages use the product typography and never divide privacy controls into a narrow column. */
+html[data-theme] body[data-generation=next] .legal-page{font-family:Arial,Helvetica,sans-serif;color:var(--ui-text)}
+html[data-theme] body[data-generation=next] .legal-page :is(h1,h2,h3){font-family:Arial,Helvetica,sans-serif;text-transform:none;letter-spacing:-.025em;line-height:1.3}
+html[data-theme] body[data-generation=next] .legal-page h1{font-size:32px}html[data-theme] body[data-generation=next] .legal-page h2{font-size:22px}
+html[data-theme] body[data-generation=next] .legal-footer{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:18px;width:100%;min-width:0;text-align:left}
+html[data-theme] body[data-generation=next] .legal-footer>*{width:100%;min-width:0;max-width:100%;margin:0}
+html[data-theme] body[data-generation=next] .legal-footer .legal-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px}
+@media(max-width:760px){html[data-theme] body[data-generation=next] .legal-page h1{font-size:28px}html[data-theme] body[data-generation=next] .legal-page h2{font-size:21px}}

@@ -34,3 +34,8 @@
 @media(max-width:850px){.table .checkCell[data-cell=compare]{left:auto}}
 @media(max-width:600px){.page .filterButton{min-width:42px;padding-inline:10px}.page .filterButton>span{display:none}.page .control select{padding-right:20px}}
 .page.page .primary{color:#fff}.page.page .sideLink,.page.page .dialog a{color:var(--e-accent)}
+/* Research controls share the product density and sortable-column model. */
+.page .density{width:42px;min-width:42px;padding:9px;background:var(--e-bg)}.page .density[aria-pressed=true]{border-color:var(--e-accent);color:var(--e-accent);background:var(--e-wash)}.page .sortHeader{display:inline-flex;align-items:center;gap:6px;min-height:25px;border:0;padding:0;background:none;color:inherit;font:inherit;white-space:nowrap}.page th[aria-sort]:not([aria-sort=none]){color:var(--e-accent)}.sortHeader svg{opacity:.65}.page.page .heading h1{font-size:29px}.page .heading{margin-bottom:18px}.page .marketBar{margin-bottom:16px}.page .board{box-shadow:var(--ui-shadow)}
+@media(min-width:851px){.board[data-compact=true] .table tbody :is(th,td){padding-block:7px}.board[data-compact=true] .checkChoice{min-height:47px}.board[data-compact=true] :global(.catalog-table-photo){width:29px;min-width:29px;height:34px}.board[data-compact=true] .spark{height:26px}.board[data-compact=true] .playerLink{min-height:36px}}
+@media(min-width:1201px) and (max-width:1380px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(max-width:850px){.page .density{display:none}}
