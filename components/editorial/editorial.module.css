@@ -1,5 +1,5 @@
 
-.shell{--e-bg:#0c121c;--e-panel:#141e2d;--e-text:#edf2fa;--e-muted:#a3b2c8;--e-line:#2c3a4e;--e-accent:#9cb5ff;--e-action:#315eea;--e-wash:#1b293d;--e-negative:#f0a0a6;--e-positive:#61d7b4;--bg:var(--e-bg);--panel:var(--e-panel);--text:var(--e-text);--muted:var(--e-muted);--border:var(--e-line);--soft:var(--e-wash);--green:var(--e-positive);--red:var(--e-negative);background:var(--e-bg);color:var(--e-text);font:400 14px/1.55 var(--ui-font,system-ui);min-height:100dvh;padding:0 clamp(20px,3vw,56px);isolation:isolate;overflow-wrap:break-word}
+.shell{--e-bg:var(--ui-bg);--e-panel:var(--ui-panel);--e-text:var(--ui-text);--e-muted:var(--ui-muted);--e-line:var(--ui-border);--e-accent:var(--ui-link);--e-action:var(--ui-action);--e-wash:var(--ui-soft);--e-negative:var(--ui-negative);--e-positive:var(--ui-positive);--bg:var(--e-bg);--panel:var(--e-panel);--text:var(--e-text);--muted:var(--e-muted);--border:var(--e-line);--soft:var(--e-wash);--green:var(--e-positive);--red:var(--e-negative);background:var(--e-bg);color:var(--e-text);font:400 14px/1.55 var(--ui-font,system-ui);min-height:100dvh;padding:0 clamp(20px,3vw,56px);isolation:isolate;overflow-wrap:break-word}
 :global(html[data-theme=light]) .shell{--e-bg:#f3f6fb;--e-panel:#fff;--e-text:#18253b;--e-muted:#52647c;--e-line:#d4deeb;--e-accent:#2452c8;--e-action:#2757d7;--e-wash:#edf2f9;--e-negative:#ac3d4b;--e-positive:#087b5b;color-scheme:light}
 .shell *{box-sizing:border-box}.shell :is(button,input,textarea,select){font:inherit}.shell :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--e-accent);outline-offset:4px}.shell button{cursor:pointer;color:inherit}.shell button:disabled{cursor:default;opacity:.5}.shell a{color:inherit;text-decoration:none}.shell :is(h1,h2,h3,p,figure){margin:0}
 .shell :is(input,select,textarea){color:var(--e-text);background:var(--e-panel);border:1px solid var(--e-line);border-radius:9px;min-height:44px;padding:10px 12px;max-width:100%;min-width:0;font:inherit}.shell textarea{resize:vertical;line-height:1.6}.shell :is(ul,ol){padding:0;list-style:none}.shell small{line-height:1.45}.shell img{max-width:100%}
@@ -106,3 +106,44 @@
 .selectedPlayers button:disabled{opacity:1;color:var(--e-text);cursor:default}
 
 @media(min-width:761px){.deskTop{padding-block:12px}}
+
+/* Shared research language: readable controls, stable data, deliberate motion. */
+.shell.shell{font-family:var(--ui-font,system-ui);font-weight:400}
+.shell :is(h1,h2,h3){font-family:var(--ui-font,system-ui);font-weight:600}
+.shell .primary{border-radius:10px;box-shadow:0 3px 10px #315be61a;font-size:12px;font-weight:600;min-height:44px}
+.shell .secondary,.shell .textButton{border-radius:10px;font-size:12px}
+.shell .iconButton{border:1px solid var(--e-line);border-radius:10px;background:var(--e-panel)}
+.shell .deskTop{padding-block:16px;gap:10px}
+.shell .deskTop>strong{font:500 10px/1.5 var(--ui-font,system-ui);letter-spacing:.09em;color:var(--e-muted)}
+.shell .evidence{padding:20px}
+.shell .evidence>h2{font:600 12px/1.5 var(--ui-font,system-ui);letter-spacing:-.025em;margin-bottom:15px}
+.shell .evidence h3{font-size:16px;letter-spacing:-.035em}
+.shell .evidence :global(.player-shot-court){border:0;box-shadow:none;background:transparent}
+.shell .searchDialog{border-radius:17px;padding:23px;background:var(--e-panel);border-color:var(--e-line);box-shadow:0 30px 100px #02071655}
+.shell .searchDialog h2{font-size:20px;letter-spacing:-.04em;font-weight:600}
+.shell .searchDialog input{border-radius:10px;background:var(--e-bg);font-size:14px}
+.shell .dialogHead{margin-bottom:20px}
+.shell .addPlayers>button{border-radius:10px;margin-block:3px;border-bottom:0;min-height:64px}
+.shell .addPlayers>button:hover{background:var(--e-wash)}
+.shell .filterForm{gap:17px}
+.shell .filterForm label{font-size:11px;color:var(--e-muted)}
+.shell .filterForm :is(input,select){border-radius:10px;background:var(--e-bg)}
+.shell .gameDetail{background:var(--e-bg);border:1px solid var(--e-line);border-radius:10px;padding:12px 14px;gap:10px;font-size:11px;min-width:0}
+.shell .gameDetail b{color:var(--e-text);font-size:13px;font-weight:600}
+.shell .bar{border-radius:5px 5px 1px 1px;box-shadow:inset 0 1px #ffffff30}
+.shell .barValue{font:600 11px/1.2 var(--ui-font,system-ui);letter-spacing:-.02em}
+.shell .plotBars button{isolation:isolate}
+.shell .plotBars button[data-active=true]::before{content:'';position:absolute;inset:-10px -3px -3px;background:color-mix(in srgb,var(--e-accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--e-accent) 18%,transparent);border-radius:7px;z-index:-1;pointer-events:none}
+.shell .plotBars button[data-active=true] .bar{outline:2px solid var(--e-accent);outline-offset:3px}
+.shell .threshold{opacity:.85}
+.shell .threshold>span{border-radius:5px;font:600 10px/1.4 var(--ui-font,system-ui)}
+.shell .minuteTrack{padding-top:16px;margin-top:18px;border-top:1px solid var(--e-line)}
+.shell .minuteTrack>strong{font-size:9px;letter-spacing:.1em;font-weight:500}
+.shell .minuteTrack button>i{border-radius:4px 4px 1px 1px;background:var(--e-wash)}
+.shell .minuteTrack button[data-active=true]>i{background:var(--e-accent)}
+.shell .restoredTools{border-radius:13px}
+.shell .mobileEvidence>button{border-radius:10px;background:var(--e-bg);font-size:12px}
+.shell .joinBanner{border-radius:10px;font-size:12px;line-height:1.6}
+@media(max-width:760px){.shell .evidence{padding:15px}.shell .deskTop{padding-block:13px}.shell .searchDialog{padding:18px;border-radius:16px}.shell .searchDialog input{font-size:16px}.shell .gameDetail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:10px}.shell .barValue{font-size:10px}.shell .plotBars button[data-active=true]::before{inset:-8px -2px -2px;border-radius:5px}}
+@media(prefers-reduced-motion:no-preference){.shell .bar{animation:research-bar-enter 420ms var(--ui-ease);transform-origin:50% 100%}.shell .plotBars button .bar{transition:filter 160ms ease,outline-color 160ms ease}.shell .plotBars button:hover .bar{filter:brightness(1.12)}@keyframes research-bar-enter{from{transform:scaleY(.75);opacity:.6}to{transform:scaleY(1);opacity:1}}}
+@media(max-width:760px){.shell .deskTop{padding-block:10px}.shell .deskTop>strong{display:none}.shell .deskTop>div{margin-left:auto}}

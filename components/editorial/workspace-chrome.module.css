@@ -24,3 +24,27 @@
 .tickerExpand{flex:none;display:flex;align-items:center;gap:5px;min-height:38px;border:1px solid var(--e-line);border-radius:8px;padding:8px 10px;background:var(--e-panel);color:var(--e-accent);font-size:11px}.tickerExpand[aria-expanded=true]>svg{transform:rotate(180deg)}
 
 @media(min-width:761px){.frame .masthead.masthead{min-height:66px}.frame .scoreTicker.scoreTicker{min-height:54px;padding-block:7px}.frame .scoreTicker a{min-height:38px;padding-block:7px}}
+
+/* A consistent product frame; decoration stays outside the reading area. */
+.frame.frame{background:radial-gradient(ellipse at 78% 0%,color-mix(in srgb,var(--e-action) 6%,transparent),transparent 42%),var(--e-bg)}
+.frame .rail{background:linear-gradient(180deg,var(--ui-rail),color-mix(in srgb,var(--ui-rail) 96%,var(--e-action)));border-right-color:var(--e-line)}
+.frame .railBrand{letter-spacing:-1px;font-weight:750}
+.frame .railLabel{letter-spacing:.13em;font-size:8px;opacity:.8}
+.frame .navigation a{min-height:44px;font-size:12px;font-weight:500;color:var(--e-muted);border:1px solid transparent;border-radius:10px;position:relative}
+.frame .navigation a:hover{color:var(--e-text);background:var(--e-wash)}
+.frame .navigation a[aria-current=page]{background:linear-gradient(100deg,color-mix(in srgb,var(--e-action) 18%,var(--ui-rail)),color-mix(in srgb,var(--e-action) 7%,var(--ui-rail)));color:var(--e-accent);border-color:color-mix(in srgb,var(--e-action) 22%,var(--e-line))}
+.frame .navigation a[aria-current=page]::before{content:'';position:absolute;left:-1px;top:13px;bottom:13px;width:3px;border-radius:3px;background:var(--e-action)}
+.frame .navigation a[aria-current=page]>svg{color:var(--e-accent)}
+.frame .navDivider{font-size:8px;letter-spacing:.14em;margin-top:15px;padding-top:18px}
+.frame .workspaceTitle>strong{font-size:12px;font-weight:600;letter-spacing:-.025em}
+.frame .workspaceTitle>span{font-size:8px;letter-spacing:.12em}
+.frame .scoreTicker{border-bottom-color:var(--e-line)}
+.frame .scoreTicker a{border-color:transparent;background:var(--e-panel);border-radius:9px;box-shadow:0 1px 4px #00000008}
+.frame .scoreTicker a:hover{border-color:var(--e-line);background:var(--e-wash)}
+.frame .scoreTicker strong{font-size:14px;font-weight:650;letter-spacing:-.04em}
+.frame .tickerExpand{border-color:transparent;background:var(--e-panel);border-radius:9px}
+.frame .scoreTicker[data-live=true]>span{color:var(--e-positive)}
+.frame .pageFooter{font-size:10px;opacity:.9}
+@media(min-width:761px){.frame .masthead.masthead{min-height:72px}.frame .masthead button[aria-label='Buscar jugadores']{border-radius:11px;background:var(--e-panel)}.frame .scoreTicker.scoreTicker{padding-block:9px;min-height:58px}}
+@media(max-width:1100px) and (min-width:761px){.frame .navigation a{width:45px;padding:10px}.frame .navDivider{font-size:0}}
+@media(max-width:760px){.frame .masthead.masthead{min-height:70px}.frame .masthead button[aria-label='Buscar jugadores']{background:none}.frame .scoreTicker.scoreTicker{gap:9px}.frame .scoreTicker strong{font-size:12px}.frame .scoreTicker a{padding-inline:8px}.frame .tickerExpand{font-size:10px;padding-inline:8px}}

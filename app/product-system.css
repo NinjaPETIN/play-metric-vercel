@@ -6,9 +6,9 @@ html[data-theme] body[data-generation=next] .sl-share-header .sl-dialog-close{di
 html[data-theme] body[data-generation=next] .sl-share-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,1fr);align-items:start;grid-auto-rows:max-content;gap:24px;min-width:0;min-height:0;padding:24px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1}
 html[data-theme] body[data-generation=next] .sl-share-body>:is(.sl-share-preview,.sl-share-options){min-width:0;margin:0;flex:none}
 @media(max-width:760px){html[data-theme] body[data-generation=next] .sl-share-dialog[open]{max-height:calc(100dvh - 24px)}html[data-theme] body[data-generation=next] .sl-share-header{padding:10px 14px;gap:12px}html[data-theme] body[data-generation=next] .sl-share-header h2{font-size:17px}html[data-theme] body[data-generation=next] .sl-share-body{display:flex;flex-direction:column;gap:18px;padding:16px}}
-html[data-theme]{--ui-font:"Segoe UI",-apple-system,BlinkMacSystemFont,system-ui,sans-serif}
-html[data-theme=dark]{--ui-bg:#0c1118;--ui-panel:#151e29;--ui-soft:#202d3b;--ui-rail:#101720;--ui-text:#edf2f8;--ui-muted:#a3b0c2;--ui-border:#303f50;--ui-action:#3465e8;--ui-link:#a7c2ff;--ui-positive:#63d6b4;--ui-negative:#f0a3b1;--ui-shadow:0 2px 8px #00000014;color-scheme:dark}
-html[data-theme=light]{--ui-bg:#f4f6f9;--ui-panel:#fff;--ui-soft:#edf2f8;--ui-rail:#fff;--ui-text:#17253b;--ui-muted:#56667c;--ui-border:#d7e0eb;--ui-action:#285bdb;--ui-link:#2453c5;--ui-positive:#087b5b;--ui-negative:#af3c53;--ui-shadow:0 8px 26px #13264006;color-scheme:light}
+html[data-theme]{--ui-font:"Poppins","Segoe UI",Arial,sans-serif;--ui-ease:cubic-bezier(.22,1,.36,1);--ui-radius:14px}
+html[data-theme=dark]{--ui-bg:#0b1020;--ui-panel:#131c30;--ui-soft:#1c2941;--ui-rail:#0e1627;--ui-text:#f0f4fc;--ui-muted:#a5b4cd;--ui-border:#2a3a54;--ui-action:#4169ef;--ui-link:#adc4ff;--ui-positive:#61dcba;--ui-negative:#ef9faf;--ui-shadow:0 12px 36px #0207161a;color-scheme:dark}
+html[data-theme=light]{--ui-bg:#f2f5fb;--ui-panel:#fff;--ui-soft:#eaf0fc;--ui-rail:#fff;--ui-text:#17243c;--ui-muted:#536581;--ui-border:#d9e2f0;--ui-action:#315be6;--ui-link:#2851c7;--ui-positive:#087653;--ui-negative:#af3650;--ui-shadow:0 10px 32px #18355c08;color-scheme:light}
 html[data-theme] body[data-generation=next]{--bg:var(--ui-bg);--panel:var(--ui-panel);--soft:var(--ui-soft);--border:var(--ui-border);--text:var(--ui-text);--muted:var(--ui-muted);--text-secondary:var(--ui-muted);--brand:var(--ui-action);--brand-action:var(--ui-action);--brand-link:var(--ui-link);--action-ink:#fff;--green:var(--ui-positive);--red:var(--ui-negative);--chart-hit:var(--ui-positive);--chart-miss:var(--ui-negative);--ink:var(--ui-text);--surface-raised:var(--ui-soft);--surface-shadow:var(--ui-shadow);--workspace-bg:var(--ui-bg);--workspace-panel:var(--ui-panel);--workspace-soft:var(--ui-soft);--workspace-border:var(--ui-border);--workspace-text:var(--ui-text);--workspace-muted:var(--ui-muted);--workspace-brand-action:var(--ui-action);--workspace-brand-link:var(--ui-link);--workspace-green:var(--ui-positive);--workspace-red:var(--ui-negative);background:var(--ui-bg);color:var(--ui-text);font-family:var(--ui-font,system-ui)}
 html[data-theme] body[data-generation=next] :is([data-social-workspace],.account-studio,.pricing-studio,.app.statlane-next){--bg:var(--ui-bg);--panel:var(--ui-panel);--soft:var(--ui-soft);--border:var(--ui-border);--text:var(--ui-text);--muted:var(--ui-muted);--brand-action:var(--ui-action);--brand-link:var(--ui-link);--green:var(--ui-positive);--red:var(--ui-negative);color:var(--ui-text);background:var(--ui-bg);font-family:var(--ui-font,system-ui)}
 html[data-theme] body[data-generation=next] :where(button,input,select,textarea){font-family:var(--ui-font,system-ui)}
@@ -70,7 +70,7 @@ html[data-theme] body[data-generation=next] .legal-footer .legal-links{display:f
 html[data-theme] body[data-generation=next] .sl-share-body>.sl-share-preview{overflow:hidden;align-self:stretch}
 
 /* Shared interaction finish; section order and workspace columns stay intact. */
-html[data-theme] body[data-generation=next]{--ui-radius:10px;--score-flash:color-mix(in srgb,var(--ui-positive) 25%,transparent)}
+html[data-theme] body[data-generation=next]{--ui-radius:14px;--score-flash:color-mix(in srgb,var(--ui-positive) 25%,transparent)}
 html[data-theme] body[data-generation=next] :where(button,a,input,select,textarea){-webkit-tap-highlight-color:transparent}
 html[data-theme] body[data-generation=next] :where(button,a){touch-action:manipulation}
 html[data-theme] body[data-generation=next] :where(input,select,textarea){accent-color:var(--ui-action)}
@@ -103,3 +103,60 @@ html[data-theme] body[data-generation=next] [data-workspace-page=jornada] .jorna
 @media(max-width:1100px){html[data-theme] body[data-generation=next] [data-workspace-page=jornada] .section-surface.section-surface.statlane-calendar>.calendar-board.jornada-board{grid-template-columns:minmax(0,1fr)}html[data-theme] body[data-generation=next] [data-workspace-page=jornada] .jornada-stage{position:static}}
 
 @media(max-width:760px){html[data-theme] body[data-generation=next] .app:has(.workspace-mobile-navigation){padding-bottom:max(84px,calc(var(--dock-space,0px) + 16px))}html[data-theme] body[data-generation=next] .app:has(.workspace-mobile-navigation) .live-score-dock{bottom:calc(64px + env(safe-area-inset-bottom,0px))}body:has(.app .workspace-mobile-navigation) [data-community-chat=closed]>button{display:none}}
+
+/* One product identity across research, accounts, community and public pages. */
+html[data-theme] body[data-generation=next]{font-family:var(--ui-font);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+html[data-theme] body[data-generation=next] :is(h1,h2,h3,h4){font-family:var(--ui-font);font-style:normal}
+html[data-theme] body[data-generation=next] :is(button,input,select,textarea){font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] :is(th,td,strong,b,progress){font-variant-numeric:tabular-nums}
+html[data-theme] body[data-generation=next] :where(button,a){text-underline-offset:4px}
+html[data-theme] body[data-generation=next] :where(input,select,textarea){caret-color:var(--ui-link)}
+html[data-theme] body[data-generation=next] :is(input,textarea):focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-action) 10%,transparent)}
+html[data-theme] body[data-generation=next] dialog::backdrop{background:#030819a6;backdrop-filter:blur(6px)}
+html[data-theme] body[data-generation=next] :where(dialog){border-radius:17px;box-shadow:0 28px 100px #02071655}
+html[data-theme] body[data-generation=next] .workspace-mobile-navigation{background:color-mix(in srgb,var(--ui-rail) 96%,transparent);backdrop-filter:blur(16px);box-shadow:0 -4px 24px #0207160d;border-top-color:var(--ui-border)}
+html[data-theme] body[data-generation=next] .workspace-mobile-navigation>:is(a,button){font-family:var(--ui-font);font-size:9px;border-radius:11px}
+html[data-theme] body[data-generation=next] .workspace-mobile-navigation>[aria-current=page],html[data-theme] body[data-generation=next] .workspace-mobile-navigation>[data-active=true]{background:color-mix(in srgb,var(--ui-action) 12%,var(--ui-rail));color:var(--ui-link)}
+html[data-theme] body[data-generation=next] .workspace-more-dialog{border-radius:19px}
+html[data-theme] body[data-generation=next] .workspace-more-dialog>div>:is(a,button){border-radius:12px;background:var(--ui-bg);font-size:12px;border-color:var(--ui-border)}
+html[data-theme] body[data-generation=next] .workspace-more-dialog>div>:is(a,button):hover{background:var(--ui-soft);border-color:var(--ui-link)}
+html[data-theme] body[data-generation=next] .holiday-ribbon{background:linear-gradient(90deg,var(--ui-rail),color-mix(in srgb,var(--ui-action) 9%,var(--ui-rail)),var(--ui-rail));min-height:30px}
+html[data-theme] body[data-generation=next] .holiday-greeting{font:500 9px/1.5 var(--ui-font);letter-spacing:.14em}
+html[data-theme] body[data-generation=next] .holiday-greeting strong{font-weight:650}
+html[data-theme] body[data-generation=next] .account-studio .account-page-heading{padding-bottom:24px;border-color:var(--ui-border)}
+html[data-theme] body[data-generation=next] .account-studio .account-page-heading h1{font-size:30px;font-weight:650;letter-spacing:-.05em}
+html[data-theme] body[data-generation=next] .account-studio :is(.account-plan-card,.account-data-card,.admin-kpi,.admin-panel,.account-panel){border:1px solid var(--ui-border);border-radius:15px;background:var(--ui-panel);box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .account-studio .admin-kpi{border-top:2px solid var(--ui-action);background:linear-gradient(145deg,color-mix(in srgb,var(--ui-action) 5%,var(--ui-panel)),var(--ui-panel))}
+html[data-theme] body[data-generation=next] .account-studio .admin-kpi>strong{font-size:34px;font-weight:600;letter-spacing:-.06em}
+html[data-theme] body[data-generation=next] .account-studio .account-sidebar nav a{border-radius:10px;font-size:11px;min-height:44px}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier{position:relative;overflow:hidden;border-radius:18px;padding:29px;background:linear-gradient(155deg,color-mix(in srgb,var(--ui-action) 3%,var(--ui-panel)),var(--ui-panel));box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .pricing-studio .tier-elite{border-color:var(--ui-link);background:linear-gradient(145deg,color-mix(in srgb,var(--ui-action) 9%,var(--ui-panel)),var(--ui-panel))}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier h2{font-weight:600;letter-spacing:-.04em}
+html[data-theme] body[data-generation=next] .pricing-studio .pricing-hero h1{font-size:clamp(32px,3.7vw,55px);font-weight:650;letter-spacing:-.055em}
+html[data-theme] body[data-generation=next] [data-social-workspace]{font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] [data-social-workspace] :is(button,input,select,textarea){font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] [data-social-workspace] [data-admin-nav=true]{color:var(--ui-link)}
+html[data-theme] body[data-generation=next] [data-social-workspace] article{border-bottom-color:var(--ui-border)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface :is(h1,h2,h3,h4){font-family:var(--ui-font);font-weight:600;letter-spacing:-.04em}
+html[data-theme] body[data-generation=next] .section-surface.section-surface :is(.schedule-card,.jornada-stage,.team-panel,.match-court-center,.boxscore-team){border-radius:14px;box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface .calendar-controls{border-radius:14px;background:var(--ui-panel);box-shadow:var(--ui-shadow)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface .calendar-controls>.segmented{border:0;padding:4px;border-radius:10px}
+html[data-theme] body[data-generation=next] .section-surface.section-surface .calendar-controls>.segmented>button{border-radius:7px;font-size:11px}
+html[data-theme] body[data-generation=next] .section-surface.section-surface .calendar-state-title{font-size:12px;letter-spacing:0}
+html[data-theme] body[data-generation=next] .section-surface.section-surface .schedule-card :is(a,button){border-radius:9px}
+html[data-theme] body[data-generation=next] [data-access-workspace]{font-family:var(--ui-font);background:radial-gradient(ellipse at 12% 25%,color-mix(in srgb,var(--ui-action) 9%,transparent),transparent 48%),var(--ui-bg)}
+html[data-theme] body[data-generation=next] [data-access-workspace] :is(h1,h2,button,input){font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] [data-access-workspace] main>section{border-radius:21px;border:1px solid var(--ui-border);background:linear-gradient(150deg,color-mix(in srgb,var(--ui-action) 3%,var(--ui-panel)),var(--ui-panel));box-shadow:0 25px 80px #02071614}
+html[data-theme] body[data-generation=next] [data-access-workspace] .email-login input{border-radius:10px;min-height:50px}
+html[data-theme] body[data-generation=next] [data-access-workspace] button.pm-auth-primary{border-radius:10px;font-weight:600;box-shadow:0 5px 16px #315be626}
+html[data-theme] body[data-generation=next] [data-public-workspace]{font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] [data-public-workspace] :is(a,button){font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] :is(.sl-share-dialog,.sl-action-notice){font-family:var(--ui-font)}
+@media(hover:hover) and (pointer:fine){html[data-theme] body[data-generation=next] :is(.account-plan-card,.pricing-tier,.schedule-card):hover{border-color:color-mix(in srgb,var(--ui-link) 45%,var(--ui-border));box-shadow:0 12px 32px #02071614}}
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme] body[data-generation=next] :where(button,a,input,select,textarea){transition:background-color 160ms ease,border-color 160ms ease,color 160ms ease,box-shadow 200ms ease}
+ html[data-theme] body[data-generation=next] :is(.account-plan-card,.pricing-tier,.schedule-card){transition:border-color 180ms ease,box-shadow 220ms ease}
+ html[data-theme] body[data-generation=next] dialog[open]{animation:product-dialog-enter 220ms var(--ui-ease)}
+ @keyframes product-dialog-enter{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+}
+@media(max-width:760px){html[data-theme] body[data-generation=next] .account-studio .account-page-heading h1{font-size:26px}html[data-theme] body[data-generation=next] .pricing-studio .pricing-tier{padding:24px 20px}html[data-theme] body[data-generation=next] .holiday-ribbon{min-height:28px}html[data-theme] body[data-generation=next] .holiday-greeting{font-size:8px;letter-spacing:.1em}}

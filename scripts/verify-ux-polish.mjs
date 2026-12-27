@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
 import {editorialFixture} from './editorial-fixture.mjs';
+import {reviewOpenWindows} from './review-open-windows.mjs';
 export async function verifyUxPolish({page,width,origin,output}){
  // Uses the disposable identity and API fixtures installed by verifyEditorial.
  await page.goto(origin+'/explorar');await page.getByRole('region',{name:'Estadísticas de jugadores',exact:true}).locator('tbody tr').first().waitFor();
@@ -12,6 +13,15 @@ export async function verifyUxPolish({page,width,origin,output}){
  await page.goBack();await query.waitFor();await table.locator('tbody tr').first().waitFor();
  assert.equal(await query.inputValue(),'James');assert.equal(await compare.isChecked(),true,'Comparison selection survives opening a player and returning');
  await page.waitForFunction(y=>Math.abs(scrollY-y)<60,before);await page.getByRole('button',{name:'Quitar búsqueda',exact:true}).click();assert.equal(await query.inputValue(),'');
+ // Native filtering keeps keyboard focus inside the panel and discards cancelled edits.
+ const trigger=page.getByRole('button',{name:'Filtros',exact:true});await trigger.click();
+ const playerFilters=page.getByRole('dialog',{name:'Filtros de jugadores',exact:true});await playerFilters.waitFor();
+ await page.getByLabel('Minutos promedio mínimos',{exact:true}).fill('18');await page.keyboard.press('Tab');
+ assert.ok(await playerFilters.evaluate(el=>el.contains(document.activeElement)),'Filter keyboard focus stays inside the panel');
+ await page.keyboard.press('Escape');await playerFilters.waitFor({state:'hidden'});await page.waitForFunction(()=>document.querySelector('button[aria-label="Filtros"]')?.getAttribute('aria-expanded')==='false');assert.equal(await trigger.getAttribute('aria-expanded'),'false');
+ assert.ok(await trigger.evaluate(el=>el===document.activeElement),'Closing filters returns focus to the trigger');
+ await trigger.click();assert.equal(await page.getByLabel('Minutos promedio mínimos',{exact:true}).inputValue(),'0');
+ await reviewOpenWindows(page,{width,output,label:'filtros-jugadores'});await page.screenshot({path:join(output,'product-filter-panel-'+width+'.png')});await page.getByRole('button',{name:'Cerrar filtros de jugadores',exact:true}).click();
  // Pro/Elite fixture comparison retains all players while phones show only two at a time.
  const fixture=await editorialFixture('mesa');await page.route('**/__ux-pro-review',route=>route.fulfill({contentType:'text/html',body:fixture}));await page.goto(origin+'/__ux-pro-review');
  await page.getByRole('region',{name:'Comparación de jugadores',exact:true}).waitFor();await page.getByRole('button',{name:'Agregar o quitar jugadores',exact:true}).click();await page.getByRole('dialog',{name:'Elegir jugadores de la mesa',exact:true}).getByRole('button',{name:/Shai Gilgeous-Alexander/}).click();

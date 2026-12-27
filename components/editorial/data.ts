@@ -40,6 +40,8 @@ export function useResearchPlayers(ids:string[],season:number|null,competition='
  return {players:current?.players??[],teamGames:current?.teamGames??[],errors:current?.errors??[],season:current?.season??season,busy:ids.length>0&&current?.key!==requestKey,reload};
 }
 function useCompletedGameRefresh(refresh:()=>void){const {feed}=useLiveScores(),last=useRef<string|null>(null),fingerprint=feed?.games.filter(g=>g.state==='final').map(g=>[g.id,g.homeScore,g.awayScore].join(':')).sort().join('|')??null;useEffect(()=>{if(fingerprint===null)return;const changed=last.current!==null&&last.current!==fingerprint;last.current=fingerprint;if(!changed)return;let active=true;queueMicrotask(()=>{if(active)refresh();});return()=>{active=false;};},[fingerprint,refresh]);}
-const mobileQuery='(max-width: 760px)';
-const subscribeMobile=(listener:()=>void)=>{const query=matchMedia(mobileQuery);query.addEventListener('change',listener);return()=>query.removeEventListener('change',listener);};
-export const useResearchCompact=()=>useSyncExternalStore(subscribeMobile,()=>matchMedia(mobileQuery).matches,()=>false);
+export function useResearchCompact(breakpoint=760){
+ const query='(max-width: '+breakpoint+'px)',subscribe=useCallback((listener:()=>void)=>{const media=matchMedia(query);media.addEventListener('change',listener);return()=>media.removeEventListener('change',listener);},[query]);
+ const snapshot=useCallback(()=>matchMedia(query).matches,[query]);
+ return useSyncExternalStore(subscribe,snapshot,()=>false);
+}

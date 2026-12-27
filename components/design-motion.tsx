@@ -2,7 +2,7 @@
 
 import {useEffect} from 'react';
 
-const revealSelector='[data-craft-reveal]';
+const revealSelector='[data-craft-reveal],[data-product-panel],.pricing-tier,.account-data-card,.admin-panel';
 const easing='cubic-bezier(.22,1,.36,1)';
 
 /** Decoration is progressive: content is visible before JavaScript and after cancellation. */
