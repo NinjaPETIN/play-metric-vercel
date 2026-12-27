@@ -15,6 +15,6 @@ test('navigation exposes every canonical workspace with exactly one current page
  const html=renderToStaticMarkup(createElement(ProductNavigation,{view:'calendar'}));
  assert.equal((html.match(/aria-current="page"/g)??[]).length,1);
  assert.match(html,/<a[^>]*aria-current="page"[^>]*href="\/jornada"/);
- for(const href of ['/radar','/explorar','/mesa','/a-ciegas','/seguimiento','/comunidad','/comparador'])assert.ok(html.includes('href="'+href+'"'));
- assert.ok(html.includes('href="/comparador"'));
+ for(const href of ['/inicio','/explorar','/jornada','/seguimiento','/comunidad'])assert.ok(html.includes('href="'+href+'"'));
+ for(const href of ['/mesa','/comparador','/a-ciegas'])assert.equal(html.includes('href="'+href+'"'),false);
 });

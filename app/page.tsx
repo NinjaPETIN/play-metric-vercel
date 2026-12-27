@@ -13,6 +13,6 @@ export default async function Page({searchParams}:{searchParams:Promise<{view?:s
  if (!user && Object.keys(query).length === 0) return <PublicLanding />;
  const [profile,home]=await Promise.all([user?profileFor(user):null,user?workspaceHome(user.userId).catch(()=>'explore' as const):Promise.resolve('explore' as const)]);
  const view=resolveHomeView(query,home);
- if(user&&Object.keys(query).length===0&&(view==='explore'||view==='markets'))redirect(view==='markets'?'/mesa':'/radar');
+ if(user&&Object.keys(query).length===0&&(view==='explore'||view==='markets'))redirect(view==='markets'?'/mesa':'/inicio');
  return <WorkspaceDashboard key={user?.userId??'guest'} accountScope={user?.userId??'guest'} initialView={view} user={user?{name:profile!.displayName}:null}/>;
 }

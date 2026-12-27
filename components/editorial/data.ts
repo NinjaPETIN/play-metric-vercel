@@ -8,7 +8,7 @@ import {summarizeCatalogPlayer,defaultCatalogOptions} from '../../lib/catalog-su
 import {useLiveScores} from '../../lib/use-live-scores';
 
 export type ResearchFeed={season:number;seasons:number[];players:Player[];teamGames:TeamGame[];lastGameDate:string|null;fetchedAt:string;dataStale?:boolean};
-export const ResearchIdentity=createContext<{name:string|null;tier:PlanTier}>({name:null,tier:'free'});
+export const ResearchIdentity=createContext<{name:string|null;tier:PlanTier;scope?:string}>({name:null,tier:'free'});
 export const useResearchIdentity=()=>useContext(ResearchIdentity);
 export const fmt=(value:number|null|undefined,digits=1)=>value==null?'—':value.toLocaleString('es-AR',{maximumFractionDigits:digits});
 export const gameDate=(date:string)=>new Date(date+'T12:00:00Z').toLocaleDateString('es-AR',{day:'numeric',month:'short',timeZone:'UTC'});

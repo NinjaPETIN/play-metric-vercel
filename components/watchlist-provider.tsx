@@ -15,7 +15,7 @@ export function WatchlistProvider({children}:{children:ReactNode}){
  return <Context.Provider value={{watch,authenticated,loading,busy,error,toggle}}>{children}{notice&&<div className="sl-action-notice" data-error={notice.error} role={notice.error?'alert':'status'}>{notice.error?<TriangleAlert size={18} aria-hidden="true"/>:<Check size={18} aria-hidden="true"/>}<span>{notice.text}</span><button type="button" aria-label="Cerrar confirmación de seguimiento" onClick={()=>setNotice(null)}><X size={17}/></button></div>}</Context.Provider>;
 }
 export const useWatchlist=()=>useContext(Context);
-export function FollowButton({item,kind='players',name}:{item:string;kind?:'players'|'teams';name:string}){
+export function FollowButton({item,kind='players',name,showLabel=false}:{item:string;kind?:'players'|'teams';name:string;showLabel?:boolean}){
  const state=useWatchlist(),router=useRouter(),saved=state.watch[kind].includes(item);
- return <button className={'icon sl-follow-button'+(saved?' saved':'')} disabled={state.loading||state.busy} aria-label={(saved?'Dejar de seguir a ':'Seguir a ')+name} aria-pressed={saved} title={saved?'Dejar de seguir':'Seguir'} onClick={()=>{if(!state.authenticated){router.push('/login?return_to='+encodeURIComponent(window.location.pathname+window.location.search));return;}void state.toggle(kind,item);}}><Star size={20} fill={saved?'currentColor':'none'}/></button>;
+ return <button className={'icon sl-follow-button'+(saved?' saved':'')+(showLabel?' labeled':'')} disabled={state.loading||state.busy} aria-label={(saved?'Dejar de seguir a ':'Seguir a ')+name} aria-pressed={saved} title={saved?'Dejar de seguir':'Seguir'} onClick={()=>{if(!state.authenticated){router.push('/login?return_to='+encodeURIComponent(window.location.pathname+window.location.search));return;}void state.toggle(kind,item);}}><Star size={20} fill={saved?'currentColor':'none'}/>{showLabel&&<span>{saved?'Siguiendo':'Seguir'}</span>}</button>;
 }

@@ -8,3 +8,5 @@
 @media(max-width:1100px){.top{gap:20px;padding-inline:22px}.search{padding:0;justify-content:center}.brand{font-size:26px}.account .name{display:none}}
 @media(max-width:760px){.top{min-height:66px;padding:10px 16px;gap:8px}.brand{font-size:25px;gap:7px}.brand>svg{width:18px;height:23px}.search{justify-content:flex-end;flex:1}.actions{gap:7px}.actions :global(.theme-toggle){width:38px;min-height:38px}.account summary{gap:0;padding:0}.account summary>svg,.account summary>small{display:none}.avatar{width:32px;height:32px}.actions :global([data-community-chat=closed]){display:none}.account>div{top:calc(100% + 17px)}.header>:global(.sl-workspace-links){display:none}}
 @media(max-width:360px){.top{padding-inline:12px}.brand{font-size:23px}.actions{gap:4px}.brand>svg{width:17px}}
+
+.chatMenu{display:none}@media(max-width:760px){.account>div>.chatMenu{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:0;border-radius:5px;background:transparent;color:var(--ui-text);font:500 12px/1.5 var(--ui-font);width:100%;text-align:left}.account>div>.chatMenu:hover{background:var(--ui-soft)}}

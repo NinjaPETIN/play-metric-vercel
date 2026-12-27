@@ -7,7 +7,7 @@ export async function verifyVisualRegressions({page,width,origin,output}){
  await page.getByRole('group',{name:'Resultados por partido',exact:true}).waitFor();
  const trigger=page.getByRole('button',{name:'Agregar o quitar jugadores',exact:true});
  await trigger.click();
- const picker=page.getByRole('dialog',{name:'Elegir jugadores de la mesa',exact:true});
+ const picker=page.getByRole('dialog',{name:'Elegir jugadores para comparar',exact:true});
  await picker.waitFor();
  const portraits=picker.locator('.catalog-table-photo');
  await portraits.first().waitFor();
@@ -27,7 +27,7 @@ export async function verifyVisualRegressions({page,width,origin,output}){
  await mainPhoto.locator(':scope>span').waitFor();
  await page.waitForFunction(()=>document.querySelector('#research-content .catalog-photo')?.getAttribute('data-image-state')==='failed');
  await page.getByRole('button',{name:'Agregar o quitar jugadores',exact:true}).click();
- await page.getByRole('dialog',{name:'Elegir jugadores de la mesa',exact:true}).getByRole('button',{name:/Stephen Curry/}).click();
+ await page.getByRole('dialog',{name:'Elegir jugadores para comparar',exact:true}).getByRole('button',{name:/Stephen Curry/}).click();
  await page.getByRole('heading',{name:'Stephen Curry',exact:true}).waitFor();
  await page.waitForFunction(()=>document.querySelector('#research-content .catalog-photo')?.getAttribute('data-image-state')==='loaded');
  assert.match(await mainPhoto.locator('img').getAttribute('src'),/201939/,'A different player recovers from an earlier failed photo');
@@ -41,7 +41,7 @@ export async function verifyVisualRegressions({page,width,origin,output}){
   ...['Mundial, F1, NBA y NFL: el resumen deportivo','WNBA: las novedades del calendario','Euroliga: la jornada de baloncesto'].map((title,i)=>({id:'off-topic-'+i,title,url:'https://www.infobae.com/deportes/off-topic-'+i,source:'infobae.com',language:'es',category:'general',indexedAt:at,playerIds:[]})),
  ];
  await page.route('**/api/news',route=>route.fulfill({json:{status:'ready',provider:'GDELT',fetchedAt:at,checkedAt:at,lastAttempt:'ready',articles:articles()}}));
- await page.goto(origin+'/radar');
+ await page.goto(origin+'/inicio');
  const news=page.getByRole('region',{name:'Noticias y contexto',exact:true});await news.locator('.news-story').first().waitFor();
  for(const theme of ['dark','light']){
   await page.evaluate(t=>document.documentElement.dataset.theme=t,theme);await page.waitForTimeout(250);
