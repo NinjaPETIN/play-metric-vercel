@@ -11,7 +11,7 @@ export type Announcement = {
 // An empty list hides the announcement bar.
 export const announcements: readonly Announcement[] = [
   {id: 'pro', message: 'Conocé Statlane Pro', action: 'Ver planes', href: '/planes'},
-  {id: 'nba', message: 'Seguí la jornada NBA en Statlane', action: 'Ver partidos', href: '/?view=calendar'},
+  {id: 'nba', message: 'Seguí la jornada NBA en Statlane', action: 'Ver partidos', href: '/jornada'},
 ];
 
 export function activeAnnouncements(now = Date.now()) {

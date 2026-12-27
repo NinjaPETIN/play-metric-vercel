@@ -30,3 +30,5 @@
 .signin h2{font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em}
 .launcher{box-shadow:0 5px 18px #0002}
 @media(max-width:700px){.panel{border-radius:12px}}
+
+.inlineLauncher{position:relative;display:grid;place-items:center;width:42px;min-width:42px;height:42px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-panel);color:var(--ui-link)}@media(max-width:760px){.inlineLauncher{display:none}}

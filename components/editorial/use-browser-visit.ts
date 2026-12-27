@@ -4,7 +4,7 @@ import {decodeBrowserVisit,readBrowserVisit,type BrowserVisit} from '../../lib/b
 import {useContinuityScope} from '../local-continuity';
 const eventName='statlane:browser-visit';
 export function useBrowserVisit(mode:string,search:string,ready:boolean){
- const scope=useContinuityScope(),key='statlane:browser-visit:v1:'+scope+':'+mode,url=(mode==='radar'?'/radar':'/explorar')+search;
+ const scope=useContinuityScope(),key='statlane:browser-visit:v1:'+scope+':'+mode,url=(mode==='radar'?'/radar':mode==='comparison'?'/comparador':'/explorar')+search;
  const [fallback,setFallback]=useState<{key:string;value:string}|null>(null),restored=useRef(false);
  const get=useCallback(()=>{try{const raw=sessionStorage.getItem(key);return readBrowserVisit(raw,url)?raw:null;}catch{return null;}},[key,url]);
  const listen=useCallback((notify:()=>void)=>{const listener=(event:Event)=>{if((event as CustomEvent).detail===key)notify();};window.addEventListener(eventName,listener);return()=>window.removeEventListener(eventName,listener);},[key]);

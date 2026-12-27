@@ -27,15 +27,17 @@ type Props = {
 export default function ShareAnalysis(props: Props) {
  const {reduced}=useReadingPreferences();
  const [path, setPath] = useState('');
+ const [snapshot,setSnapshot]=useState<Props|null>(null);
  const [open,setOpen]=useState<'share'|'download'|null>(null);
  const launch=(intent:'share'|'download')=>{
    const query=new URL(reportPath(window.location.pathname+window.location.search),'https://statlane.invalid').searchParams;if(window.location.pathname==='/mesa')query.set('players',props.playerId);query.set('season',String(props.season));query.set('competition',props.competitionKey);query.set('stat',props.market);query.set('line',String(props.line));query.set('side',props.side);query.set('snapshot','1');query.set('shared','1');if(props.sampleKeys?.length)query.set('sample',props.sampleKeys.join(','));if(props.contextRival&&props.contextRival!=='all')query.set('contextRival',props.contextRival);query.set('sharedSummary',JSON.stringify(captureSharedAnalysis(props.playerId,props.games,props.market,props.line,props.side,props.reference.kind)));setPath(window.location.pathname+'?'+query);
+  setSnapshot({...props,games:props.games.map(game=>({...game})),windowGames:props.windowGames?.map(game=>({...game})),excluded:props.excluded?.slice(),sampleKeys:props.sampleKeys?.slice()});
   setOpen(intent);
  };
  const story=<AnalysisStory reduced={reduced} name={props.name} playerId={props.playerId} games={props.games} market={props.market} line={props.line} side={props.side} filters={props.filters} season={props.season}/>;
  const share=<button className="button subtle" type="button" aria-label="Compartir análisis" aria-haspopup="dialog" disabled={!props.games.length} onClick={()=>launch('share')}><Share2 size={16} aria-hidden="true"/>{props.toolbar?'Compartir':'Compartir análisis'}</button>;
  return <>{props.toolbar?<div className="research-export-actions">{share}<button className="button" type="button" aria-label="Descargar análisis" aria-haspopup="dialog" disabled={!props.games.length} onClick={()=>launch('download')}><Download size={16} aria-hidden="true"/>Descargar</button><MoreAnalysisActions>{props.onFilters&&<button className="button subtle analysis-export-filter" type="button" onClick={props.onFilters} aria-label="Abrir filtros del análisis"><SlidersHorizontal size={16} aria-hidden="true"/>Filtros avanzados</button>}{props.actions}{story}</MoreAnalysisActions></div>:<>{story}{share}</>}
-  {open&&<AnalysisDialog props={props} reduced={reduced} path={path} intent={open} onClose={()=>setOpen(null)}/>}
+  {open&&snapshot&&<AnalysisDialog props={snapshot} reduced={reduced} path={path} intent={open} onClose={()=>setOpen(null)}/>}
  </>;
 }
 

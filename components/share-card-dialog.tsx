@@ -5,6 +5,7 @@ import NextImage from 'next/image';
 import {usePresentation} from './presentation-preferences';
 import { Copy, Download, Link, Share2, X } from 'lucide-react';
 import { cardSizes, type CardFormat } from '../lib/performance-card';
+import {waitForCardFonts} from '../lib/card-readiness';
 
 const formats = { square: 'Cuadrada', vertical: 'Vertical', wide: 'Horizontal' } as const;
 
@@ -53,6 +54,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  const fileName = filename + '-' + format + '.png';
  const sharedFile = images && rendered?.draw === draw && rendered.name === fileName && rendered.light === light && rendered.palette===preferences.palette ? rendered.file : null;
  const downloadUrl=downloadAsset?.file===sharedFile?downloadAsset?.url:null;
+ const preparation=downloadUrl?'ready':sharedFile?'url':images?'drawing':'assets';
  useEffect(()=>{
   if(!sharedFile)return;
   let active=true;
@@ -74,7 +76,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
  useEffect(() => {
   let active = true;
   const entries = Object.entries(JSON.parse(assetsKey) as Record<string, string>).filter(([, src]) => src);
-  const fonts = Promise.allSettled([600, 700, 800].map(weight => document.fonts.load(weight + ' 36px Poppins')));
+  const fonts = waitForCardFonts(Promise.allSettled([600, 700, 800].map(weight => document.fonts.load(weight + ' 36px Poppins'))));
   Promise.all([fonts, Promise.all(entries.map(async ([key, src]) => [key, await loadImage(src)] as const))]).then(([, loaded]) => {
    if (active) setImages({ key: assetsKey, images: Object.fromEntries(loaded) });
   });
@@ -127,7 +129,7 @@ export default function ShareCardDialog({ title, triggerLabel, text, path, filen
   catch{setMessage('No pudimos copiar la imagen. Podés descargar el PNG.');}
  }
 
- return <dialog ref={dialog} className="sl-share-dialog" aria-labelledby={heading} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => {
+ return <dialog ref={dialog} data-export-state={preparation} className="sl-share-dialog" aria-labelledby={heading} onCancel={event => { event.preventDefault(); onClose(); }} onClick={event => {
   if (event.target !== event.currentTarget) return;
   const bounds = event.currentTarget.getBoundingClientRect();
   if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();

@@ -104,3 +104,5 @@
 :global(html[data-theme=dark]) .shell input[type=date]{color-scheme:dark}
 :global(html[data-theme=light]) .shell input[type=date]{color-scheme:light}
 .selectedPlayers button:disabled{opacity:1;color:var(--e-text);cursor:default}
+
+@media(min-width:761px){.deskTop{padding-block:12px}}

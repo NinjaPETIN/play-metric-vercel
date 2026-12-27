@@ -6,6 +6,13 @@ import type {CatalogStat} from '../lib/catalog-summary';
 const stat=(patch:Partial<CatalogStat>={}):CatalogStat=>({n:10,average:20,rate:.7,hits:7,pushes:0,line:19.5,minutesAverage:30,recent:[18,20,22],...patch});
 const player=(id:string,name:string,patch:Partial<CatalogStat>={},team='LAL'):Player=>({id,name,team,currentTeam:team,position:'G',color:'#000',base:[0,0,0,0],lines:{} as Player['lines'],games:[],catalogStats:{points:stat(patch)}});
 const watch={players:[],teams:[]};
+
+test('the dedicated comparator keeps its own filtered destination',()=>{
+ const options={...browserDefaults('comparison'),query:'Curry',team:'GSW',last:20};
+ const path=playerBrowserPath('comparison',options);
+ assert.equal(path.startsWith('/comparador?'),true);
+ assert.deepEqual(parsePlayerBrowser(new URL('https://statlane.test'+path).searchParams,'comparison'),options);
+});
 test('player browser URLs retain research controls across navigation without introducing private records',()=>{
  const options={...browserDefaults('radar'),market:'pra' as const,last:30,team:'LAL',query:'Doncic',sort:'rate' as const,minGames:12,minMinutes:25,following:true};
  const path=playerBrowserPath('radar',options);assert.ok(path.startsWith('/radar?'));assert.deepEqual(parsePlayerBrowser(new URL(path,'https://example.test').searchParams,'radar'),options);assert.equal(playerBrowserPath('radar',browserDefaults('radar')),'/radar');assert.equal(playerBrowserPath('catalog',browserDefaults('catalog')),'/explorar');assert.doesNotMatch(path,/games|email|account/);

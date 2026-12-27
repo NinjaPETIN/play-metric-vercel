@@ -2,7 +2,7 @@ import {markets,type Market} from './analytics';
 import type {Player} from './data';
 import type {CatalogStat} from './catalog-summary';
 import {teamNames} from './team-overview';
-export type BrowserMode='radar'|'catalog';
+export type BrowserMode='radar'|'catalog'|'comparison';
 export type PlayerBrowserOptions={market:Market;last:number;team:string;query:string;sort:'average'|'rate'|'minutes'|'name';minGames:number;minMinutes:number;following:boolean};
 export type BrowserRow={player:Player;stat:CatalogStat};
 export const browserDefaults=(mode:BrowserMode):PlayerBrowserOptions=>({market:'points',last:10,team:'all',query:'',sort:'average',minGames:mode==='radar'?5:1,minMinutes:0,following:false});
@@ -14,7 +14,7 @@ export function parsePlayerBrowser(q:URLSearchParams,mode:BrowserMode):PlayerBro
  if(options.last>0)options.minGames=Math.min(options.minGames,options.last);return options;
 }
 export function playerBrowserPath(mode:BrowserMode,options:PlayerBrowserOptions){
- const d=browserDefaults(mode),q=new URLSearchParams();if(options.market!==d.market)q.set('stat',options.market);if(options.last!==d.last)q.set('last',String(options.last));if(options.team!=='all')q.set('team',options.team);if(options.query)q.set('q',options.query.slice(0,80));if(options.sort!==d.sort)q.set('sort',options.sort);if(options.minGames!==d.minGames)q.set('min',String(options.minGames));if(options.minMinutes)q.set('minutes',String(options.minMinutes));if(options.following)q.set('following','1');return (mode==='radar'?'/radar':'/explorar')+(q.size?'?'+q.toString():'');
+ const d=browserDefaults(mode),q=new URLSearchParams();if(options.market!==d.market)q.set('stat',options.market);if(options.last!==d.last)q.set('last',String(options.last));if(options.team!=='all')q.set('team',options.team);if(options.query)q.set('q',options.query.slice(0,80));if(options.sort!==d.sort)q.set('sort',options.sort);if(options.minGames!==d.minGames)q.set('min',String(options.minGames));if(options.minMinutes)q.set('minutes',String(options.minMinutes));if(options.following)q.set('following','1');return (mode==='radar'?'/radar':mode==='comparison'?'/comparador':'/explorar')+(q.size?'?'+q.toString():'');
 }
 export function playerBrowserRows(players:Player[],options:PlayerBrowserOptions,watch:{players:string[];teams:string[]}):BrowserRow[]{
  const text=normalizePlayerQuery(options.query.trim());

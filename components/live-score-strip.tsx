@@ -25,9 +25,9 @@ export default function LiveScoreStrip({children}:{children:ReactNode}){
      return g.nbaId?<Link className={cls} key={g.id} href={'/partidos/'+g.nbaId+'?matchTab=live'} aria-label={label}>{body}</Link>:<div className={cls} key={g.id} aria-label={label}>{body}</div>;
     })}
    </div>
-   <Link className="arena-calendar-link" href="/?view=calendar">Ver calendario<ChevronRight size={15}/></Link>
+   <Link className="arena-calendar-link" href="/jornada">Ver calendario<ChevronRight size={15}/></Link>
   </section>
-  
+
  </>;
 }
 

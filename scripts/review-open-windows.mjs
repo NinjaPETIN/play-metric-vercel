@@ -28,7 +28,7 @@ export async function reviewOpenWindows(page,{width,output,label}){
   const dialog=page.locator('dialog.sl-share-dialog[open]');
   for(const format of ['Cuadrada','Vertical','Horizontal']){
    await dialog.getByRole('group',{name:'Formato de la imagen',exact:true}).getByRole('button',{name:format,exact:true}).click();
-   const download=dialog.locator('.sl-share-download[aria-disabled=false]');await download.waitFor({timeout:20000});
+   const download=dialog.locator('.sl-share-download[aria-disabled=false]');await download.waitFor({timeout:20000}).catch(async error=>{console.log('EXPORT DIAGNOSTIC',await dialog.evaluate(e=>({state:e.dataset.exportState,fonts:document.fonts.status,width:e.querySelector('canvas')?.width,height:e.querySelector('canvas')?.height,message:e.querySelector('.sl-share-message')?.textContent})));throw error;});
    const preview=dialog.locator('.share-png-preview');await preview.waitFor();
    assert.equal(await dialog.evaluate(e=>{const a=e.querySelector('.sl-share-preview').getBoundingClientRect(),b=e.querySelector('.sl-share-options').getBoundingClientRect(),image=e.querySelector('.share-png-preview').getBoundingClientRect();return image.bottom<=a.bottom+1&&(innerWidth>760?b.left>=a.right:a.bottom<=b.top);}),true,'Export preview and controls never overlap');
    assert.equal(await preview.evaluate(e=>{const r=e.getBoundingClientRect(),p=e.closest('dialog').getBoundingClientRect();return r.width>0&&r.left>=p.left&&r.right<=p.right+1;}),true,'The '+format+' PNG preview fits the export dialog');
