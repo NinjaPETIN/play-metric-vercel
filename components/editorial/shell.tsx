@@ -9,6 +9,8 @@ import {teamNames} from '../../lib/team-overview';
 import TeamLogo from '../team-logo';
 import {ThemeToggle} from '../workspace-theme';
 import {useLiveScores} from '../../lib/use-live-scores';
+import AnimatedScore from '../animated-score';
+import {livePresentation} from '../../lib/live-presentation';
 import {orderScoreboardGames} from '../../lib/scoreboard-order';
 import type {PlanTier} from '../../lib/plan-catalog';
 import {ResearchIdentity,useResearchDirectory} from './data';
@@ -28,7 +30,7 @@ function ResearchSearch(){
 function ScoreTicker(){
  const {feed,failed,now}=useLiveScores(),age=feed?now-Date.parse(feed.fetchedAt??''):Infinity,available=feed&&age>=-5000&&age<300000,stale=failed||feed?.status!=='ready'||age>90000;
  const games=available?orderScoreboardGames(feed.games).slice(0,8):[];
- return <section className={`${styles.ticker} ${chrome.scoreTicker}`} data-live={!stale&&games.some(g=>g.state==='live')} aria-label="Jornada NBA"><span className={styles.tickerLabel}>{!stale&&games.some(g=>g.state==='live')?'EN JUEGO':'JORNADA NBA'}</span><div tabIndex={0} aria-label="Deslizar marcadores" className={styles.tickerGames}>{games.map(g=><Link key={g.id} href={'/partidos/'+(g.nbaId??'espn-'+g.id)+'?matchTab=live'}><TeamLogo team={g.away} size={22}/><b>{g.away}</b><strong>{g.awayScore??'—'} — {g.homeScore??'—'}</strong><b>{g.home}</b><TeamLogo team={g.home} size={22}/><small>{stale?'Última lectura':g.state==='scheduled'?new Date(g.startsAt).toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})+' ARG':g.detail}</small></Link>)}{!games.length&&<Link href="/?view=calendar">{failed?'Consultar calendario':'Ver la jornada'}<ArrowUpRight size={14}/></Link>}</div></section>;
+ return <section className={`${styles.ticker} ${chrome.scoreTicker}`} data-live={!stale&&games.some(g=>g.state==='live')} aria-label="Jornada NBA"><span className={styles.tickerLabel}>{!stale&&games.some(g=>g.state==='live')?'EN JUEGO':'JORNADA NBA'}</span><div tabIndex={0} aria-label="Deslizar marcadores" className={styles.tickerGames}>{games.map(g=><Link key={g.id} href={'/partidos/'+(g.nbaId??'espn-'+g.id)+'?matchTab=live'}><TeamLogo team={g.away} size={22}/><b>{g.away}</b><strong><AnimatedScore value={g.awayScore} enabled={!stale&&g.state==='live'}/> — <AnimatedScore value={g.homeScore} enabled={!stale&&g.state==='live'}/></strong><b>{g.home}</b><TeamLogo team={g.home} size={22}/><small data-state={livePresentation(g,{fresh:!stale,failed}).tone}>{g.state==='final'?'Final':stale?livePresentation(g,{fresh:false,failed}).label:g.state==='scheduled'?new Date(g.startsAt).toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})+' ARG':g.state==='live'&&/entretiempo/i.test(g.detail)?'Entretiempo':g.state==='live'?'En vivo · '+g.detail:g.detail}</small></Link>)}{!games.length&&<Link href="/?view=calendar">{failed?'Consultar calendario':'Ver la jornada'}<ArrowUpRight size={14}/></Link>}</div></section>;
 }
 export default function EditorialShell({children,name,tier,accountScope='guest'}:{children:React.ReactNode;name:string|null;tier:PlanTier;accountScope?:string}){
  const path=usePathname(),menu=useRef<HTMLDetailsElement>(null);

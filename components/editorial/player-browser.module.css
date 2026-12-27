@@ -50,3 +50,8 @@
 @media(min-width:851px){.board[data-compact=true] .table tbody :is(th,td){padding-block:7px}.board[data-compact=true] .checkChoice{min-height:47px}.board[data-compact=true] :global(.catalog-table-photo){width:29px;min-width:29px;height:34px}.board[data-compact=true] .spark{height:26px}.board[data-compact=true] .playerLink{min-height:36px}}
 @media(min-width:1201px) and (max-width:1380px){.layout{grid-template-columns:minmax(0,1fr)}.sidebar{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(max-width:850px){.page .density{display:none}}
+
+/* Keep the comparison action available while scanning the existing results. */
+.page .boardHeading:has(.selection){position:sticky;top:8px;z-index:6;background:var(--e-panel);box-shadow:0 4px 12px #00000010;border-bottom:1px solid var(--e-line)}
+.page .selectedNames{scrollbar-width:thin;max-width:100%}.page .chips{row-gap:7px}.page .chips button{max-width:100%;overflow-wrap:anywhere;white-space:normal;text-align:left}.page .chips button>svg{flex:none}
+@media(max-width:760px){.page .boardHeading:has(.selection){top:4px}.page .filterButton,.page .button,.page .primary{min-height:44px}.page .chips button{min-height:36px;padding-block:7px}.page .heading h1{line-height:1.2}.page .toolbar{scroll-margin-top:16px}}

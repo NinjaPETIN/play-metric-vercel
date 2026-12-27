@@ -102,3 +102,7 @@
  .opponent :global(.team-logo){width:14px!important;height:14px!important}
 }
 @media(max-width:360px){.canvas.canvas{padding:15px 11px}.canvas .playerHeading h1{font-size:21px}.playerHeading{gap:8px}.avatar{width:44px;height:48px}.playerMeta{font-size:9px}.metrics.metrics>div,.metrics.metrics>div+div{padding-inline:8px}.metrics.metrics strong{font-size:26px}.metrics.metrics small{font-size:7.5px}.chartHeader>strong{font-size:11px}.chartLegend{font-size:8px;gap:7px}.windowRate{font-size:15px}}
+
+.metrics.metrics strong{font-variant-numeric:tabular-nums}.canvas :is(h1,h2,h3){text-wrap:balance}.canvas :is(input,select){transition:border-color 140ms ease}.canvas :is(input,select):focus-visible{outline-offset:2px}
+@media(max-width:760px){.referenceBar>form>button,.referenceBar>div>button{min-height:40px}.playerMeta{line-height:1.5}.canvas .playerHeading h1{line-height:1.2;overflow-wrap:anywhere}}
+.canvas .metrics small{font-size:10px;line-height:1.5;letter-spacing:.015em}.canvas .metrics>div{min-width:0}@media(max-width:760px){.canvas .metrics small{font-size:9px}.canvas .metrics strong{font-size:clamp(25px,7vw,30px)}}

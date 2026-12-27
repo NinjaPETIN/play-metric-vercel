@@ -2,15 +2,17 @@
 import {createContext,useContext,useEffect,useState,useRef,type ReactNode} from 'react';
 import type {Watchlist} from '../lib/watchlist-store';
 import {useRouter} from 'next/navigation';
-import {Star} from 'lucide-react';
+import {Star,Check,X,TriangleAlert} from 'lucide-react';
 const empty:Watchlist={players:[],teams:[]};
 const Context=createContext<{watch:Watchlist;authenticated:boolean;loading:boolean;busy:boolean;error:string;toggle:(kind:'players'|'teams',item:string)=>Promise<void>}>({watch:empty,authenticated:false,loading:true,busy:false,error:'',toggle:async()=>{}});
 export function WatchlistProvider({children}:{children:ReactNode}){
  const sending=useRef(false);
+ const [notice,setNotice]=useState<{text:string;error:boolean}|null>(null);
+ useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(null),notice.error?10000:5000);return()=>clearTimeout(timer);},[notice]);
  const [watch,setWatch]=useState<Watchlist>(empty),[authenticated,setAuthenticated]=useState(false),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState('');
  useEffect(()=>{const controller=new AbortController();fetch('/api/account/watchlist',{cache:'no-store',signal:controller.signal}).then(async r=>{if(r.status===401)return;if(!r.ok)throw Error('No pudimos cargar tu seguimiento.');setWatch(await r.json());setAuthenticated(true);}).catch(e=>{if(!controller.signal.aborted)setError(e.message);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});return()=>controller.abort();},[]);
- async function toggle(kind:'players'|'teams',item:string){if(sending.current)return;sending.current=true;setBusy(true);setError('');try{const r=await fetch('/api/account/watchlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,item,saved:!watch[kind].includes(item)})}),next=await r.json() as Watchlist&{error?:string};if(!r.ok)throw Error(next.error??'No pudimos guardar tu seguimiento.');setWatch(next);}catch(e){setError(e instanceof Error?e.message:'No pudimos guardar tu seguimiento.');}finally{sending.current=false;setBusy(false);}}
- return <Context.Provider value={{watch,authenticated,loading,busy,error,toggle}}>{children}</Context.Provider>;
+ async function toggle(kind:'players'|'teams',item:string){if(sending.current)return;sending.current=true;setBusy(true);setError('');try{const r=await fetch('/api/account/watchlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,item,saved:!watch[kind].includes(item)})}),next=await r.json() as Watchlist&{error?:string};if(!r.ok)throw Error(next.error??'No pudimos guardar tu seguimiento.');setWatch(next);setNotice({text:next[kind].includes(item)?'Guardado en tu seguimiento.':'Se quitó de tu seguimiento.',error:false});}catch(e){const text=e instanceof Error?e.message:'No pudimos guardar tu seguimiento.';setError(text);setNotice({text,error:true});}finally{sending.current=false;setBusy(false);}}
+ return <Context.Provider value={{watch,authenticated,loading,busy,error,toggle}}>{children}{notice&&<div className="sl-action-notice" data-error={notice.error} role={notice.error?'alert':'status'}>{notice.error?<TriangleAlert size={18} aria-hidden="true"/>:<Check size={18} aria-hidden="true"/>}<span>{notice.text}</span><button type="button" aria-label="Cerrar confirmación de seguimiento" onClick={()=>setNotice(null)}><X size={17}/></button></div>}</Context.Provider>;
 }
 export const useWatchlist=()=>useContext(Context);
 export function FollowButton({item,kind='players',name}:{item:string;kind?:'players'|'teams';name:string}){

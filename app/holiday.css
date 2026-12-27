@@ -73,3 +73,5 @@ html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .pro
 html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next .product-navigation a svg{color:inherit}
 html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next :is(.arena-match-state>strong,.arena-match>span>b,.arena-schedule-label>strong){color:#211b32}
 html[data-theme=light][data-holiday=christmas] .app.editorial.statlane-next :is(.edition-stories a,.arena-calendar-link){color:#6235ad}
+
+html[data-theme] .holiday-snowfield .holiday-particle{opacity:calc(var(--snow-opacity)*.65)}

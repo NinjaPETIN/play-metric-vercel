@@ -1,5 +1,5 @@
 'use client';
-import {useEffect,useId,useState} from 'react';
+import {useEffect,useId,useState,useRef} from 'react';
 import Link from 'next/link';
 import {ArrowUpRight,Radio,MessagesSquare,RefreshCw,Clock3} from 'lucide-react';
 import {useLiveScores} from '../lib/use-live-scores';
@@ -11,11 +11,13 @@ import TeamLogo from './team-logo';
 import MatchPlayerPortrait from './match-player-portrait';
 import AnimatedScore from './animated-score';
 import {useChartSelection} from './local-continuity';
+import {livePresentation} from '../lib/live-presentation';
 import {LIVE_POLL_MS} from '../lib/live-refresh';
 
 function PlayFeed({data,routeId,href}:{data:BoxData;routeId:string;href:string}){
- const [count,setCount]=useState(60),plays=[...(data.context?.plays??[])].reverse(),players=data.teams.flatMap(t=>t.players);
- return <div className="bosque-play-list" tabIndex={0} role="region" aria-label="Jugada a jugada del partido">
+ const [count,setCount]=useState(60),feed=useRef<HTMLDivElement>(null),[awayFromLatest,setAwayFromLatest]=useState(false),plays=[...(data.context?.plays??[])].reverse(),players=data.teams.flatMap(t=>t.players);
+ return <div className="bosque-play-list" ref={feed} onScroll={event=>setAwayFromLatest(event.currentTarget.scrollTop>100)} tabIndex={0} role="region" aria-label="Jugada a jugada del partido">
+  {awayFromLatest&&<button type="button" className="bosque-latest-play" onClick={()=>{feed.current?.scrollTo({top:0,behavior:'smooth'});setAwayFromLatest(false);}}>Volver a la última jugada ↑</button>}
   {plays.length?<ol>{plays.slice(0,count).map(play=>{const player=players.find(p=>p.id===play.athleteId);return <li key={play.id}><Link href={playContextPath(routeId,play.id)??href} className="bosque-play-row"><span className="bosque-play-clock">{play.period<=4?'C'+play.period:'TE'+(play.period-4)}<b>{play.clock}</b></span>{player?<MatchPlayerPortrait person={player}/>:play.team?<TeamLogo team={play.team} size={28}/>:<Clock3 size={23} aria-hidden="true"/>}<span className="bosque-play-description">{player&&<strong>{player.name}</strong>}<span>{courtPlayLabel(play)}</span><small>{play.text}</small></span><b className="bosque-play-score">{play.awayScore}–{play.homeScore}</b></Link></li>;})}</ol>:<p className="bosque-feed-empty">Todavía no hay jugadas publicadas.</p>}
   {plays.length>count&&<button className="bosque-more-plays" type="button" onClick={()=>setCount(n=>Math.min(n+60,1500))}>Mostrar jugadas anteriores</button>}
  </div>;
@@ -46,9 +48,9 @@ export default function BosqueLivePanel(){
  const event=data&&boxFresh?recentCourt(data.context?.plays??[],data.teams.map(t=>t.code)):null;
  const location=live&&event?.shot?.value!==1?event?.shot?.play.shotLocation:null,point=location?{x:3+.88*location.x,y:42-.88*location.y}:null;
  const href=routeId?'/partidos/'+routeId+'?matchTab=live':'/?view=calendar';
- const status=!fresh?'Sin actualizar':state==='final'?'Final':live?'EN VIVO':state==='scheduled'?'Próximo':game?.detail;
+ const presentation=game?livePresentation(game,{fresh,failed}):null;
  return <aside className="bosque-live" aria-label="Ahora en la cancha">
-  <header><Radio size={17}/><h3>Ahora en la cancha</h3>{game&&<span>{status}</span>}</header>
+  <header><Radio size={17}/><h3>Ahora en la cancha</h3>{presentation&&<span data-state={presentation.tone} role="status">{presentation.label}</span>}</header>
   <div className="bosque-game-picker"><label htmlFor={selectorId}>Partido para seguir</label><select id={selectorId} value={picked?.id??''} onChange={e=>choose(e.target.value||null)}><option value="">Automático</option>{games.map(g=><option key={g.id} value={g.id}>{g.away} – {g.home} · {g.state==='live'?'En vivo':g.state==='final'?'Final':g.state==='scheduled'?new Date(g.startsAt).toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})+' ARG':g.detail}</option>)}</select></div>
   {game?<>
    <div className="bosque-match-overview"><div className="bosque-match-score"><div className="bosque-score"><span><TeamLogo team={game.away} size={25}/><b>{game.away}</b></span><strong><AnimatedScore value={game.awayScore} enabled={live}/><i>–</i><AnimatedScore value={game.homeScore} enabled={live}/></strong><span><TeamLogo team={game.home} size={25}/><b>{game.home}</b></span></div><p className="bosque-game-clock">{!fresh?'Último marcador disponible':state==='scheduled'?new Date(game.startsAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG':game.detail}</p><p className="bosque-current-play" aria-live="polite">{event?.timeout?'Tiempo muerto':event?.action?courtPlayLabel(event.action):state==='final'?'Partido finalizado':state==='scheduled'?'Por comenzar':current?.failed?'No pudimos actualizar las jugadas':current?'Esperando la próxima jugada…':'Cargando jugadas…'}</p>{event?.shot&&!point&&live&&<small>Ubicación del tiro no disponible</small>}</div>
