@@ -1,51 +1,26 @@
 'use client';
-import {useEffect,useId,useLayoutEffect,useRef,useState} from 'react';
+import {useId,useLayoutEffect,useState} from 'react';
 import Link from 'next/link';
-import dynamic from 'next/dynamic';
-const CommunityChatDock=dynamic(()=>import('../community-chat-dock'),{ssr:false});
-import {usePathname,useRouter} from 'next/navigation';
-import {Search,UserRound,X,ChartNoAxesColumn,PanelsTopLeft,ScanEye,CalendarDays,ArrowUpRight,UsersRound,Bookmark,MessagesSquare,Columns3,ChevronDown,LifeBuoy,ArrowLeft} from 'lucide-react';
-import {teamNames} from '../../lib/team-overview';
+import {usePathname} from 'next/navigation';
+import {ArrowUpRight,ChevronDown} from 'lucide-react';
 import TeamLogo from '../team-logo';
-import {ThemeToggle} from '../workspace-theme';
-import {useLiveScores} from '../../lib/use-live-scores';
 import AnimatedScore from '../animated-score';
+import {useLiveScores} from '../../lib/use-live-scores';
 import {livePresentation} from '../../lib/live-presentation';
 import {orderScoreboardGames} from '../../lib/scoreboard-order';
 import type {PlanTier} from '../../lib/plan-catalog';
-import {ResearchIdentity,useResearchDirectory} from './data';
+import {ResearchIdentity} from './data';
+import ProductHeader from '../product-header';
+import WorkspaceMobileNavigation from '../workspace-mobile-navigation';
 import styles from './editorial.module.css';
 import chrome from './workspace-chrome.module.css';
-import WorkspaceMobileNavigation from '../workspace-mobile-navigation';
-
-const links=[{href:'/radar',label:'Radar',icon:ChartNoAxesColumn},{href:'/explorar',label:'Jugadores',icon:UsersRound},{href:'/jornada',label:'Jornada',icon:CalendarDays},{href:'/seguimiento',label:'Seguimiento',icon:Bookmark},{href:'/comunidad',label:'Comunidad',icon:MessagesSquare}];
-const analysisLinks=[{href:'/mesa',label:'Mesa de análisis',icon:PanelsTopLeft},{href:'/comparador',label:'Comparador',icon:Columns3},{href:'/a-ciegas',label:'A ciegas',icon:ScanEye}];
-function ResearchSearch(){
- const dialog=useRef<HTMLDialogElement>(null),input=useRef<HTMLInputElement>(null),[open,setOpen]=useState(false),[query,setQuery]=useState(''),[active,setActive]=useState(0),router=useRouter();
- const {data,error,reload}=useResearchDirectory(open);
- const normalize=(s:string)=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),found=[...(data?.players??[]).filter(p=>normalize(p.name).includes(normalize(query))).slice(0,8).map(p=>({...p,team:false})),...(query.trim()?Object.entries(teamNames).filter(([id,name])=>normalize(id+' '+name).includes(normalize(query))).slice(0,4).map(([id,name])=>({id,name,team:true})):[])];
- function close(){dialog.current?.close();setOpen(false);}
- function select(id:string,team=false){close();router.push(team?'/equipos/'+id:'/mesa?players='+id);}
- useEffect(()=>{const listener=(event:KeyboardEvent)=>{if(event.key==='/'&&!(event.target as HTMLElement).closest('input,textarea,select,[contenteditable]')){event.preventDefault();setOpen(true);dialog.current?.showModal();input.current?.focus();}};document.addEventListener('keydown',listener);return()=>document.removeEventListener('keydown',listener);},[]);
- return <><button className={styles.searchTrigger} aria-label="Buscar jugadores" onClick={()=>{setOpen(true);dialog.current?.showModal();input.current?.focus();}}><Search size={19}/><span>Buscar jugadores o equipos</span><kbd>/</kbd></button><dialog className={styles.searchDialog} ref={dialog} onClose={()=>setOpen(false)} onClick={event=>{if(event.target===event.currentTarget)close();}} aria-label="Buscar jugadores"><div className={styles.dialogHead}><strong>BUSCAR EN STATLANE</strong><button className={styles.iconButton} onClick={close} aria-label="Cerrar búsqueda"><X size={20}/></button></div><input ref={input} aria-label="Jugador o equipo" placeholder="Jugador o equipo" value={query} onChange={event=>{setQuery(event.target.value);setActive(0);}} onKeyDown={event=>{if(event.key==='ArrowDown'){event.preventDefault();setActive(i=>Math.min(found.length-1,i+1));}if(event.key==='ArrowUp'){event.preventDefault();setActive(i=>Math.max(0,i-1));}if(event.key==='Enter'&&found[active]){event.preventDefault();select(found[active].id,found[active].team);}}}/>{open&&<div className={styles.searchResults}>{found.map((p,i)=><button key={p.id} data-active={active===i} onClick={()=>select(p.id,p.team)}><span>{p.name}<small>{p.team?'Equipo NBA':'Jugador NBA'}</small></span><ArrowUpRight size={17}/></button>)}{!data&&!error&&<p>Cargando jugadores…</p>}{error&&<button onClick={reload}>Reintentar búsqueda</button>}{data&&!found.length&&<p>No encontramos coincidencias.</p>}</div>}</dialog></>;
-}
 function ScoreTicker(){
  const [expanded,setExpanded]=useState(false),gamesId=useId(),{feed,failed,now}=useLiveScores(),age=feed?now-Date.parse(feed.fetchedAt??''):Infinity,available=feed&&age>=-5000&&age<300000,stale=failed||feed?.status!=='ready'||age>90000;
  const games=available?orderScoreboardGames(feed.games).slice(0,8):[];
  return <section className={`${styles.ticker} ${chrome.scoreTicker}`} data-live={!stale&&games.some(g=>g.state==='live')} aria-label="Jornada NBA"><span className={styles.tickerLabel}>{!stale&&games.some(g=>g.state==='live')?'EN JUEGO':'JORNADA NBA'}</span><div tabIndex={0} id={gamesId} aria-label="Deslizar marcadores" className={styles.tickerGames}>{games.slice(0,expanded?8:3).map(g=><Link key={g.id} href={'/partidos/'+(g.nbaId??'espn-'+g.id)+'?matchTab=live'}><TeamLogo team={g.away} size={22}/><b>{g.away}</b><strong><AnimatedScore value={g.awayScore} enabled={!stale&&g.state==='live'}/> — <AnimatedScore value={g.homeScore} enabled={!stale&&g.state==='live'}/></strong><b>{g.home}</b><TeamLogo team={g.home} size={22}/><small data-state={livePresentation(g,{fresh:!stale,failed}).tone}>{g.state==='final'?'Final':stale?livePresentation(g,{fresh:false,failed}).label:g.state==='scheduled'?new Date(g.startsAt).toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})+' ARG':g.state==='live'&&/entretiempo/i.test(g.detail)?'Entretiempo':g.state==='live'?'En vivo · '+g.detail:g.detail}</small></Link>)}{!games.length&&<Link href="/jornada">{failed?'Consultar calendario':'Ver la jornada'}<ArrowUpRight size={14}/></Link>}</div>{games.length>3&&<button className={chrome.tickerExpand} aria-label={expanded?'Contraer marcadores':'Expandir marcadores'} aria-expanded={expanded} aria-controls={gamesId} onClick={()=>setExpanded(!expanded)}>{expanded?'Menos':'+'+(games.length-3)}<ChevronDown size={14}/></button>}</section>;
 }
+
 export default function EditorialShell({children,name,tier,accountScope='guest'}:{children:React.ReactNode;name:string|null;tier:PlanTier;accountScope?:string}){
- const path=usePathname(),menu=useRef<HTMLDetailsElement>(null);
- useEffect(()=>{menu.current?.removeAttribute('open');},[path]);
- useLayoutEffect(()=>{document.body.dataset.design='editorial';return()=>{document.body.dataset.design='studio';};},[]);
- useEffect(()=>{const outside=(event:PointerEvent)=>{if(menu.current?.open&&!menu.current.contains(event.target as Node))menu.current.open=false;};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[]);
- const title=[...links,...analysisLinks].find(link=>link.href===path)?.label??'Statlane';
- return <ResearchIdentity.Provider value={{name,tier}}><div className={styles.shell+' '+chrome.frame} data-product-workspace>
-  <a className={styles.skip} href="#research-content">Saltar al contenido</a>
-  <header className={styles.masthead+' '+chrome.masthead}><Link href="/radar" className={styles.wordmark} aria-label="Statlane, Radar" data-seasonal-logo><svg className={styles.brandIcon} viewBox="0 0 24 26" aria-hidden="true"><path d="M21 2 3 8v5l12 4-12 4v3l18-6v-5L9 9l12-4Z" fill="currentColor"/></svg>STATLANE</Link><div className={chrome.workspaceTitle}><span>STATLANE / NBA</span><strong>{title}</strong></div>
-   <div className={styles.headerActions}><ResearchSearch/><ThemeToggle/><CommunityChatDock key={accountScope} accountScope={accountScope} authenticated={!!name} launcherMode="inline"/><details ref={menu} className={styles.account} onClick={event=>{if(event.target instanceof Element&&event.target.closest('a[href]'))event.currentTarget.open=false;}} onKeyDown={event=>{if(event.key==='Escape'&&menu.current){menu.current.open=false;menu.current.querySelector('summary')?.focus();}}}><summary aria-label="Abrir menú de cuenta"><UserRound size={20}/><span>{name?name.split(' ')[0]:'Mi cuenta'}</span><ChevronDown size={14}/></summary><div><strong>{name??'Tu cuenta'}</strong>{!name?<Link href={'/login?return_to='+encodeURIComponent(path)}>Ingresar / Crear cuenta</Link>:<><Link href="/cuenta">Cuenta y suscripción</Link><Link href="/perfil">Mi perfil</Link></>}<Link href="/jornada">Jornada NBA</Link><Link href="/seguimiento">Seguimiento</Link><Link href="/comunidad">Comunidad</Link><Link href="/explorar">Todas las estadísticas</Link><Link href="/planes">Planes</Link><Link href="/ayuda">Ayuda</Link>{name&&<Link href="/logout">Cerrar sesión</Link>}</div></details></div>
-  </header>
-  <aside className={chrome.rail}><Link href="/radar" className={chrome.railBrand} data-seasonal-logo aria-label="Statlane, inicio"><svg viewBox="0 0 24 26" aria-hidden="true"><path d="M21 2 3 8v5l12 4-12 4v3l18-6v-5L9 9l12-4Z" fill="currentColor"/></svg><span>STATLANE</span></Link><span className={chrome.railLabel}>TU ESPACIO NBA</span><nav className={styles.workspaceNav+' '+chrome.navigation} aria-label="Herramientas de Statlane">{links.map(({href,label,icon:Icon})=><Link key={href} href={href} title={label} aria-current={path===href?'page':undefined}><Icon size={18}/><span>{label}</span></Link>)}<span className={chrome.navDivider}>ANÁLISIS</span>{analysisLinks.map(({href,label,icon:Icon})=><Link key={href} href={href} title={label} aria-current={path===href?'page':undefined}><Icon size={18}/><span>{label}</span></Link>)}</nav><div className={chrome.railBottom}><Link href="/cuenta" aria-label="Mi cuenta"><UserRound size={17}/><span>Mi cuenta</span></Link><Link href="/ayuda" aria-label="Ayuda y soporte"><LifeBuoy size={17}/><span>Ayuda y soporte</span></Link><Link href="/" aria-label="Volver al inicio"><ArrowLeft size={17}/><span>Volver al inicio</span></Link></div></aside>
-  {path!=='/jornada'&&<ScoreTicker/>}<main key={path} className={styles.main+' '+chrome.body} id="research-content">{children}</main><footer className={styles.footer+' '+chrome.pageFooter}><span>STATLANE / NBA</span><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><Link href="/ayuda">Ayuda</Link><Link href="/partners">Afiliados</Link></div></footer><WorkspaceMobileNavigation path={path} chatAvailable/>
- </div></ResearchIdentity.Provider>;
+ const path=usePathname();useLayoutEffect(()=>{document.body.dataset.design='editorial';return()=>{document.body.dataset.design='studio';};},[]);
+ return <ResearchIdentity.Provider value={{name,tier}}><div className={styles.shell+' '+chrome.frame} data-product-workspace><a className={styles.skip} href="#research-content">Saltar al contenido</a><ProductHeader path={path} name={name} tier={tier} accountScope={accountScope} chat/>{path!=='/jornada'&&<ScoreTicker/>}<main key={path} className={styles.main+' '+chrome.body} id="research-content">{children}</main><footer className={styles.footer+' '+chrome.pageFooter}><span>STATLANE / NBA</span><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><Link href="/ayuda">Ayuda</Link><Link href="/partners">Afiliados</Link></div></footer><WorkspaceMobileNavigation path={path} chatAvailable/></div></ResearchIdentity.Provider>;
 }

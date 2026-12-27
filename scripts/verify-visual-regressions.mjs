@@ -23,13 +23,13 @@ export async function verifyVisualRegressions({page,width,origin,output}){
  const brokenPortrait=/\/api\/nba\/headshot\/2544\?size=large$/;
  await page.route(brokenPortrait,route=>route.fulfill({status:404,body:''}));
  await page.reload();
- const mainPhoto=page.getByRole('region',{name:'Análisis del jugador',exact:true}).locator('.catalog-photo');
+ const mainPhoto=page.locator('#research-content .catalog-photo').first();
  await mainPhoto.locator(':scope>span').waitFor();
- await page.waitForFunction(()=>document.querySelector('[aria-label="Análisis del jugador"] .catalog-photo')?.getAttribute('data-image-state')==='failed');
+ await page.waitForFunction(()=>document.querySelector('#research-content .catalog-photo')?.getAttribute('data-image-state')==='failed');
  await page.getByRole('button',{name:'Agregar o quitar jugadores',exact:true}).click();
  await page.getByRole('dialog',{name:'Elegir jugadores de la mesa',exact:true}).getByRole('button',{name:/Stephen Curry/}).click();
  await page.getByRole('heading',{name:'Stephen Curry',exact:true}).waitFor();
- await page.waitForFunction(()=>document.querySelector('[aria-label="Análisis del jugador"] .catalog-photo')?.getAttribute('data-image-state')==='loaded');
+ await page.waitForFunction(()=>document.querySelector('#research-content .catalog-photo')?.getAttribute('data-image-state')==='loaded');
  assert.match(await mainPhoto.locator('img').getAttribute('src'),/201939/,'A different player recovers from an earlier failed photo');
  await page.unroute(brokenPortrait);
 

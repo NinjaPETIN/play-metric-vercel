@@ -1,4 +1,4 @@
-import NextImage from 'next/image';
+import BrandWordmark from '../components/brand-wordmark';
 import Link from 'next/link';
-export function AuthLogo({className=''}:{className?:string}={}){return <Link data-seasonal-logo className={'pm-auth-logo '+className} href="/"><NextImage src="/statlane-mark.svg" width="22" height="26" alt=""/>STATLANE</Link>}
+export function AuthLogo({className=''}:{className?:string}={}){return <Link data-seasonal-logo className={'pm-auth-logo '+className} href="/"><BrandWordmark/></Link>}
 export function GoogleIcon(){return <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="white"/><path fill="#4285F4" d="M19 12.2c0-.5 0-1-.1-1.5H12v2.8h4a3.5 3.5 0 0 1-1.5 2.2v1.8h2.4c1.4-1.3 2.1-3.1 2.1-5.3Z"/><path fill="#34A853" d="M12 19.3c2 0 3.7-.7 4.9-1.8l-2.4-1.8c-.6.4-1.5.7-2.5.7-1.9 0-3.5-1.3-4.1-3H5.4v1.9c1.2 2.4 3.7 4 6.6 4Z"/><path fill="#FBBC05" d="M7.9 13.4a4.5 4.5 0 0 1 0-2.8V8.7H5.4a7.3 7.3 0 0 0 0 6.6Z"/><path fill="#EA4335" d="M12 7.6c1.1 0 2 .4 2.8 1.1l2.1-2.1A7.1 7.1 0 0 0 12 4.7c-2.9 0-5.4 1.6-6.6 4l2.5 1.9c.6-1.7 2.2-3 4.1-3Z"/></svg>}

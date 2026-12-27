@@ -50,17 +50,11 @@ html[data-theme=light] {
 html[data-theme] body[data-design=studio] {
   --studio-radius:14px;
   --studio-shadow:var(--surface-shadow);
-  font-family:Poppins,Arial,sans-serif;
+  font-family:var(--ui-font,system-ui);
   text-rendering:optimizeLegibility;
   -webkit-font-smoothing:antialiased;
 }
-html[data-theme] body[data-design=studio] :is(h1,h2) {
-  font-family:Poppins,Arial,sans-serif;
-  font-weight:700;
-  letter-spacing:-.04em;
-  line-height:1.25;
-  text-wrap:balance;
-}
+
 html[data-theme] body[data-design=studio] :is(h3,h4) {
   letter-spacing:-.02em;
   line-height:1.45;
@@ -140,13 +134,13 @@ html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-fea
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-featured-photos figcaption {color:var(--text);font-weight:600;font-size:12px;padding:8px}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .team-overview-hero {background:linear-gradient(115deg,var(--panel),var(--soft))}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover {border:1px solid var(--border);border-radius:16px;box-shadow:var(--surface-shadow)}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.edition-stories h2,.edition-stories h3) {font-family:Poppins,Arial,sans-serif;text-transform:none;font-size:clamp(21px,1.7vw,28px);line-height:1.4}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.edition-stories h2,.edition-stories h3) {font-family:var(--ui-font,system-ui);text-transform:none;font-size:clamp(21px,1.7vw,28px);line-height:1.4}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next #arena-title {font:700 clamp(32px,3.7vw,60px)/1.16 Poppins,Arial,sans-serif;letter-spacing:-.055em}
 html[data-theme] body[data-design=studio] :is(.plan-card,.account-panel,.billing-section,.admin-kpi,.affiliate-card,.affiliate-panel,.elite-panel,.elite-library-card,.elite-report,.elite-selection) {border-color:var(--border);border-radius:14px;box-shadow:var(--surface-shadow);background:var(--panel)}
-html[data-theme] body[data-design=studio] :is(.account-content,.elite-workspace,.affiliate-page,.pricing-studio) :is(h1,h2) {font-family:Poppins,Arial,sans-serif;letter-spacing:-.04em}
+html[data-theme] body[data-design=studio] :is(.account-content,.elite-workspace,.affiliate-page,.pricing-studio) :is(h1,h2) {font-family:var(--ui-font,system-ui);letter-spacing:-.04em}
 html[data-theme] body[data-design=studio] .pricing-tier {padding:28px 24px}
 html[data-theme] body[data-design=studio] .pricing-tier.tier-elite {border-color:color-mix(in srgb,var(--brand-link) 70%,var(--border));background:linear-gradient(160deg,var(--surface-raised),var(--panel))}
-html[data-theme] body[data-design=studio] .pricing-price>strong {font-family:Poppins,Arial,sans-serif;font-weight:700;letter-spacing:-.055em}
+html[data-theme] body[data-design=studio] .pricing-price>strong {font-family:var(--ui-font,system-ui);font-weight:700;letter-spacing:-.055em}
 html[data-theme] body[data-design=studio] .pricing-quick-nav {border-radius:12px;background:var(--panel)}
 html[data-theme] body[data-design=studio] .account-sidebar nav a {border-radius:9px}
 html[data-theme] body[data-design=studio] .admin-kpi>span {font-size:12px;letter-spacing:0}
@@ -177,13 +171,12 @@ html[data-theme] body[data-design=studio] :is(.filter-help,.pricing-tier-footnot
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .bosque-live{border:1px solid var(--border);border-radius:14px;background:var(--bosque-live);color:var(--bosque-live-text);box-shadow:var(--surface-shadow)}
 
 /* Explicit section roots outrank the legacy condensed-heading rule. */
-html[data-theme] body[data-design=studio] :is(.app.editorial.statlane-next,[data-access-workspace],[data-public-workspace],[data-social-workspace],[data-community-chat],[role=dialog],.account-content,.affiliate-page,.plans-page,.elite-workspace,.info-page,.route-recovery) :is(h1,h2){font-family:Poppins,Arial,sans-serif}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font:700 clamp(32px,3.7vw,60px)/1.16 Poppins,Arial,sans-serif;letter-spacing:-.055em;text-transform:none}
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-cover h2{font:700 clamp(20px,1.8vw,28px)/1.3 Poppins,Arial,sans-serif;letter-spacing:-.035em;text-transform:none}
-html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.logo,.logo>span){font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+html[data-theme] body[data-design=studio] .app.editorial.statlane-next :is(.logo,.logo>span){font-family:var(--ui-font,system-ui);font-weight:800;letter-spacing:-.045em}
 @media(max-width:760px){html[data-theme] body[data-design=studio] .app.editorial.statlane-next .edition-opening #arena-title{font-size:clamp(30px,8vw,42px)}}
 
-html[data-theme] body[data-design=studio] .pm-auth-logo{font-family:Poppins,Arial,sans-serif;font-weight:800;letter-spacing:-.045em}
+html[data-theme] body[data-design=studio] .pm-auth-logo{font-family:var(--ui-font,system-ui);font-weight:800;letter-spacing:-.045em}
 
 html[data-theme] body[data-design=studio] .app.editorial.statlane-next:has(.has-player-profile) .research-player .research-kpis>div{padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised)}
 @media(max-width:760px){

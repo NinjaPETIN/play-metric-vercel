@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {join} from 'node:path';
 export async function verifyPublicProduct({page,width,origin,output}){
  await page.goto(origin+'/');const hero=page.locator('[data-landing-rotation]');await hero.waitFor();await page.evaluate(()=>document.fonts.ready);
- assert.ok(await page.locator('h1').first().evaluate(e=>getComputedStyle(e).fontFamily.includes('Poppins')),'The public landing shares the product typography');
+ assert.ok(await page.locator('h1').first().evaluate(e=>getComputedStyle(e).fontFamily.includes('Manrope')),'The public landing shares the product typography');
  for(const theme of ['dark','light']){await page.evaluate(t=>{document.documentElement.dataset.theme=t;localStorage.setItem('statlane:theme',t);},theme);await page.waitForTimeout(150);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Public layout fits the viewport');if(width>760){const portrait=await page.locator('[data-hero-portraits]').boundingBox(),chart=await page.locator('[data-hero-preview][data-active=true]').boundingBox();assert.ok(portrait.x+portrait.width<=chart.x+23,'Portrait is beside the desktop chart');}await page.screenshot({path:join(output,'product-landing-'+theme+'-'+width+'.png')});}
  assert.equal(await hero.getByRole('link',{name:'Explorar estadísticas',exact:true}).getAttribute('href'),'/radar');
  if(width===1440||width===390){const slide=await hero.getAttribute('data-slide');await page.waitForFunction(old=>document.querySelector('[data-landing-rotation]').getAttribute('data-slide')!==old,slide,{timeout:20000});}

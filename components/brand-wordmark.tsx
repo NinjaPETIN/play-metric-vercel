@@ -1,0 +1,1 @@
+export default function BrandWordmark(){return <><svg width="22" height="26" viewBox="0 0 24 26" aria-hidden="true" style={{color:'var(--ui-action)'}}><path d="M21 2 3 8v5l12 4-12 4v3l18-6v-5L9 9l12-4Z" fill="currentColor"/></svg><span style={{color:'var(--ui-text)'}}>statlane<span style={{color:'var(--ui-link)'}}>.</span></span></>;}

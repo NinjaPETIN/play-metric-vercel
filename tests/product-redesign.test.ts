@@ -11,10 +11,10 @@ test('analysis inspector reflects the current line, direction, sample and venue 
  assert.match(html,/aria-pressed="true">Menos de/);assert.match(html,/17 partidos con datos/);
  assert.match(html,/Más filtros y compañero/);
 });
-test('navigation exposes all destinations with exactly one current page and comparison remains an action',()=>{
- const html=renderToStaticMarkup(createElement(ProductNavigation,{view:'calendar',onCompare:()=>{}}));
+test('navigation exposes every canonical workspace with exactly one current page',()=>{
+ const html=renderToStaticMarkup(createElement(ProductNavigation,{view:'calendar'}));
  assert.equal((html.match(/aria-current="page"/g)??[]).length,1);
- assert.match(html,/<a[^>]*aria-current="page"[^>]*href="\/\?view=calendar"/);
- for(const href of ['/radar','/mesa','/a-ciegas','/?view=favorites','/comunidad'])assert.ok(html.includes('href="'+href+'"'));
- assert.match(html,/<button[^>]*class="product-compare"/);
+ assert.match(html,/<a[^>]*aria-current="page"[^>]*href="\/jornada"/);
+ for(const href of ['/radar','/explorar','/mesa','/a-ciegas','/seguimiento','/comunidad','/comparador'])assert.ok(html.includes('href="'+href+'"'));
+ assert.ok(html.includes('href="/comparador"'));
 });

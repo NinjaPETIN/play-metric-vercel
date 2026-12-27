@@ -1,6 +1,6 @@
 
 .shell{--e-bg:var(--ui-bg);--e-panel:var(--ui-panel);--e-text:var(--ui-text);--e-muted:var(--ui-muted);--e-line:var(--ui-border);--e-accent:var(--ui-link);--e-action:var(--ui-action);--e-wash:var(--ui-soft);--e-negative:var(--ui-negative);--e-positive:var(--ui-positive);--bg:var(--e-bg);--panel:var(--e-panel);--text:var(--e-text);--muted:var(--e-muted);--border:var(--e-line);--soft:var(--e-wash);--green:var(--e-positive);--red:var(--e-negative);background:var(--e-bg);color:var(--e-text);font:400 14px/1.55 var(--ui-font,system-ui);min-height:100dvh;padding:0 clamp(20px,3vw,56px);isolation:isolate;overflow-wrap:break-word}
-:global(html[data-theme=light]) .shell{--e-bg:#f3f6fb;--e-panel:#fff;--e-text:#18253b;--e-muted:#52647c;--e-line:#d4deeb;--e-accent:#2452c8;--e-action:#2757d7;--e-wash:#edf2f9;--e-negative:#ac3d4b;--e-positive:#087b5b;color-scheme:light}
+:global(html[data-theme=light]) .shell{color-scheme:light}
 .shell *{box-sizing:border-box}.shell :is(button,input,textarea,select){font:inherit}.shell :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--e-accent);outline-offset:4px}.shell button{cursor:pointer;color:inherit}.shell button:disabled{cursor:default;opacity:.5}.shell a{color:inherit;text-decoration:none}.shell :is(h1,h2,h3,p,figure){margin:0}
 .shell :is(input,select,textarea){color:var(--e-text);background:var(--e-panel);border:1px solid var(--e-line);border-radius:9px;min-height:44px;padding:10px 12px;max-width:100%;min-width:0;font:inherit}.shell textarea{resize:vertical;line-height:1.6}.shell :is(ul,ol){padding:0;list-style:none}.shell small{line-height:1.45}.shell img{max-width:100%}
 .skip{position:fixed;top:8px;left:8px;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;z-index:1000;background:var(--e-panel)}
@@ -49,7 +49,7 @@
 .evidence :global(.shot-court-legend)>span{display:flex;align-items:center;gap:6px}.evidence :global(.shot-court-legend) i:global(.missed){background:var(--e-negative)}
 @media(max-width:760px){.evidence :global(.shot-court-filters)>button{min-height:44px;padding:10px 4px}.evidence :global(.shot-court-selects)>select{min-height:44px}}
 .savedDesks{display:grid;margin-top:10px}.savedDesks>a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:76px;padding:14px 0;border-bottom:1px solid var(--e-line)}.savedDesks b{font-size:14px}.savedDesks small{display:block;color:var(--e-muted);margin-top:5px;font-size:12px}.comparisonLine{font-size:9px;white-space:nowrap;font:10px var(--ui-font,system-ui);color:var(--e-muted)}
-.shell.shell a{color:inherit}.shell.shell .actionLink{color:var(--e-accent)}.deskName{display:flex;align-items:center;gap:8px;min-width:0}.deskName :global(.player-injury-badge){display:inline-flex;align-items:center;flex-shrink:0}.deskName :global(.player-injury-badge)>button{display:grid;place-items:center;width:32px;height:38px;padding:4px;border:0;background:transparent;color:#e45951}.plotBars>button[data-outcome=neutral][data-active=true] .bar{background:var(--e-action)}
+.shell.shell .actionLink{color:var(--e-accent)}.deskName{display:flex;align-items:center;gap:8px;min-width:0}.deskName :global(.player-injury-badge){display:inline-flex;align-items:center;flex-shrink:0}.deskName :global(.player-injury-badge)>button{display:grid;place-items:center;width:32px;height:38px;padding:4px;border:0;background:transparent;color:#e45951}.plotBars>button[data-outcome=neutral][data-active=true] .bar{background:var(--e-action)}
 @media(min-width:1800px){.dossier h1{font-size:52px}}@media(max-width:1100px) and (min-width:761px){.dossier h1{font-size:32px}}@media(max-width:760px){.dossier h1{font-size:36px}.deskName{gap:5px}.deskName :global(.player-injury-badge)>button{width:30px;height:44px}.barValue{padding-inline:1px;font-size:9px}}@media(max-width:360px){.dossier h1{font-size:33px}}
 .searchDialog[open]{animation:pageEnter 160ms cubic-bezier(.22,1,.36,1)}.sheet[open]{animation:sheetEnter 180ms cubic-bezier(.22,1,.36,1)}.account[open]>div{transform-origin:top right;animation:pageEnter 140ms ease-out}
 @keyframes sheetEnter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -107,43 +107,10 @@
 
 @media(min-width:761px){.deskTop{padding-block:12px}}
 
-/* Shared research language: readable controls, stable data, deliberate motion. */
-.shell.shell{font-family:var(--ui-font,system-ui);font-weight:400}
-.shell :is(h1,h2,h3){font-family:var(--ui-font,system-ui);font-weight:600}
-.shell .primary{border-radius:10px;box-shadow:0 3px 10px #315be61a;font-size:12px;font-weight:600;min-height:44px}
-.shell .secondary,.shell .textButton{border-radius:10px;font-size:12px}
-.shell .iconButton{border:1px solid var(--e-line);border-radius:10px;background:var(--e-panel)}
-.shell .deskTop{padding-block:16px;gap:10px}
-.shell .deskTop>strong{font:500 10px/1.5 var(--ui-font,system-ui);letter-spacing:.09em;color:var(--e-muted)}
-.shell .evidence{padding:20px}
-.shell .evidence>h2{font:600 12px/1.5 var(--ui-font,system-ui);letter-spacing:-.025em;margin-bottom:15px}
-.shell .evidence h3{font-size:16px;letter-spacing:-.035em}
-.shell .evidence :global(.player-shot-court){border:0;box-shadow:none;background:transparent}
-.shell .searchDialog{border-radius:17px;padding:23px;background:var(--e-panel);border-color:var(--e-line);box-shadow:0 30px 100px #02071655}
-.shell .searchDialog h2{font-size:20px;letter-spacing:-.04em;font-weight:600}
-.shell .searchDialog input{border-radius:10px;background:var(--e-bg);font-size:14px}
-.shell .dialogHead{margin-bottom:20px}
-.shell .addPlayers>button{border-radius:10px;margin-block:3px;border-bottom:0;min-height:64px}
-.shell .addPlayers>button:hover{background:var(--e-wash)}
-.shell .filterForm{gap:17px}
-.shell .filterForm label{font-size:11px;color:var(--e-muted)}
-.shell .filterForm :is(input,select){border-radius:10px;background:var(--e-bg)}
-.shell .gameDetail{background:var(--e-bg);border:1px solid var(--e-line);border-radius:10px;padding:12px 14px;gap:10px;font-size:11px;min-width:0}
-.shell .gameDetail b{color:var(--e-text);font-size:13px;font-weight:600}
-.shell .bar{border-radius:5px 5px 1px 1px;box-shadow:inset 0 1px #ffffff30}
-.shell .barValue{font:600 11px/1.2 var(--ui-font,system-ui);letter-spacing:-.02em}
-.shell .plotBars button{isolation:isolate}
-.shell .plotBars button[data-active=true]::before{content:'';position:absolute;inset:-10px -3px -3px;background:color-mix(in srgb,var(--e-accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--e-accent) 18%,transparent);border-radius:7px;z-index:-1;pointer-events:none}
-.shell .plotBars button[data-active=true] .bar{outline:2px solid var(--e-accent);outline-offset:3px}
-.shell .threshold{opacity:.85}
-.shell .threshold>span{border-radius:5px;font:600 10px/1.4 var(--ui-font,system-ui)}
-.shell .minuteTrack{padding-top:16px;margin-top:18px;border-top:1px solid var(--e-line)}
-.shell .minuteTrack>strong{font-size:9px;letter-spacing:.1em;font-weight:500}
-.shell .minuteTrack button>i{border-radius:4px 4px 1px 1px;background:var(--e-wash)}
-.shell .minuteTrack button[data-active=true]>i{background:var(--e-accent)}
-.shell .restoredTools{border-radius:13px}
-.shell .mobileEvidence>button{border-radius:10px;background:var(--e-bg);font-size:12px}
-.shell .joinBanner{border-radius:10px;font-size:12px;line-height:1.6}
-@media(max-width:760px){.shell .evidence{padding:15px}.shell .deskTop{padding-block:13px}.shell .searchDialog{padding:18px;border-radius:16px}.shell .searchDialog input{font-size:16px}.shell .gameDetail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;font-size:10px}.shell .barValue{font-size:10px}.shell .plotBars button[data-active=true]::before{inset:-8px -2px -2px;border-radius:5px}}
-@media(prefers-reduced-motion:no-preference){.shell .bar{animation:research-bar-enter 420ms var(--ui-ease);transform-origin:50% 100%}.shell .plotBars button .bar{transition:filter 160ms ease,outline-color 160ms ease}.shell .plotBars button:hover .bar{filter:brightness(1.12)}@keyframes research-bar-enter{from{transform:scaleY(.75);opacity:.6}to{transform:scaleY(1);opacity:1}}}
-@media(max-width:760px){.shell .deskTop{padding-block:10px}.shell .deskTop>strong{display:none}.shell .deskTop>div{margin-left:auto}}
+
+/* Shared research primitives used by the rebuilt workspaces. */
+.shell .primary,.shell .secondary,.shell .textButton,.shell .iconButton{border-radius:5px;box-shadow:none;font-family:var(--ui-font)}.shell .primary{min-height:42px;font-size:12px;font-weight:650}.shell .iconButton{border:1px solid var(--e-line);background:var(--e-panel)}
+.shell .deskTop{padding:0 0 18px;gap:12px}.shell .deskTop>strong{font:650 10px/1.5 var(--ui-font);letter-spacing:.1em;color:var(--e-muted)}.shell .evidence>h2{font:650 12px/1.5 var(--ui-font);margin-bottom:16px}.shell .evidence h3{font-size:17px;letter-spacing:-.04em}.shell .evidence :global(.player-shot-court){border:0;background:transparent;box-shadow:none}.shell .searchDialog{border-radius:9px;padding:24px;background:var(--e-panel);border-color:var(--e-line)}.shell .searchDialog h2{font:650 25px/1.2 var(--ui-font);letter-spacing:-.05em}.shell .searchDialog input{background:var(--e-bg);border-radius:5px}.shell .dialogHead{margin-bottom:19px}.shell .addPlayers>button{min-height:63px;border:0;border-bottom:1px solid var(--e-line);border-radius:0;background:none}.shell .addPlayers>button:hover{background:var(--e-wash)}.shell .filterForm{gap:18px}.shell .filterForm label{font-size:11px;color:var(--e-muted)}.shell .filterForm :is(input,select){border-radius:4px;background:var(--e-bg)}
+.shell .bar{border-radius:2px 2px 0 0;box-shadow:none}.shell .barValue{font:650 11px/1.2 var(--ui-font);letter-spacing:-.03em}.shell .plotBars button{isolation:isolate}.shell .plotBars button[data-active=true]::before{content:'';position:absolute;inset:-8px -3px -2px;background:color-mix(in srgb,var(--e-accent) 6%,transparent);border-inline:1px solid color-mix(in srgb,var(--e-accent) 16%,transparent);z-index:-1;pointer-events:none}.shell .gameDetail{background:var(--e-bg);border:0;border-block:1px solid var(--e-line);border-radius:0;padding:13px 14px;font:550 11px/1.5 var(--ui-font);gap:12px}.shell .gameDetail b{font-size:13px;font-weight:750}.shell .threshold>span{border-radius:3px;font:700 10px/1.4 var(--ui-font)}.shell .minuteTrack{padding-top:17px;border-top:1px solid var(--e-line);margin-top:20px}.shell .minuteTrack>strong{font-size:9px;letter-spacing:.1em}.shell .minuteTrack button>i{background:var(--e-wash);border-radius:2px 2px 0 0}.shell .minuteTrack button[data-active=true]>i{background:var(--e-accent)}.shell .restoredTools{border-radius:0}.shell .joinBanner{border-radius:4px;font-size:12px}
+@media(max-width:760px){.shell .deskTop{padding-bottom:13px}.shell .deskTop>strong{display:none}.shell .deskTop>div{margin-left:auto}.shell .searchDialog{padding:18px;border-radius:9px}.shell .searchDialog input{font-size:16px}.shell .gameDetail{display:grid;grid-template-columns:minmax(0,1fr) auto;font-size:10px;gap:7px 12px;padding:12px}.shell .barValue{font-size:10px}}
+@media(prefers-reduced-motion:no-preference){.shell .bar{animation:research-bar-rise 380ms var(--ui-ease);transform-origin:50% 100%}@keyframes research-bar-rise{from{opacity:.65;scale:1 .8}to{opacity:1;scale:1 1}}}

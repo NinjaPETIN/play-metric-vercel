@@ -2,7 +2,7 @@
 @font-face{font-family:StatlaneScore;src:url('/fonts/barlow-condensed-latin-700.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 html[data-theme=dark]{--bg:#101218;--panel:#191d27;--soft:#202633;--border:#343b4c;--text:#f4f5f9;--muted:#aeb8ca;--text-secondary:#aeb8ca;--brand:#9d86f7;--brand-action:#7955d7;--brand-link:#b49bff;--chart-hit:#42cba5;--chart-miss:#ef7485;--green:#42cba5;--red:#ef7485}
 html[data-theme=light]{--bg:#f3f5f9;--panel:#fff;--soft:#edf0f6;--border:#d5dce7;--text:#192235;--muted:#566279;--text-secondary:#566279;--brand:#7955d7;--brand-action:#7955d7;--brand-link:#6741bc;--chart-hit:#168464;--chart-miss:#b63e59;--green:#168464;--red:#b63e59}
-body[data-design=studio]{--studio-space:clamp(16px,1.5vw,24px);--studio-radius:12px;font-family:Poppins,Arial,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+body[data-design=studio]{--studio-space:clamp(16px,1.5vw,24px);--studio-radius:12px;font-family:var(--ui-font,system-ui);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
 body[data-design=studio] :is(button,input,select,textarea){font-family:inherit}
 body[data-design=studio] :is(input,select,textarea){color-scheme:inherit}
 body[data-design=studio] :is(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--brand-link);outline-offset:4px}
@@ -17,7 +17,7 @@ body[data-design=studio] .app.editorial.statlane-next .button:not(.subtle):not(.
 body[data-design=studio] .app.editorial.statlane-next .button.subtle{background:transparent;color:var(--text);border-color:var(--border);box-shadow:none}
 body[data-design=studio] .app.editorial.statlane-next :is(.card,.player-card,.research-section,.lab-inspector,.reference-stats-card,.stat-result-card,.team-box-score,.team-overview-hero,.live-recent-panel,.live-box-team){background:var(--panel);background-image:none;border-color:var(--border);border-radius:12px;box-shadow:none}
 body[data-design=studio] .app.editorial.statlane-next :is(.heading h1,.team-overview-hero h1,.team-overview-hero h2){font-size:clamp(25px,2.5vw,36px);font-weight:700;line-height:1.2;letter-spacing:-.04em}
-body[data-design=studio] .app.editorial.statlane-next :is(.card h3,.research-section h3,.player-card h3){font-family:Poppins,Arial,sans-serif;font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.45}
+body[data-design=studio] .app.editorial.statlane-next :is(.card h3,.research-section h3,.player-card h3){font-family:var(--ui-font,system-ui);font-size:17px;font-weight:600;letter-spacing:-.025em;line-height:1.45}
 body[data-design=studio] .app.editorial.statlane-next :is(.eyebrow,.news-eyebrow,.pricing-eyebrow){letter-spacing:.1em;font-size:10px;color:var(--muted)}
 body[data-design=studio] .app.editorial.statlane-next :is(.reference-primary-tabs,.profile-section-nav,.segmented){border-radius:9px;box-shadow:none}
 body[data-design=studio] .app.editorial.statlane-next.player-workspace .reference-primary-tabs button[aria-pressed=true],body[data-design=studio] .app.editorial.statlane-next .lab-inspector-direction button[aria-pressed=true]{background:var(--brand-action);color:#fff;border-color:transparent;box-shadow:inset 0 1px #ffffff18}
@@ -34,7 +34,7 @@ body[data-design=studio] .app.editorial.statlane-next :is(.lab-inspector,.profil
 body[data-design=studio] .app.editorial.statlane-next .lab-inspector h2{font-size:22px}
 body[data-design=studio] .app.editorial.statlane-next :is(.lab-inspector,.filter-panel,.analysis-quick-fields) :is(input:not([type=checkbox]):not([type=range]),select){background:var(--soft);border-color:var(--border);border-radius:8px;min-height:44px}
 /* Signed-in home: the existing headline, image, stories, news and score strip. */
-body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1{font-family:Poppins,Arial,sans-serif;font-size:clamp(35px,4.2vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.05em;margin-block:24px}
+body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1{font-family:var(--ui-font,system-ui);font-size:clamp(35px,4.2vw,68px);font-weight:700;line-height:1.1;letter-spacing:-.05em;margin-block:24px}
 body[data-design=studio] .app.editorial.statlane-next .edition-opening>h1 em{font-family:inherit;font-style:normal;font-weight:700;color:var(--brand-link)}
 body[data-design=studio] .app.editorial.statlane-next .edition-cover{border:1px solid var(--border);border-radius:12px;background:radial-gradient(ellipse at 65% 30%,#7754ba,#292338 75%);overflow:hidden}
 body[data-design=studio] .app.editorial.statlane-next .edition-cover>span{opacity:.08}
@@ -80,8 +80,8 @@ body[data-design=studio] .app.editorial.statlane-next :is(.live-play-list,.live-
 body[data-design=studio] .app.editorial.statlane-next :is(.live-box-team th,.live-box-team td){border-color:var(--border)}
 body[data-design=studio] .app.editorial.statlane-next .live-box-team thead th{background:var(--soft);color:var(--muted)}
 /* Account, plans, Elite library and affiliate/admin surfaces share the same system. */
-body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page,.elite-library){font-family:Poppins,Arial,sans-serif;color:var(--text)}
-body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page) :is(h1,h2,h3){font-family:Poppins,Arial,sans-serif;letter-spacing:-.035em;line-height:1.3}
+body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page,.elite-library){font-family:var(--ui-font,system-ui);color:var(--text)}
+body[data-design=studio] :is(.pricing-studio,.account-studio,.affiliate-page) :is(h1,h2,h3){font-family:var(--ui-font,system-ui);letter-spacing:-.035em;line-height:1.3}
 body[data-design=studio] :is(.pricing-studio .plan-card.pricing-tier,.account-panel,.affiliate-card,.affiliate-terms,.elite-item,.admin-stat,.admin-chart){background:var(--panel);background-image:none;border-color:var(--border);border-radius:12px;box-shadow:none}
 body[data-design=studio] .pricing-studio .pricing-hero h1{font-size:clamp(32px,4vw,52px);font-weight:700}
 body[data-design=studio] .pricing-studio .plan-card.pricing-tier{padding:26px 24px;border-radius:12px}
