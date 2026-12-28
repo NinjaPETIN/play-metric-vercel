@@ -20,6 +20,7 @@ import detail from './research-detail.module.css';
 import ResearchComparison from './comparison';
 import ResearchPlaceholder from './research-placeholder';
 import {savedAnalysisEvent} from './use-saved-analyses';
+import {useRecordResearch} from './use-recent-research';
 
 const RestoredTools=dynamic(()=>import('./restored-tools'),{loading:()=> <ResearchPlaceholder/>});
 const PlayerShotCourt=dynamic(()=>import('../player-shot-court'),{loading:()=> <ResearchPlaceholder kind="chart" label="Preparando mapa de tiro…"/>});
@@ -55,6 +56,7 @@ export default function Mesa({initial,initialBoard,comparisonFirst=false}:{initi
  const candidates=catalog.data?.players??[],defaultId=identity.name?(candidates.find(p=>p.id==='1628983')??candidates.find(p=>p.catalogStats?.points?.n))?.id:'2544',requested=selection.players.length?selection.players:defaultId?[defaultId]:[],ids=requested.slice(0,maximum);
  const source=useResearchPlayers(boardId&&!desk?[]:ids,selection.season,selection.competition),playerId=ids.includes(active)?active:ids[0],player=source.players.find(p=>p.id===playerId),named=candidates.find(p=>p.id===playerId),summary=player?researchSummary(player,selection):null,games=summary?.games??[],pool=player?researchSample(player,{...selection,last:0,excluded:[]}):[],chosen=games.find(g=>(g.gameId??g.date)===selectedGame)??games[0],chosenKey=chosen?(chosen.gameId??chosen.date):null,season=source.season??catalog.data?.season??new Date().getFullYear();
  const effective:ResearchSelection={...selection,players:ids,season},dirty=desk&&JSON.stringify(desk.selection)!==JSON.stringify(effective),currentNotes=desk?.notes.filter(note=>note.player===playerId)??[];
+ useRecordResearch(researchPath({...effective,players:player?[player.id]:[]}),player?.name??null,!!identity.name&&!!player&&!source.busy);
  function writeUrl(next:ResearchSelection,id=boardId){history.replaceState(null,'',(comparisonFirst?researchPath(next).replace('/mesa','/comparador'):researchPath(next))+(id?'&board='+id:''));}
  function choose(next:ResearchSelection){setSelection(next);setSelectedGame(null);setStatus('');if(!next.players.includes(active))setActive(next.players[0]??'');writeUrl(next);}
  useEffect(()=>{function restore(){const q=new URLSearchParams(location.search);setSelection(parseResearchSelection(q));setBoardId(/^[a-f0-9-]{36}$/.test(q.get('board')??'')?q.get('board'):null);setSelectedGame(null);}window.addEventListener('popstate',restore);return()=>window.removeEventListener('popstate',restore);},[]);
