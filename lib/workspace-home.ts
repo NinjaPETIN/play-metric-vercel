@@ -19,6 +19,14 @@ export function homeNextGame(games:CalendarGame[],team:string,now:number){
 }
 export function homePins(raw:string|null){return [...new Set((raw??'').split(',').filter(id=>/^\d{1,10}$/.test(id)))].slice(0,3);}
 export function homeChartScale(values:Array<number|null>,line:number|null){return Math.max(1,Number.isFinite(line)?line??0:0,...values.filter((v):v is number=>v!==null&&Number.isFinite(v)));}
+export function homeHitBreakdown(stat:CatalogStat){
+ const {n,hits,pushes,line}=stat;
+ return Number.isInteger(n)&&n>0&&hits!==null&&pushes!==null&&Number.isInteger(hits)&&Number.isInteger(pushes)&&hits>=0&&pushes>=0&&hits+pushes<=n&&line!==null&&Number.isFinite(line)?{n,above:hits,equal:pushes,below:n-hits-pushes,line}:null;
+}
+export function homePersonalRows<T extends {player:{id:string}}>(rows:T[],pins:string[],source:string,expanded:boolean){
+ const fixed=source==='explore'?rows.filter(row=>pins.includes(row.player.id)):[],personal=fixed.length>0,suggestions=personal?rows.filter(row=>!pins.includes(row.player.id)):[];
+ return {personal,suggestions,rows:personal?(expanded?[...fixed,...suggestions]:fixed):rows};
+}
 export function homeChanges(players:Player[],limit=4,mode='minutes',market:HomeMarket='points'){
  return players.flatMap(player=>{const stat=player.catalogStats?.[market],comparison=stat?.comparison;if(!comparison||comparison.recentN<=0||comparison.previousN<=0)return [];const delta=mode==='minutes'?comparison.minutesDelta:comparison.averageDelta,after=mode==='minutes'?comparison.recentMinutes:stat?.average,before=mode==='minutes'?comparison.previousMinutes:after==null?null:after-delta;return Number.isFinite(delta)&&delta!==0&&after!=null&&before!=null&&Number.isFinite(before)&&Number.isFinite(after)?[{player,comparison,delta,before,after}]:[];}).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.player.name.localeCompare(b.player.name,'es')).slice(0,limit);
 }
