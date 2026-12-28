@@ -1,73 +1,49 @@
 'use client';
-
-import {useEffect,useRef,useState} from 'react';
+import {useCallback,useEffect,useRef,useState,type CSSProperties} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import {ArrowRight} from 'lucide-react';
+import {ArrowRight,Bookmark,Check,ChevronLeft,ChevronRight,Columns3,Pause,Play,RefreshCw} from 'lucide-react';
+import type {CatalogStat} from '../../lib/catalog-summary';
+import {fmt,useResearchCatalog} from '../editorial/data';
 import {landingSlides,landingRotationMs,type LandingSlide} from './landing-slides';
-import styles from './public-landing.module.css';
+import ui from './immersive-hero.module.css';
 
-const number=(value:number)=>value.toLocaleString('es-AR');
-
-function ResultsPreview({slide,active}:{slide:LandingSlide;active:boolean}){
- const hits=slide.results.filter(value=>value>slide.line).length;
- const scale=Math.ceil(Math.max(...slide.results,slide.line)/10)*10+10;
- return <figure className={styles.preview} aria-labelledby={'landing-preview-'+slide.id} aria-hidden={!active} inert={!active} data-hero-preview={slide.id} data-active={active}>
-  <figcaption><div><small>EXPLORÁ UNA LÍNEA</small><strong id={'landing-preview-'+slide.id}>{slide.name}</strong><span>Puntos · Más de {number(slide.line)}</span></div><div className={styles.hit}><b>{Math.round(hits/slide.results.length*100)}%</b><small>{hits} de {slide.results.length} partidos</small></div></figcaption>
-  <div className={styles.chartHeading}><span>Últimos {slide.results.length} partidos</span><small>Ejemplo ilustrativo</small></div>
-  <div className={styles.chart} role="group" aria-label={`Ejemplo ilustrativo de ${slide.name}: ${slide.results.length} resultados comparados con más de ${number(slide.line)} puntos`}>
-   <div className={styles.threshold} style={{top:(100-slide.line/scale*100)+'%'}}><span>{number(slide.line)}</span></div>
-   {slide.results.map((value,i)=><div className={styles.barSlot} key={i}><span className={styles.bar} data-hit={value>slide.line} style={{height:(value/scale*100)+'%'}} tabIndex={active?0:-1} aria-label={`Partido de ejemplo ${i+1}: ${value} puntos, ${value>slide.line?'superó':'no superó'} ${number(slide.line)}`}><b>{value}</b><span className={styles.barTip}>Partido {i+1} · {value} puntos<br/>{value>slide.line?'Superó':'No superó'} {number(slide.line)}</span></span></div>)}
-  </div>
-  <div className={styles.chartFoot}><span>Más antiguos → Más recientes</span><Link href="/?view=markets" tabIndex={active?undefined:-1}>Analizar jugadores <ArrowRight size={14}/></Link></div>
+function ResultsPreview({slide,stat,season,busy,error,onRetry}:{slide:LandingSlide;stat?:CatalogStat;season?:number;busy:boolean;error:string;onRetry:()=>void}){
+ const results=stat?.recent??[],line=stat?.line??null,scale=Math.max(1,...results.map(n=>n??0),line??0)*1.22;
+ return <figure className={ui.preview} aria-labelledby="landing-preview-name" data-hero-preview={slide.id} data-active="true">
+  <figcaption><span className={ui.eyebrow}>LA MUESTRA, A LA VISTA</span><h2 id="landing-preview-name">{slide.name}</h2><span className={ui.statLabel}>Puntos · {season?`${season}/${String(season+1).slice(-2)} · `:''}Temporada regular</span></figcaption>
+  {stat&&stat.n>0?<><div className={ui.numbers}><div><strong>{fmt(stat.average)}</strong><small>Promedio · {stat.n} PJ</small></div><div><strong>{stat.rate===null?'—':Math.round(stat.rate*100)+'%'}</strong><small>{line===null?'Sin referencia':`Más de ${fmt(line)} · ${stat.hits}/${stat.n} PJ`}</small></div></div>
+   <div className={ui.chart} role="group" aria-label={`Últimos ${stat.n} partidos de ${slide.name}`} key={slide.id}>{line!==null&&<div className={ui.threshold} style={{bottom:line/scale*100+'%'}} aria-label={'Referencia '+fmt(line)}><span>{fmt(line)}</span></div>}{results.map((n,i)=><div className={ui.barSlot} key={i}><button className={ui.bar} style={{height:n===null?'3px':Math.max(2,n/scale*100)+'%','--order':i} as CSSProperties} data-hit={n===null||line===null?undefined:n>line} aria-label={`Resultado ${i+1} de la muestra: ${fmt(n)} puntos`}><b>{fmt(n,0)}</b></button></div>)}</div><div className={ui.chartFoot}><span>Más antiguos → Más recientes</span><span>{stat.n} partidos</span></div></>:<div className={ui.dataState} role="status">{busy?<><span className={ui.skeleton}/><span>Cargando estadísticas…</span></>:<><span>{error?'Las estadísticas no están disponibles ahora.':'Consultá su historial en el análisis.'}</span>{error&&<button onClick={onRetry}><RefreshCw size={13}/>Reintentar</button>}</>}</div>}
+  {!!error&&!!stat?.n&&<p className={ui.notice}>Última muestra disponible.</p>}<Link className={ui.analyze} href={'/mesa?players='+slide.playerId}>Analizar jugador <ArrowRight size={16}/></Link>
  </figure>;
 }
-
 export default function LandingHero(){
- const [index,setIndex]=useState(0),[failed,setFailed]=useState<number[]>([]);
- const root=useRef<HTMLElement>(null),ready=useRef(new Set<number>());
+ const [index,setIndex]=useState(0),[failed,setFailed]=useState<number[]>([]),[paused,setPaused]=useState(false),[cycle,setCycle]=useState(0),[announcement,setAnnouncement]=useState('');
+ const root=useRef<HTMLElement>(null),ready=useRef(new Set<number>()),gesture=useRef<{x:number;y:number;id:number}|null>(null),frame=useRef(0);
+ const catalog=useResearchCatalog(10,'points'),slide=landingSlides[index],player=catalog.data?.players.find(p=>p.id===slide.playerId);
+ const select=useCallback((next:number)=>{const n=(next+landingSlides.length)%landingSlides.length;setIndex(n);setCycle(c=>c+1);setAnnouncement('Jugador seleccionado: '+landingSlides[n].name);},[]);
  useEffect(()=>{
-  const element=root.current;
-  let timer:ReturnType<typeof setTimeout>|undefined,inView=true,disposed=false;
-  const stopped=()=>{
-   const focused=document.activeElement;
-   return disposed||document.visibilityState!=='visible'||!inView||
-    !!(focused instanceof Element&&element?.contains(focused)&&focused.matches(':focus-visible'));
-  };
-  const schedule=()=>{
-   clearTimeout(timer);
-   if(stopped())return;
-   timer=setTimeout(()=>{
-    if(stopped()){schedule();return;}
-    setIndex(current=>{
-     for(let offset=1;offset<landingSlides.length;offset++){
-      const candidate=(current+offset)%landingSlides.length;
-      if(ready.current.has(candidate))return candidate;
-     }
-     return current;
-    });
-    schedule();
-   },landingRotationMs);
-  };
-  const observer=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);schedule();},{threshold:.1});
-  if(element)observer?.observe(element);
-  // Actual interaction restarts the eight-second delay. Idle hover and touch focus
-  // must not stop the cover forever; genuine keyboard focus remains undisturbed.
-  const events=['focusin','focusout','pointerdown','pointerup','keydown','keyup'] as const;
-  events.forEach(event=>element?.addEventListener(event,schedule));
-  document.addEventListener('visibilitychange',schedule);schedule();
-  return()=>{disposed=true;clearTimeout(timer);observer?.disconnect();events.forEach(event=>element?.removeEventListener(event,schedule));document.removeEventListener('visibilitychange',schedule);};
- },[]);
- const slide=landingSlides[index];
- return <section ref={root} className={styles.hero} aria-labelledby="arena-title" aria-live="off" id="plataforma" data-craft-depth data-landing-rotation data-slide={slide.id}>
-  <div className={styles.heroCopy} data-craft-reveal="lead"><span className={styles.productBadge}><i aria-hidden="true"/>Tu espacio de análisis NBA</span><span className={styles.kicker}>NBA · ESTADÍSTICAS EN CONTEXTO</span>
-   <h1 id="arena-title" className={styles.rotatingHeading} aria-label={slide.heading.join(' ')}>{landingSlides.map((item,i)=><span key={item.id} className={styles.headlineFrame} data-active={i===index} data-long={i>=2} aria-hidden="true"><span>{item.heading[0]}</span><em>{item.heading[1]}</em></span>)}</h1>
-   <p>Estadísticas, contexto y comunidad para entender la NBA.</p>
-   <div className={styles.actions}><Link className={styles.primary} href="/login/registro?return_to=%2Finicio">Crear cuenta gratis <ArrowRight size={17}/></Link><Link className={styles.secondary} href="/explorar">Explorar estadísticas</Link></div>
+  const element=root.current;let timer:ReturnType<typeof setTimeout>|undefined,inView=true,disposed=false;
+  const stopped=()=>paused||disposed||document.visibilityState!=='visible'||!inView||!!(document.activeElement instanceof Element&&element?.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'));
+  const schedule=()=>{clearTimeout(timer);if(stopped())return;timer=setTimeout(()=>{if(!stopped())setIndex(current=>{for(let offset=1;offset<landingSlides.length;offset++){const next=(current+offset)%landingSlides.length;if(ready.current.has(next))return next;}return current;});schedule();},landingRotationMs);};
+  const observer=new IntersectionObserver(entries=>{inView=entries.some(e=>e.isIntersecting);schedule();},{threshold:.15});if(element)observer.observe(element);
+  const events=['focusin','focusout','pointerdown','pointerup','keydown','keyup'] as const;events.forEach(event=>element?.addEventListener(event,schedule));document.addEventListener('visibilitychange',schedule);schedule();
+  return()=>{disposed=true;clearTimeout(timer);observer.disconnect();events.forEach(event=>element?.removeEventListener(event,schedule));document.removeEventListener('visibilitychange',schedule);};
+ },[paused,cycle]);
+ useEffect(()=>()=>cancelAnimationFrame(frame.current),[]);
+ function resetDepth(){cancelAnimationFrame(frame.current);root.current?.style.setProperty('--aim-x','0px');root.current?.style.setProperty('--aim-y','0px');}
+ return <section ref={root} className={ui.hero} aria-labelledby="arena-title" aria-roledescription="presentación de jugadores" aria-live="off" id="plataforma" data-landing-rotation data-slide={slide.id} style={{'--athlete-color':slide.color} as CSSProperties} onPointerMove={event=>{if(event.pointerType!=='mouse'||!matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches)return;const r=event.currentTarget.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;cancelAnimationFrame(frame.current);frame.current=requestAnimationFrame(()=>{root.current?.style.setProperty('--aim-x',x*18+'px');root.current?.style.setProperty('--aim-y',y*12+'px');});}} onPointerLeave={resetDepth}>
+  <div className={ui.atmosphere} aria-hidden="true">{landingSlides.map((s,i)=><div key={s.id} data-active={i===index} style={{'--scene-color':s.color} as CSSProperties}><span/><i/></div>)}</div>
+  <div className={ui.topline}><span><i/>ESTADÍSTICAS. CON CONTEXTO.</span><span>NBA / STATLANE</span></div>
+  <div className={ui.composition}>
+   <div className={ui.copy}><span className={ui.eyebrow}>TU PROPIA LECTURA DEL JUEGO</span><h1 id="arena-title" aria-label={slide.heading.join(' ')}>{landingSlides.map((s,i)=><span className={ui.headline} key={s.id} data-active={i===index} aria-hidden="true"><span>{s.heading[0]}</span><em>{s.heading[1]}</em></span>)}</h1><p>Encontrá lo habitual. Descubrí lo que cambió. Mirá la NBA con más contexto.</p><div className={ui.actions}><Link className={ui.primary} href="/login/registro?return_to=%2Finicio">Crear cuenta gratis <ArrowRight size={16}/></Link><Link className={ui.secondary} href="/explorar">Explorar estadísticas</Link></div><span className={ui.free}><Check size={13}/>Empezá gratis. Sin tarjeta.</span></div>
+   <div className={ui.portraitStage} data-landing-hero-art onPointerDown={event=>{if(event.pointerType==='mouse'&&event.button!==0)return;gesture.current={x:event.clientX,y:event.clientY,id:event.pointerId};event.currentTarget.setPointerCapture(event.pointerId);}} onPointerUp={event=>{const g=gesture.current;gesture.current=null;if(!g||g.id!==event.pointerId)return;const dx=event.clientX-g.x,dy=event.clientY-g.y;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)select(index+(dx<0?1:-1));}} onPointerCancel={()=>{gesture.current=null;}}>
+    <div className={ui.wordStage} aria-hidden="true">{landingSlides.map((s,i)=><span key={s.id} data-active={i===index}>{s.word}</span>)}</div><div className={ui.orbit} aria-hidden="true"/><div className={ui.portraits} data-hero-portraits>{landingSlides.map((s,i)=><Image key={s.id} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${s.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 105vw,(max-width:1100px) 65vw,50vw" loading="eager" fetchPriority={i===0?'high':'low'} draggable={false} alt={i===index?s.name:''} aria-hidden={i!==index} data-active={i===index} data-player={s.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);setFailed(old=>old.includes(i)?old.filter(n=>n!==i):old);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
+    {failed.includes(index)&&<div className={ui.portraitFallback} role="img" aria-label={slide.name}>{slide.short}</div>}<div className={ui.playerCaption}><span>{String(index+1).padStart(2,'0')} / 04</span><strong>{slide.name}</strong><small>{player?.currentTeam??player?.team??'NBA'} · Puntos</small></div>
+   </div>
+   <div className={ui.proof}><ResultsPreview slide={slide} stat={player?.catalogStats?.points} season={catalog.data?.season} busy={catalog.busy} error={catalog.error} onRetry={catalog.reload}/><div className={ui.quickActions}><Link href={'/comparador?players='+slide.playerId+','+landingSlides[(index+1)%landingSlides.length].playerId}><Columns3 size={15}/>Comparar <ArrowRight size={13}/></Link><Link href={'/login?return_to='+encodeURIComponent('/mesa?players='+slide.playerId)}><Bookmark size={15}/>Seguir <ArrowRight size={13}/></Link></div></div>
   </div>
-  <div className={styles.heroArt} data-craft-reveal="data" data-seasonal-frost data-landing-hero-art>
-   <div className={styles.heroPortraits} data-hero-portraits>{landingSlides.map((item,i)=><Image key={item.id} className={styles.heroPlayer} src={`https://cdn.nba.com/headshots/nba/latest/1040x760/${item.playerId}.png`} width={1040} height={760} sizes="(max-width:760px) 110vw, (max-width:1100px) 70vw, 46vw" loading="eager" fetchPriority={i===0?'high':'low'} alt={i===index?item.name:''} aria-hidden={i!==index} data-active={i===index} data-player={item.id} data-failed={failed.includes(i)} onLoad={()=>{ready.current.add(i);setFailed(old=>old.includes(i)?old.filter(value=>value!==i):old);}} onError={()=>{ready.current.delete(i);setFailed(old=>old.includes(i)?old:[...old,i]);}}/>)}</div>
-   <div className={styles.previewStage}>{landingSlides.map((item,i)=><ResultsPreview key={item.id} slide={item} active={i===index}/>)}</div>
-  </div>
+  <div className={ui.bottomline}><div className={ui.selector} role="group" aria-label="Elegir jugador de la presentación">{landingSlides.map((s,i)=><button key={s.id} aria-label={'Ver a '+s.name} aria-pressed={i===index} onClick={()=>select(i)} onKeyDown={event=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const n=event.key==='Home'?0:event.key==='End'?landingSlides.length-1:(i+(event.key==='ArrowRight'?1:-1)+landingSlides.length)%landingSlides.length;select(n);event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('button')[n]?.focus();}}><span className={ui.thumb}><Image src={`https://cdn.nba.com/headshots/nba/latest/260x190/${s.playerId}.png`} width={52} height={42} sizes="52px" alt="" draggable={false}/></span><span>{s.short}</span><i/></button>)}</div><div className={ui.controls}><button aria-label="Jugador anterior" onClick={()=>select(index-1)}><ChevronLeft size={17}/></button><button aria-label={paused?'Reanudar presentación':'Pausar presentación'} aria-pressed={paused} onClick={()=>setPaused(p=>!p)}>{paused?<Play size={14}/>:<Pause size={14}/>}</button><button aria-label="Jugador siguiente" onClick={()=>select(index+1)}><ChevronRight size={17}/></button></div></div>
+  <span className="sr-only" role="status" aria-live="polite">{announcement}</span>
  </section>;
 }
