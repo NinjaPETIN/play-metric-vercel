@@ -41,7 +41,7 @@ export function homeGames(games:CalendarGame[],now:number,teams:string[]=[]){
  const previous=games.filter(g=>g.status===3&&homeGameDay(g)<today).sort((a,b)=>homeGameDay(b).localeCompare(homeGameDay(a))),day=previous[0]?homeGameDay(previous[0]):games.filter(g=>homeGameDay(g)>today).map(homeGameDay).sort()[0];
  return day?priority(games.filter(g=>homeGameDay(g)===day)):[];
 }
-export function homeResultGames(player:Player,market:HomeMarket,values:Array<number|null>){
- const games=catalogHistory(player,defaultCatalogOptions).slice(0,10).reverse();
+export function homeResultGames(player:Player,market:HomeMarket,values:Array<number|null>,last=10){
+ const games=catalogHistory(player,defaultCatalogOptions).slice(0,last).reverse();
  return games.length===values.length&&games.every((g,i)=>g[market]===values[i])?games:[];
 }

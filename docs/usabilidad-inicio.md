@@ -34,3 +34,13 @@ Evitar preguntas dirigidas como «¿te gustó que recuperara la posición?». Se
 - Priorizar problemas por frecuencia, impacto y capacidad de recuperación. Corregir primero bloqueos y después repetir únicamente las tareas afectadas con participantes nuevos cuando sea posible.
 
 Estos objetivos son criterios de evaluación, no métricas ya alcanzadas. Documentar resultados reales antes de afirmar mejoras de facilidad o conversión.
+
+## Validación de la muestra común y la configuración inicial
+
+La prueba con personas reales quedó pospuesta por decisión del responsable. No hay resultados humanos registrados.
+
+Antes de las tres tareas, pedir «Prepará un inicio con dos jugadores y un equipo que te interesen». Observar si distingue fijar un jugador, seguirlo y guardar un análisis. Luego pedir «Elegí los últimos veinte partidos y explicame qué cambió en el inicio»; verificar que reconoce L20 en tarjetas, líderes, cambios y comparación, y las excepciones indicadas (temporada y rachas completas).
+
+Agregar la tarea «Comprobá cuál fue el último partido incluido y actualizá los datos». No indicar qué control abrir. Preguntar qué significa el porcentaje y por qué una señal aparece primero. Registrar si interpreta el orden como una probabilidad: eso es un problema de comprensión, no un acierto.
+
+Usar la planilla vacía existente. No completar resultados a partir de las pruebas automatizadas.

@@ -24,5 +24,5 @@ export function readSignalQuality(raw:string|null):SignalQuality{
 }
 export function signalQuality(player:Player,market:string,quality:SignalQuality,n?:number){
  const stat=player.catalogStats?.[market as keyof NonNullable<Player['catalogStats']>];
- return !!stat&&(n??stat.n)>=quality.games&&(!quality.minutes||stat.minutesAverage!=null&&stat.minutesAverage>=quality.minutes);
+ return !!stat&&(n??stat.n)>=quality.games&&(!quality.minutes||(stat.windows?.['10']?.minutesAverage??stat.minutesAverage)!=null&&(stat.windows?.['10']?.minutesAverage??stat.minutesAverage??0)>=quality.minutes);
 }

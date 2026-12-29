@@ -7,7 +7,7 @@ import type {PlanTier} from '../../lib/plan-catalog';
 import {summarizeCatalogPlayer,defaultCatalogOptions} from '../../lib/catalog-summary';
 import {useLiveScores} from '../../lib/use-live-scores';
 
-export type ResearchFeed={season:number;seasons:number[];players:Player[];teamGames:TeamGame[];lastGameDate:string|null;fetchedAt:string;dataStale?:boolean};
+export type ResearchFeed={source?:string;season:number;seasons:number[];players:Player[];teamGames:TeamGame[];lastGameDate:string|null;fetchedAt:string;dataStale?:boolean};
 export const ResearchIdentity=createContext<{name:string|null;tier:PlanTier;scope?:string}>({name:null,tier:'free'});
 export const useResearchIdentity=()=>useContext(ResearchIdentity);
 export const fmt=(value:number|null|undefined,digits=1)=>value==null?'—':value.toLocaleString('es-AR',{maximumFractionDigits:digits});

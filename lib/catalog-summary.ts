@@ -1,7 +1,7 @@
 import {summarizeGames,value,type Market} from './analytics';
 import type {Player} from './data';
 export const overviewMarkets=['points','rebounds','assists','threes'] as const;
-export type CatalogWindow={n:number;rate:number|null;average:number|null};
+export type CatalogWindow={n:number;rate:number|null;average:number|null;minutesAverage?:number|null};
 export type CatalogComparison={recentN:number;previousN:number;averageDelta:number;minutesDelta:number;recentMinutes:number;previousMinutes:number;from:string|null;through:string|null};
 export type CatalogStat={n:number;average:number|null;rate:number|null;hits:number|null;pushes:number|null;line:number|null;streak?:{count:number;side:'over'|'under'}|null;minutesAverage?:number|null;lastGameDate?:string|null;period?:{from:string;through:string}|null;comparison?:CatalogComparison|null;windows?:Record<string,CatalogWindow>;recent?:Array<number|null>;rival?:{opponent:string;n:number;rate:number|null;average:number|null}|null};
 export type CatalogOptions={market:Market|'all';last:number;venue:string;opponent:string;minutes:number;side:'over'|'under'};
@@ -18,7 +18,7 @@ export function summarizeCatalogPlayer(p:Player,options=defaultCatalogOptions):P
  const previousMinutes=previous.length?meanMinutes(previous):null;
  return Object.fromEntries((options.market==='all'?overviewMarkets:[options.market]).map(m=>{
   const line=Number.isFinite(p.lines?.[m])?p.lines[m]:null,a=summarizeGames(games,m,line??0,options.side);
-  const windows=Object.fromEntries([5,10,20,0].map(size=>{const w=size===options.last?a:summarizeGames(size?history.slice(0,size):history,m,line??0,options.side);return [size||'season',{n:w.n,average:w.average,rate:line===null?null:w.rate}];}));
+  const windows=Object.fromEntries([5,10,20,0].map(size=>{const w=size===options.last?a:summarizeGames(size?history.slice(0,size):history,m,line??0,options.side);const sample=size?history.slice(0,size):history;return [size||'season',{n:w.n,average:w.average,rate:line===null?null:w.rate,minutesAverage:sample.length?meanMinutes(sample):null}];}));
   // Public preview: bounded values for this statistic only, without dates or full game records.
   const recent=games.slice(0,30).map(g=>value(g,m)).reverse();
   const first=history[0]?value(history[0],m):null;

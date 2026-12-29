@@ -1,0 +1,11 @@
+'use client';
+import {useRef} from 'react';
+import {Clock3,RefreshCw,X} from 'lucide-react';
+import type {ResearchFeed} from './data';
+import {gameDate} from './data';
+import type {HomeWindow} from '../../lib/home-priority';
+import ui from './home-dashboard.module.css';
+export default function HomeDataDetails({feed,last,busy,error,pending,onRefresh,onAccept}:{feed:ResearchFeed;last:HomeWindow;busy:boolean;error:string;pending:boolean;onRefresh:()=>void;onAccept:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null),date=new Date(feed.fetchedAt),valid=Number.isFinite(date.getTime());
+ return <><button className={ui.dataTrigger} type="button" onClick={()=>dialog.current?.showModal()} aria-label="Ver actualización y muestra"><Clock3 size={14}/><span>Datos · {valid?date.toLocaleTimeString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',hour:'2-digit',minute:'2-digit'})+' ARG':'Fecha no disponible'}</span></button><dialog ref={dialog} className={ui.homeDialog} aria-label="Actualización y muestra"><header><h2>Datos del inicio</h2><button type="button" aria-label="Cerrar detalle de datos" onClick={()=>dialog.current?.close()}><X size={20}/></button></header><dl className={ui.dataFacts}><div><dt>Último partido incluido</dt><dd>{feed.lastGameDate?gameDate(feed.lastGameDate):'No disponible'}</dd></div><div><dt>Muestra común</dt><dd>Últimos {last} partidos jugados</dd></div><div><dt>Referencias</dt><dd>Rachas: historial completo · cambios: frente a temporada</dd></div><div><dt>Última lectura</dt><dd>{valid?date.toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'})+' ARG':'No disponible'}</dd></div><div><dt>Fuente del historial</dt><dd>{feed.source==='nba_api'?'NBA':feed.source==='nba_api+espn'?'NBA · ESPN':'Proveedor del historial NBA'}</dd></div><div><dt>Estado</dt><dd><span role="status">{busy?'Consultando actualización…':error||feed.dataStale?'Última lectura disponible; actualización pendiente':pending?'Hay datos nuevos para incorporar':'Lectura disponible'}</span></dd></div></dl>{error&&<p className={ui.dataError} role="status">{error}</p>}<footer><button className={ui.primary} type="button" disabled={busy} onClick={pending?onAccept:onRefresh}><RefreshCw size={15}/>{busy?'Actualizando…':pending?'Incorporar nuevos datos':'Actualizar datos'}</button></footer></dialog></>;
+}
