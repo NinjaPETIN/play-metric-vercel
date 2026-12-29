@@ -10,12 +10,13 @@ export type HomeLayout=Partial<Record<HomeBlockId,HomeBlockMode>>;
 export function readHomeLayout(raw:string|null):HomeLayout{
  try{const value=JSON.parse(raw??'null');if(!value||typeof value!=='object'||Array.isArray(value))return {};return Object.fromEntries(Object.keys(homeBlocks).flatMap(id=>['compact','less','hidden'].includes(value[id])?[[id,value[id]]]:[]));}catch{return {};}
 }
+const currentTeam=(p:Player)=>p.currentTeam===undefined?p.team:p.currentTeam;
 export function homeSourcePlayers(players:Player[],source:HomeSource,games:CalendarGame[],now:number,watch:{players:string[];teams:string[]}){
  if(source==='explore')return players;
- if(source==='following'){const ids=new Set(watch.players),teams=new Set(watch.teams);return players.filter(p=>ids.has('nba:'+p.id)||teams.has(p.currentTeam??p.team));}
+ if(source==='following'){const ids=new Set(watch.players),teams=new Set(watch.teams);return players.filter(p=>ids.has('nba:'+p.id)||teams.has(currentTeam(p)??''));}
  if(!now)return [];
  const today=new Date(now).toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}),teams=new Set(games.filter(g=>homeGameDay(g)===today).flatMap(g=>[g.home,g.away]));
- return players.filter(p=>teams.has(p.currentTeam??p.team));
+ return players.filter(p=>teams.has(currentTeam(p)??''));
 }
 export type SignalQuality={minutes:number;games:number};
 export function readSignalQuality(raw:string|null):SignalQuality{
