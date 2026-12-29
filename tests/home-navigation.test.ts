@@ -17,7 +17,7 @@ test('pinned home emphasizes selected players while exploration and following re
  assert.deepEqual(homePersonalRows(rows,['missing'],'explore',false).rows,rows);
 });
 test('home return restores only bounded, recent numeric player and scroll state',()=>{
- const now=Date.now(),entry={player:'2544',scroll:924.5,at:now};assert.deepEqual(readHomeReturn(JSON.stringify(entry),now),entry);
- for(const patch of [{player:'1"] script'},{player:2544},{scroll:-1},{scroll:1000001},{scroll:'100'},{at:now+120000},{at:now-1800000}])assert.equal(readHomeReturn(JSON.stringify({...entry,...patch}),now),null);
+ const now=Date.now(),entry={player:'2544',scroll:924.5,at:now};assert.deepEqual(readHomeReturn(JSON.stringify(entry),now),entry);assert.deepEqual(readHomeReturn(JSON.stringify({...entry,offset:-80}),now),{...entry,offset:-80});
+ for(const patch of [{player:'1"] script'},{player:2544},{scroll:-1},{scroll:1000001},{scroll:'100'},{offset:'20'},{offset:1000001},{at:now+120000},{at:now-1800000}])assert.equal(readHomeReturn(JSON.stringify({...entry,...patch}),now),null);
  assert.equal(readHomeReturn('{broken',now),null);
 });
