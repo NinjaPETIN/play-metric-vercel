@@ -15,7 +15,7 @@ test('Streaks include the full eligible history and stop at a tie or missing mea
  assert.deepEqual(summarizeCatalogPlayer(person([4,5,6,10])).points?.streak,{count:3,side:'under'});
  const missing=person([12,13,14]);missing.games[1].points=null as unknown as number;
  assert.deepEqual(summarizeCatalogPlayer(missing).points?.streak,{count:1,side:'over'});
- const rows=homeStreaks([catalog(p)]);assert.equal(rows[0].count,14);assert.equal(rows.filter(row=>row.player.id===p.id).length,1);
+ const rows=homeStreaks([catalog(p)]);assert.equal(rows[0].count,12);assert.equal(homeStreaks([catalog(p)],'under')[0].count,14);assert.equal(rows.filter(row=>row.player.id===p.id).length,1);
 });
 test('Baseline changes require complete recent and season samples; keep one strongest market per person',()=>{
  const p=catalog(person([...Array(5).fill(20),...Array(15).fill(4)]));

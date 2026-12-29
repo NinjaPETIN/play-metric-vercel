@@ -6,10 +6,10 @@ import {positionGroup,type PositionDefense} from './position-defense';
 import {matchupGrade,type DefenseRank} from './team-defense';
 
 export const signalMarkets=['points','rebounds','assists','threes'] as const;
-export function homeStreaks(players:Player[]){
+export function homeStreaks(players:Player[],side:'over'|'under'='over'){
  return players.flatMap(player=>signalMarkets.flatMap(market=>{
   const stat=player.catalogStats?.[market],streak=stat?.streak;
-  return stat?.line!=null&&streak&&streak.count>=3?[{player,market,line:stat.line,...streak}]:[];
+  return stat?.line!=null&&streak&&streak.side===side&&streak.count>=3?[{player,market,line:stat.line,through:stat.lastGameDate,...streak}]:[];
  })).sort((a,b)=>b.count-a.count||a.player.name.localeCompare(b.player.name,'es')||a.market.localeCompare(b.market)).filter((row,i,all)=>all.findIndex(other=>other.player.id===row.player.id)===i);
 }
 export function homeBaselineChanges(players:Player[],last:5|10,direction:'up'|'down'){
