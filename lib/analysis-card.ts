@@ -27,8 +27,8 @@ function cardImage(ctx: CanvasRenderingContext2D, image: HTMLImageElement | unde
 const number = new Intl.NumberFormat('es-AR', { maximumFractionDigits: 1 });
 const positionLabel=(position:string)=>position.split('-').map(part=>({Guard:'Base / Escolta',Forward:'Alero',Center:'Pívot'}[part.trim()]??part.trim())).join(' / ');
 type CardData = {
- reference?:AnalysisReference; name: string; team: string; teamCode?: string; position?: string; games: Game[]; market: Market; line: number; side: 'over' | 'under';
- season: number; competition: string; filters: string;windowGames?:Game[];excluded?:string[];
+ defenseBasis?:string;reference?:AnalysisReference; name: string; team: string; teamCode?: string; position?: string; games: Game[]; market: Market; line: number; side: 'over' | 'under';
+ season: number; competition: string; filters: string;seasonGames?:Game[];nextGame?:{startsAt:string;opponent:string;home:boolean};windowGames?:Game[];excluded?:string[];
 };
 
 export function drawAnalysisCard(canvas: HTMLCanvasElement, format: CardFormat, light: boolean, data: CardData, images: Images, rival: string, ranks: DefenseRank[], reduced = false) {
@@ -162,7 +162,7 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
  const games = data.games.filter(game=>game.played && game.minutes > 0);
  const summarize = (rows:Game[]) => summarizeGames(rows,data.market,data.line,data.side);
  const window=data.windowGames??games,include=(rows:Game[])=>rows.filter(game=>!data.excluded?.includes(gameKey(game)));
- const sample = summarize(games), last5 = summarize(include(window.slice(0,5))), last10 = summarize(include(window.slice(0,10)));
+ const sample = summarize(games), last5 = summarize(include(window.slice(0,5))), last10 = summarize(include(window.slice(0,10))),seasonStats=data.seasonGames?summarize(data.seasonGames):null;
  const entries = games.slice(0,10).reverse();
  const pct = sample.rate === null ? '—' : Math.round(sample.rate * 100) + '%';
  const line = number.format(data.line);
@@ -202,6 +202,7 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
   label('VS.',pad+168,425,19,muted,700,56);
   cardImage(ctx,images.rival,pad+226,395,45,border);
   label(rival,pad+280,426,25,ink,800,94);
+  if(data.nextGame?.startsAt)label(new Date(data.nextGame.startsAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG',pad+34,465,18,muted,600,nameWidth);
  }
 
  tile(pad,502,content,150);
@@ -216,7 +217,7 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
  const tiles = [
   ['HASTA 5 PJ',last5.n ? last5.hits+'/'+last5.n : '—','Cumplen la línea'],
   ['HASTA 10 PJ',last10.n ? last10.hits+'/'+last10.n : '—','Cumplen la línea'],
-  ['PROM. '+last10.n+' PJ',last10.average === null ? '—' : number.format(last10.average),markets[data.market]+' por partido'],
+  [seasonStats?'PROM. TEMPORADA':'PROM. '+last10.n+' PJ',(seasonStats??last10).average === null ? '—' : number.format((seasonStats??last10).average!),seasonStats?seasonStats.n+' PJ · sin filtros':markets[data.market]+' por partido'],
   ['CRUCE',rival ? matchupGrade(ranks,data.market,data.side) ?? '—' : '—',rank ? rank.rank+'.º de '+rank.teams+' · '+rival : rival || 'Rival sin seleccionar'],
  ];
  const tileWidth = (content-45)/4;
@@ -228,23 +229,25 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
   label(note,middle,782,17,muted,600,tileWidth-20,'center');
  });
 
- tile(pad,817,content,356);
- label('ÚLTIMOS ' + entries.length + ' PARTIDOS',pad+25,860,24,muted,800);
- label('— —  Línea '+line,width-pad-25,860,23,accent,700,290,'right');
+ tile(pad,817,content,370);
+ label(entries.length+' DE '+sample.n+' PARTIDOS · MÁS RECIENTES',pad+25,850,20,muted,800);
+ label('— —  Línea '+line,width-pad-25,850,20,accent,700,250,'right');
  const values = entries.map(game=>value(game,data.market));
  const max = Math.max(1,data.line,...values.map(stat=>stat??0))*1.12;
- const y = (stat:number) => 1100 - stat/max*204;
+ const y = (stat:number) => 1074 - stat/max*190;
  const step=(content-50)/Math.max(1,entries.length);
  entries.forEach((game,index)=>{
   const x=pad+25+step*(index+.5), stat=values[index], bar=Math.min(step*.82,96);
   if (stat !== null) {
    ctx.fillStyle=stat===data.line?accent:(data.side==='over'?stat>data.line:stat<data.line)?highlight:red;
    ctx.beginPath();
-   ctx.roundRect(x-bar/2, Math.min(1095,y(stat)),bar,Math.max(5,1100-y(stat)),5);
+   ctx.roundRect(x-bar/2, Math.min(1069,y(stat)),bar,Math.max(5,1074-y(stat)),5);
    ctx.fill();
   }
   label(stat === null ? '—' : number.format(stat),x,Math.abs(y(stat??0)-12-y(data.line))<28?y(data.line)-20:y(stat??0)-12,24,ink,800,step-8,'center');
-  if (!cardImage(ctx,images[game.opponent],x-18,1115,36,border)) label(game.opponent,x,1140,16,muted,700,step-6,'center');
+  label(game.date.slice(8)+'/'+game.date.slice(5,7),x,1101,17,muted,600,step-6,'center');
+  label((game.home?'':'@')+game.opponent,x,1127,18,ink,700,step-6,'center');
+  label(number.format(game.minutes)+' MIN',x,1153,16,muted,600,step-6,'center');
  });
  ctx.strokeStyle=accent;
  ctx.lineWidth=2;
@@ -260,7 +263,7 @@ function drawEditorialAnalysis(canvas: HTMLCanvasElement, light: boolean, data: 
  ctx.font='600 17px Poppins, Arial, sans-serif';
  const contextLines=wrapCardText(data.competition+' · '+data.filters,content,s=>ctx.measureText(s).width);
  contextLines.forEach((line,index)=>label(line,pad,1260+index*21,17,muted,600));
- label('Frecuencia histórica · Statlane',pad,1330,18,muted,600);
+ label('Frecuencia histórica · Statlane'+(rival?' · Cruce: '+(data.defenseBasis??'Equipo completo')+' · Ranking, no probabilidad':''),pad,1330,16,muted,600);
 }
 
 export function drawDefenseCard(canvas: HTMLCanvasElement, format: CardFormat, light: boolean, data: {

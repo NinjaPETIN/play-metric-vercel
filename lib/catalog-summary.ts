@@ -3,7 +3,7 @@ import type {Player} from './data';
 export const overviewMarkets=['points','rebounds','assists','threes'] as const;
 export type CatalogWindow={n:number;rate:number|null;average:number|null};
 export type CatalogComparison={recentN:number;previousN:number;averageDelta:number;minutesDelta:number;recentMinutes:number;previousMinutes:number;from:string|null;through:string|null};
-export type CatalogStat={n:number;average:number|null;rate:number|null;hits:number|null;pushes:number|null;line:number|null;minutesAverage?:number|null;lastGameDate?:string|null;period?:{from:string;through:string}|null;comparison?:CatalogComparison|null;windows?:Record<string,CatalogWindow>;recent?:Array<number|null>;rival?:{opponent:string;n:number;rate:number|null;average:number|null}|null};
+export type CatalogStat={n:number;average:number|null;rate:number|null;hits:number|null;pushes:number|null;line:number|null;streak?:{count:number;side:'over'|'under'}|null;minutesAverage?:number|null;lastGameDate?:string|null;period?:{from:string;through:string}|null;comparison?:CatalogComparison|null;windows?:Record<string,CatalogWindow>;recent?:Array<number|null>;rival?:{opponent:string;n:number;rate:number|null;average:number|null}|null};
 export type CatalogOptions={market:Market|'all';last:number;venue:string;opponent:string;minutes:number;side:'over'|'under'};
 export const defaultCatalogOptions:CatalogOptions={market:'points',last:10,venue:'all',opponent:'all',minutes:0,side:'over'};
 export function catalogHistory(p:Player,options:CatalogOptions){return p.games.filter(g=>g.played&&g.minutes>0&&(options.venue==='all'||g.home===(options.venue==='home'))&&(options.opponent==='all'||g.opponent===options.opponent)&&g.minutes>=options.minutes).sort((a,b)=>String(b.date??'').localeCompare(String(a.date??'')));}
@@ -21,6 +21,13 @@ export function summarizeCatalogPlayer(p:Player,options=defaultCatalogOptions):P
   const windows=Object.fromEntries([5,10,20,0].map(size=>{const w=size===options.last?a:summarizeGames(size?history.slice(0,size):history,m,line??0,options.side);return [size||'season',{n:w.n,average:w.average,rate:line===null?null:w.rate}];}));
   // Public preview: bounded values for this statistic only, without dates or full game records.
   const recent=games.slice(0,30).map(g=>value(g,m)).reverse();
+  const first=history[0]?value(history[0],m):null;
+  let streak:CatalogStat['streak']=null;
+  if(line!==null&&first!==null&&first!==line){
+   const side=first>line?'over':'under';let count=0;
+   for(const game of history){const n=value(game,m);if(n===null||!Number.isFinite(n)||(side==='over'?n<=line:n>=line))break;count++;}
+   if(count)streak={count,side};
+  }
 
   const against=rivalGames?summarizeGames(rivalGames,m,line??0,options.side):null;
   const rival=against&&opponent?{opponent,n:against.n,rate:line===null?null:against.rate,average:against.average}:null;
@@ -28,7 +35,7 @@ export function summarizeCatalogPlayer(p:Player,options=defaultCatalogOptions):P
   // Compare disjoint windows under identical filters; never infer the cause of a change.
   const comparison=options.last&&a.n===options.last&&previousAnalysis.n===options.last&&a.average!==null&&previousAnalysis.average!==null&&recentMinutes!==null&&previousMinutes!==null?{recentN:a.n,previousN:previousAnalysis.n,averageDelta:a.average-previousAnalysis.average,minutesDelta:recentMinutes-previousMinutes,recentMinutes,previousMinutes,from:games[games.length-1]?.date??null,through:games[0]?.date??null}:null;
   const measured=games.filter(g=>value(g,m)!==null),period=measured.length?{from:measured[measured.length-1].date,through:measured[0].date}:null;
-  return [m,{n:a.n,average:a.average,rate:line===null?null:a.rate,hits:line===null?null:a.hits,pushes:line===null?null:a.pushes,line,minutesAverage:recentMinutes,lastGameDate:history[0]?.date??null,period,comparison,windows,recent,rival}];
+  return [m,{n:a.n,average:a.average,rate:line===null?null:a.rate,hits:line===null?null:a.hits,pushes:line===null?null:a.pushes,line,streak,minutesAverage:recentMinutes,lastGameDate:history[0]?.date??null,period,comparison,windows,recent,rival}];
  }));
 }
 export function catalogStat(p:Player,market:Market,last:number,side:'over'|'under',filter:(p:Player)=>Player['games'],line:(p:Player,m:Market)=>number):CatalogStat{
