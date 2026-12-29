@@ -31,7 +31,8 @@ export function homeChanges(players:Player[],limit=4,mode='minutes',market:HomeM
  return players.flatMap(player=>{const stat=player.catalogStats?.[market],comparison=stat?.comparison;if(!comparison||comparison.recentN<=0||comparison.previousN<=0)return [];const delta=mode==='minutes'?comparison.minutesDelta:comparison.averageDelta,after=mode==='minutes'?comparison.recentMinutes:stat?.average,before=mode==='minutes'?comparison.previousMinutes:after==null?null:after-delta;return Number.isFinite(delta)&&delta!==0&&after!=null&&before!=null&&Number.isFinite(before)&&Number.isFinite(after)?[{player,comparison,delta,before,after}]:[];}).sort((a,b)=>Math.abs(b.delta)-Math.abs(a.delta)||a.player.name.localeCompare(b.player.name,'es')).slice(0,limit);
 }
 export function homeLeaders(players:Player[],market:HomeMarket,limit=6):{player:Player;stat:CatalogStat}[]{return rankedPlayers(players,market,5).slice(0,limit);}
-export function homeGameDay(game:Pick<CalendarGame,'date'|'startsAt'>){return game.startsAt?new Date(game.startsAt).toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}):game.date;}
+const argentinaDay=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Argentina/Buenos_Aires',year:'numeric',month:'2-digit',day:'2-digit'});
+export function homeGameDay(game:Pick<CalendarGame,'date'|'startsAt'>){return game.startsAt?argentinaDay.format(new Date(game.startsAt)):game.date;}
 export function homeGames(games:CalendarGame[],now:number,teams:string[]=[]){
  if(!now)return [];
  const today=new Date(now).toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}),current=games.filter(g=>homeGameDay(g)===today);
