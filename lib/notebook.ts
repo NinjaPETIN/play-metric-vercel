@@ -14,7 +14,7 @@ export type NotebookPick = {
  game:{id:string;home:string;away:string;date:string;startsAt:string};
  market:NotebookMarket; side:'over'|'under'; line:number; projection:number;
  range:[number,number]; average:number; hits:number; n:number; minutes:number;
- recent:{value:number;date:string;opponent:string}[]; notes:string[]; caution:string;
+ recent:{value:number;date:string;opponent:string;fieldGoalsAttempted?:number;threeAttempts?:number}[]; notes:string[]; caution:string;
  defense:{rank:number;teams:number;games:number;average:number}|null;
  generatedAt:string; sourceAt:string; season:number;
  reference?:'statlane'|'custom'; referenceLine?:number;
@@ -77,7 +77,7 @@ export function buildNotebook({players,games,defense={},injuries=null,now=Date.n
    const side=projection>=line?'over':'under',hits=sample.filter(g=>side==='over'?g[market]>line:g[market]<line).length;
    const edge=Math.abs(projection-line)/Math.max(spread,market==='points'?4:1);
    if(edge<.12||hits/sample.length<.5)continue;
-   const recent=sample.map(g=>({value:g[market],date:g.date,opponent:g.opponent})).reverse();
+   const recent=sample.map(g=>({value:g[market],date:g.date,opponent:g.opponent,fieldGoalsAttempted:g.fieldGoalsAttempted,threeAttempts:g.threeAttempts})).reverse();
    const notes=[`Media L5: ${round(mean(five.map(g=>g[market]))).toLocaleString('es-AR')} · L10: ${round(average).toLocaleString('es-AR')} ${notebookLabels[market].toLowerCase()}.`,rank?`El rival permite ${round(rank.average).toLocaleString('es-AR')} ${notebookLabels[market].toLowerCase()} por partido al equipo completo (${rank.rank} de ${rank.teams}, de menor a mayor).`:`Sin cobertura defensiva suficiente para ajustar este cruce.`];
    rows.push({score:edge*Math.min(1,minutes/30),pick:{id:notebookKey(game.id,player.id,market),version:notebookVersion,player:{id:player.id,name:player.name,team},game:{id:game.id,home:game.home,away:game.away,date:game.date,startsAt:game.startsAt!},market,side,line,projection,range:[round(Math.max(0,projection-Math.max(spread,1))),round(projection+Math.max(spread,1))],average:round(average),hits,n:sample.length,minutes:round(minutes),recent,notes,caution:injury?`${injury.status}: ${injury.reason}. Revisar disponibilidad antes del partido.`:injuries===null?'Reporte de disponibilidad no disponible. Revisá el quinteto y los minutos previstos.':'Disponibilidad por confirmar. Revisá el quinteto y los minutos previstos.',availability:injury?{status:injury.status,reason:injury.reason,reportedAt:injury.reportedAt}:null,reference:'statlane',referenceLine:line,defense:rank?{rank:rank.rank,teams:rank.teams,games:rank.games,average:round(rank.average)}:null,generatedAt:new Date(now).toISOString(),sourceAt,season}});
   }
