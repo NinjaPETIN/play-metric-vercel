@@ -151,9 +151,13 @@ html[data-theme] body[data-generation=next] [role=tablist]>button:focus-visible{
 
 html[data-theme] body[data-generation=next] a[class*="_google"]{min-height:44px;border-radius:var(--control-radius);box-shadow:var(--control-shadow)}
 
-html[data-theme] body[data-generation=next] .calendar-controls>.segmented{gap:3px;padding:3px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-panel)}
-html[data-theme] body[data-generation=next] .calendar-controls>.segmented>button{min-height:44px;padding:9px 12px;border-radius:6px;color:var(--ui-muted);font-weight:600}
-html[data-theme] body[data-generation=next] .calendar-controls>.segmented>button.selected{background:var(--ui-soft);color:var(--ui-text);box-shadow:inset 0 -2px var(--ui-action)}
-html[data-theme] body[data-generation=next] .calendar-controls button.icon{min-width:44px;min-height:44px;border-radius:8px}
-html[data-theme] body[data-generation=next] .calendar-team-stars>button{min-height:44px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-panel);color:var(--ui-muted);font-weight:600}
-html[data-theme] body[data-generation=next] .calendar-team-stars>button[aria-pressed=true]{background:var(--ui-soft);border-color:var(--ui-link);color:var(--ui-link)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-controls>.segmented{gap:3px;padding:3px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-panel)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-controls>.segmented>button{min-height:44px;padding:9px 12px;border-radius:6px;color:var(--ui-muted);font-weight:600}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-controls>.segmented>button.selected{background:var(--ui-soft);color:var(--ui-text);box-shadow:inset 0 -2px var(--ui-action)}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-controls button.icon{min-width:44px;min-height:44px;border-radius:8px}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-team-stars>button{min-height:44px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-panel);color:var(--ui-muted);font-weight:600}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-team-stars>button[aria-pressed=true]{background:var(--ui-soft);border-color:var(--ui-link);color:var(--ui-link)}
+
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-card-actions>.button{min-height:44px;border-radius:8px;font-weight:650;line-height:1.4}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-card-actions>.button:not(.subtle){background:linear-gradient(180deg,color-mix(in srgb,var(--ui-action) 94%,white),var(--ui-action));border-color:var(--ui-action);color:#fff}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-card-actions>.button.subtle{background:var(--ui-panel);border-color:var(--ui-border);color:var(--ui-text)}
