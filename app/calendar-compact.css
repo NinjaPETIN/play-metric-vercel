@@ -57,3 +57,5 @@ html[data-theme] body[data-generation=next] dialog.calendar-quick-dialog{inset:a
 
 .calendar-quick-body .jornada-stage-tabs{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px!important;min-height:64px}
 .calendar-quick-body .jornada-stage-tabs .button{min-height:44px;font-size:11px;padding:8px 12px}
+
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-quick-body .jornada-stage-tabs>a.button{min-height:44px!important;height:auto!important;display:inline-flex;align-items:center;justify-content:center}
