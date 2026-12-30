@@ -61,3 +61,5 @@ La selección destacada muestra los promedios de tiros de campo intentados (dobl
 ## Acceso principal
 
 La libreta tiene un acceso directo después de Partidos en la navegación principal, con icono de cuaderno y estado activo propio, también al abrir enlaces compartidos. En celular aparece en la barra inferior, junto a las otras cinco secciones.
+
+El acceso de navegación principal reemplaza los accesos anteriores de las cabeceras de Inicio y Partidos. La navegación móvil muestra un único enlace visible; los vínculos contextuales de análisis y partidos conservan su función específica.

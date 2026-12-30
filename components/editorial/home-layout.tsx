@@ -1,5 +1,5 @@
 'use client';
-import {useRef,useState,type ReactNode} from 'react';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
 import {Ellipsis,SlidersHorizontal,X,ChevronDown,RotateCcw} from 'lucide-react';
 import {homeBlocks,readHomeLayout,type HomeBlockId,type HomeBlockMode} from '../../lib/home-experience';
@@ -24,7 +24,8 @@ export function HomeLayoutControls({controller,compareActive,onSetup}:{controlle
 }
 export function HomeBlock({id,controller,children}:{id:HomeBlockId;controller:LayoutController;children:ReactNode}){
  const identity=useResearchIdentity(),[open,setOpen]=useState(false),mode=controller.layout[id]??'normal',menu=useRef<HTMLDetailsElement>(null);
+ useEffect(()=>{const outside=(event:PointerEvent)=>{if(menu.current?.open&&event.target instanceof Node&&!menu.current.contains(event.target))menu.current.open=false;};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[]);
  if(mode==='hidden')return null;
  const expanded=mode==='normal'||open;
- return <div className={css.block} data-home-block={id} data-mode={mode}><div className={css.blockBar}>{mode!=='normal'&&<button className={css.expand} type="button" aria-expanded={expanded} onClick={()=>setOpen(!open)}>{homeBlocks[id]}<small>{mode==='less'?'Menor prioridad':'Vista reducida'}</small><ChevronDown size={15}/></button>}{identity.name&&<details ref={menu} className={css.menu}><summary aria-label={'Opciones de '+homeBlocks[id]}><Ellipsis size={18}/></summary><div>{Object.entries(modes).map(([value,label])=><button type="button" key={value} aria-pressed={mode===value} onClick={()=>{controller.update(id,value as HomeBlockMode);setOpen(false);if(menu.current)menu.current.open=false;}}>{label}</button>)}</div></details>}</div>{expanded&&children}</div>;
+ return <div className={css.block} data-home-block={id} data-mode={mode}><div className={css.blockBar}>{mode!=='normal'&&<button className={css.expand} type="button" aria-expanded={expanded} onClick={()=>setOpen(!open)}>{homeBlocks[id]}<small>{mode==='less'?'Menor prioridad':'Vista reducida'}</small><ChevronDown size={15}/></button>}{identity.name&&<details ref={menu} name="home-block-options" data-home-block-options className={css.menu} onKeyDown={event=>{if(event.key==='Escape'&&menu.current){event.preventDefault();event.stopPropagation();menu.current.open=false;menu.current.querySelector('summary')?.focus();}}}><summary aria-label={'Opciones de '+homeBlocks[id]}><Ellipsis size={18}/></summary><div>{Object.entries(modes).map(([value,label])=><button type="button" key={value} aria-pressed={mode===value} onClick={()=>{controller.update(id,value as HomeBlockMode);setOpen(false);if(menu.current)menu.current.open=false;}}>{label}</button>)}</div></details>}</div>{expanded&&children}</div>;
 }
