@@ -14,6 +14,7 @@ test('notebook estimates use only pregame evidence, preserve inputs, exact links
  const original=structuredClone(input),p=pick();assert.ok(p);assert.equal(p.n,10);assert.equal(p.hits,10);assert.equal(p.side,'over');assert.equal(p.line,25.5);assert.equal(p.minutes,32);assert.ok(p.projection>30&&p.projection<34);assert.ok(p.range[0]<p.projection&&p.range[1]>p.projection);assert.equal(p.recent.length,10);assert.ok(p.recent[0].date<p.recent[9].date);assert.equal(p.defense,null);assert.match(p.notes[1],/Sin cobertura/);assert.match(p.caution,/no disponible/);assert.deepEqual(input,original);
  const leaked={...player,games:[{...player.games[0],gameId:game.id,date:game.date,points:1000},...player.games]};assert.equal(buildNotebook({...input,players:[leaked]}).find(row=>row.market==='points')!.projection,p.projection);
  const url=new URL(notebookAnalysis(p),'https://test');for(const [key,value]of Object.entries({players:'2544',last:'10',line:'25.5',side:'over',stat:'points',season:'2026'}))assert.equal(url.searchParams.get(key),value);
+ assert.equal(url.searchParams.get('from'),p.recent[0].date);assert.equal(url.searchParams.get('to'),p.recent.at(-1)!.date);
  assert.equal(notebookDay('2026-12-30T01:00:00Z'),'2026-12-29');
 });
 test('no picks for insufficient, inactive, invalid, injured-out or started games',()=>{
@@ -36,6 +37,8 @@ test('settlement needs the exact final and exact player-team record; missing box
  const p=pick();assert.equal(settleNotebook(p,[player],[game]).status,'scheduled');assert.equal(settleNotebook(p,[player],[{...game,status:2}]).status,'live');assert.equal(settleNotebook(p,[player],[{...game,status:3}]).status,'awaiting');
  const final={...game,status:3 as const},record={...player.games[0],gameId:game.id,date:game.date,points:30},played={...player,games:[record,...player.games]};
  assert.deepEqual(settleNotebook(p,[played],[final]),{status:'won',value:30});
+ assert.deepEqual(settleNotebook(p,[{...played,games:[{...record,team:undefined,opponent:'BOS'}]}],[final]),{status:'won',value:30});
+ assert.equal(settleNotebook(p,[{...played,games:[{...record,team:undefined,opponent:'DEN'}]}],[final]).status,'awaiting');
  assert.equal(settleNotebook({...p,side:'under'},[played],[final]).status,'lost');
  assert.equal(settleNotebook({...p,line:30},[played],[final]).status,'push');
  assert.equal(settleNotebook(p,[{...played,games:[{...record,team:'BOS'}]}],[final]).status,'awaiting');
