@@ -4,11 +4,12 @@ import {primaryWorkspaces,workspaceSection} from '../lib/workspace-navigation';
 import {homeGameDay,homeGames} from '../lib/workspace-home';
 import type {CalendarGame} from '../lib/calendar-live';
 
-test('five primary destinations keep analysis and reviews inside their parent workspace',()=>{
- assert.deepEqual(primaryWorkspaces.map(item=>item.label),['Inicio','Jugadores','Partidos','Seguimiento','Comunidad']);
+test('primary navigation exposes La libreta while keeping analysis and reviews inside their parent workspace',()=>{
+ assert.deepEqual(primaryWorkspaces.map(item=>item.label),['Inicio','Jugadores','Partidos','La libreta','Seguimiento','Comunidad']);
  for(const path of ['/mesa?players=2544','/comparador?players=2544,201939','/jugadores/lebron-james','/equipos/LAL'])assert.equal(workspaceSection(path),'/explorar');
  for(const path of ['/seguimiento?tab=analisis','/seguimiento/revisar?player=2544','/a-ciegas'])assert.equal(workspaceSection(path),'/seguimiento');
  assert.equal(workspaceSection('/partidos/0022600001'),'/jornada');
+ for(const path of ['/libreta','/libreta?player=2544&market=points'])assert.equal(workspaceSection(path),'/libreta');
  assert.equal(workspaceSection('/radar'),'/inicio');
 });
 const match=(id:string,startsAt:string,status:1|2|3):CalendarGame=>({id,date:startsAt.slice(0,10),startsAt,status,statusText:'',home:'BOS',away:'NYK',homeId:1,awayId:2,homeName:'Boston Celtics',awayName:'New York Knicks',homeScore:status===1?null:100,awayScore:status===1?null:95,competition:'regular'});

@@ -5,10 +5,10 @@ import {editorialFixture} from './editorial-fixture.mjs';
 const cached=new Map();
 async function fixture(view){if(!cached.has(view))cached.set(view,workspaceArchitectureFixture(view));return cached.get(view);}
 export async function verifyWorkspaceArchitecture({page,width,origin,output}){
- const labels=['Inicio','Jugadores','Partidos','Seguimiento','Comunidad'];
+ const labels=['Inicio','Jugadores','Partidos','La libreta','Seguimiento','Comunidad'];
  await page.goto(origin+'/inicio');await page.getByRole('heading',{name:'Hoy en la NBA',exact:true}).waitFor();
  const navigation=page.getByRole('navigation',{name:width<=760?'Navegación de experiencias':'Herramientas de Statlane',exact:true});
- assert.equal(await navigation.getByRole('link').count(),5);
+ assert.equal(await navigation.getByRole('link').count(),6);
  for(const name of labels)await navigation.getByRole('link',{name,exact:true}).waitFor();
  assert.equal(await navigation.getByRole('button').count(),0,'Mobile primary destinations need no More drawer');
  assert.equal(await page.getByRole('region',{name:'Jornada NBA',exact:true}).count(),1,'Home owns one score strip');
@@ -36,5 +36,5 @@ export async function verifyWorkspaceArchitecture({page,width,origin,output}){
  const home=await fixture('home');await page.route('**/__architecture-home',route=>route.fulfill({contentType:'text/html',body:home}));await page.goto(origin+'/__architecture-home');const resume=page.getByRole('region',{name:'Retomar análisis',exact:true});await resume.locator('a[href*="board="]').waitFor();
  let resolveRead;const held=new Promise(resolve=>{resolveRead=resolve;});await page.route('**/api/research/mesa',async route=>{await held;await route.fulfill({json:{desks:[]}});});
  await page.getByRole('button',{name:'Cambiar cuenta de prueba',exact:true}).click();await page.waitForFunction(()=>!document.querySelector('[aria-label="Retomar análisis"] a[href*="board="]'));resolveRead();await resume.getByText('Guardá un análisis desde la ficha de un jugador.',{exact:true}).waitFor();await page.unroute('**/api/research/mesa');
- console.log('PASS workspace architecture',width,'five primary routes, teams, contextual comparison, four profile views, synchronized shots, saved analysis, review and account isolation');
+ console.log('PASS workspace architecture',width,'six primary routes, teams, contextual comparison, four profile views, synchronized shots, saved analysis, review and account isolation');
 }

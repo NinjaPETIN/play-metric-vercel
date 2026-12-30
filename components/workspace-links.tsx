@@ -1,8 +1,8 @@
 'use client';
 import Link from 'next/link';
-import {House,UsersRound,CalendarDays,Bookmark,MessagesSquare} from 'lucide-react';
+import {House,UsersRound,CalendarDays,BookOpen,Bookmark,MessagesSquare} from 'lucide-react';
 import {primaryWorkspaces,workspaceSection} from '../lib/workspace-navigation';
-const icons={home:House,players:UsersRound,calendar:CalendarDays,following:Bookmark,community:MessagesSquare};
+const icons={home:House,players:UsersRound,calendar:CalendarDays,notebook:BookOpen,following:Bookmark,community:MessagesSquare};
 export const workspaceDestinations=primaryWorkspaces.map(item=>({...item,icon:icons[item.icon]}));
 export default function WorkspaceLinks({path,label='Herramientas de Statlane',className=''}:{path:string;label?:string;className?:string}){
  const active=workspaceSection(path);

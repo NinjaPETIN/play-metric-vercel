@@ -57,3 +57,7 @@ GET /api/libreta/prospectiva publica únicamente agregados: resueltos, pendiente
 ## Volumen de tiro
 
 La selección destacada muestra los promedios de tiros de campo intentados (dobles y triples, sin libres) y triples intentados en la misma muestra exacta del gráfico. Cada métrica indica cuántos partidos tienen datos. Un cero registrado cuenta; una ausencia no se convierte en cero ni se imputa. Al enfocar, tocar o recorrer el gráfico con el teclado aparecen los intentos del partido correspondiente. Las referencias A/B no modifican la muestra ni este contexto de volumen. Los campos se incluyen en las nuevas lecturas originales sin reescribir selecciones históricas.
+
+## Acceso principal
+
+La libreta tiene un acceso directo después de Partidos en la navegación principal, con icono de cuaderno y estado activo propio, también al abrir enlaces compartidos. En celular aparece en la barra inferior, junto a las otras cinco secciones.
