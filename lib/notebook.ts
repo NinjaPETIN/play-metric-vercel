@@ -21,7 +21,7 @@ export type NotebookPick = {
  injuriesAt?:string|null; availability?:Pick<PlayerInjury,'status'|'reason'|'reportedAt'>|null;
 };
 export type NotebookResult = {status:'scheduled'|'live'|'awaiting'|'won'|'lost'|'push'|'void';value:number|null;reason?:string};
-export type NotebookSaved = {key?:string;pick:NotebookPick;savedAt:string;result:NotebookResult;changes?:string[];current?:{projection:number;startsAt:string}|null};
+export type NotebookSaved = {key?:string;pinned?:boolean;verification?:'ready'|'unverified';pick:NotebookPick;savedAt:string;result:NotebookResult;changes?:string[];current?:{projection:number;startsAt:string}|null};
 const mean = (values:number[]) => values.reduce((sum,n)=>sum+n,0)/values.length;
 const clamp = (n:number,min:number,max:number) => Math.max(min,Math.min(max,n));
 const round = (n:number) => Math.round(n*10)/10;

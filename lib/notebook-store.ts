@@ -4,7 +4,7 @@ import {notebookSelectionKey,type NotebookPick} from './notebook';
 export class NotebookStore{
  constructor(private db:Client){}
  private prefix(user:string){return 'sl:notebook:v1:'+user+':';}
- async list(user:string):Promise<{key:string;pick:NotebookPick;savedAt:string}[]>{
+ async list(user:string):Promise<{key:string;pick:NotebookPick;savedAt:string;pinned?:boolean}[]>{
   const prefix=this.prefix(user),result=await this.db.execute({sql:'select key,payload from provider_cache where key>=? and key<? order by json_extract(payload,\'$.savedAt\') desc limit 100',args:[prefix,prefix+'\uffff']});
   return result.rows.map(row=>({...JSON.parse(String(row.payload)),key:String(row.key).slice(prefix.length)}));
  }
@@ -17,6 +17,10 @@ export class NotebookStore{
   const saved=await this.db.execute({sql:'select payload from provider_cache where key=?',args:[key]});
   if(!saved.rows[0])throw new PlanError(409,'Tu libreta llegó a 100 selecciones. Quitá una para guardar otra.');
   return JSON.parse(String(saved.rows[0].payload)) as typeof row;
+ }
+ async pin(user:string,id:string,pinned:boolean){
+  const result=await this.db.execute({sql:"update provider_cache set payload=json_set(payload,'$.pinned',json(?)) where key=?",args:[JSON.stringify(pinned),this.prefix(user)+id]});
+  if(!result.rowsAffected)throw new PlanError(404,'Selección no encontrada.');
  }
  async remove(user:string,id:string){await this.db.execute({sql:'delete from provider_cache where key=?',args:[this.prefix(user)+id]});}
 }

@@ -1,0 +1,10 @@
+import {collectorOnly} from '../../../../lib/service-access';
+import {databaseClient} from '../../../../lib/database-env';
+import {notebookFeed} from '../../../../lib/notebook-feed';
+import {NotebookProspectiveStore} from '../../../../lib/notebook-prospective';
+export const dynamic='force-dynamic';
+export async function POST(){
+ const denied=await collectorOnly();if(denied)return denied;
+ try{const feed=await notebookFeed();return Response.json(await new NotebookProspectiveStore(databaseClient()).capture(feed.picks,feed.quality),{headers:{'Cache-Control':'no-store'}});}
+ catch{return Response.json({error:'No se pudieron registrar las lecturas previas.'},{status:503});}
+}

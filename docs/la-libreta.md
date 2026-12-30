@@ -39,3 +39,17 @@ El historial y el reporte de disponibilidad muestran sus fechas de lectura por s
 Reporta cantidad de casos por estadística, error absoluto medio, raíz del error cuadrático medio, sesgo y error de la media L10 simple sobre los mismos casos. Se exige encuentro final confirmado y correspondencia de jugador/equipo/partido. Excluye ausencias y casos sin evidencia previa suficiente. El público recibe solo agregados, sin historiales individuales. La interfaz lo consulta a demanda dentro del método, con estados de carga y reintento.
 
 Esta revisión es retrospectiva y condicionada a participación y cobertura de datos. No reproduce las bajas históricas, no evalúa de forma independiente el orden de recomendaciones y no calibra los rangos. No presentar sus resultados como garantía de precisión futura.
+
+## Lectura y continuidad
+
+La vista inicial muestra una lectura y dos alternativas; la cartelera se expande desde tres partidos. La referencia admite pasos de 0,5 y un segundo escenario sobre los mismos partidos. Comparar umbrales recalcula el histórico, nunca la estimación del modelo. Los empates no cuentan como aciertos.
+
+Las guardadas se agrupan por encuentro, admiten fijación y resaltan inicios dentro de la próxima hora. Fijar modifica únicamente metadatos de la cuenta; no reescribe el pronóstico original. El contexto de navegación se guarda por cuenta en la sesión del navegador, con límites de tamaño y siete días de vigencia. Volver desde análisis restaura la vista. Compartir incluye solo jugador, fecha, estadística, dirección y línea, sin selecciones privadas ni acciones automáticas. Un enlace antiguo sin lectura vigente no reconstruye pronósticos.
+
+## Calidad y registro prospectivo
+
+Se contrastan finales recientes del calendario con encuentros importados y reportes de sincronización de calendario e historial. Sin comprobación reciente exitosa se informa verificación no disponible; no se afirma que no haya novedades.
+
+El workflow game-sync registra lecturas mediante POST /api/libreta/registrar, autorizado con el servicio existente, después de reconciliar estadísticas. Solo registra la primera lectura elegible de cada versión/jugador/partido/mercado entre 15 y 120 minutos antes del inicio. Exige historial verificado y una lectura generada hace menos de cinco minutos, y rechaza escenarios personalizados o registros posteriores al comienzo. No se rellenan fechas pasadas. Los originales son inmutables, independientes de las libretas privadas y expiran a los 60 días; el registro está acotado a 10.000 casos.
+
+GET /api/libreta/prospectiva publica únicamente agregados: resueltos, pendientes, excluidos, error absoluto, sesgo y comparación L10. Los resultados exigen partido y jugador exactos; una planilla faltante queda pendiente. Un horario adelantado que invalide la prueba previa excluye el caso. Un cambio de temporada excluye casos que no puedan comprobarse con el historial cargado. La evaluación retrospectiva sigue separada y etiquetada. La programación tiene reintentos normales del workflow, sin garantía de ejecución en el minuto exacto; el seguimiento comienza con la publicación, sin resultados inventados.

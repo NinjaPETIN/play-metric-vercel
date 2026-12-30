@@ -16,18 +16,19 @@ async function actor(){const user=await getChatGPTUser();if(!user)throw new Plan
 export async function GET(){try{
  const user=await actor(),rows=await new NotebookStore(databaseClient()).list(user.userId);
  if(!rows.length)return reply({rows:[]});
- const {data,calendar,injuries}=await notebookInputs();
+ const {data,calendar,injuries,quality}=await notebookInputs();
  const defense=rankTeamDefense(data.teamGames,data.players);
  const seasons=await Promise.all([...new Set(rows.map(row=>row.pick.season))].map(async season=>{
   try{return {season,data:season===data.season?data:await cachedNbaRead('libreta:history:'+season,()=>loadDashboard(season,'regular',true))};}
   catch{return {season,data:null};}
  }));
- return reply({rows:rows.map(row=>{const source=seasons.find(s=>s.season===row.pick.season)?.data,fixture=calendar.games.find(g=>g.id===row.pick.game.id),latest=currentNotebookEstimate(row.pick,data.players.find(p=>p.id===row.pick.player.id),fixture,defense);return {...row,result:settleNotebook(row.pick,source?.players??[],calendar.games,source?.teamGames??[]),changes:notebookUpdates(row.pick,latest??undefined,fixture,injuries?.players??null),current:latest};})});
+ return reply({rows:rows.map(row=>{const source=seasons.find(s=>s.season===row.pick.season)?.data,fixture=calendar.games.find(g=>g.id===row.pick.game.id),latest=currentNotebookEstimate(row.pick,data.players.find(p=>p.id===row.pick.player.id),fixture,defense);return {...row,verification:quality.status==='ready'&&injuries?'ready':'unverified',result:settleNotebook(row.pick,source?.players??[],calendar.games,source?.teamGames??[]),changes:notebookUpdates(row.pick,latest??undefined,fixture,injuries?.players??null),current:latest};})});
 }catch(e){return fail(e);}}
 export async function POST(request:Request){try{
  const user=await actor(),input=notebookAction.safeParse(await accountJson(request));
  if(!input.success)throw new PlanError(400,'Selección no válida.');
  const store=new NotebookStore(databaseClient());
+ if(input.data.action==='pin'){await store.pin(user.userId,input.data.id,input.data.pinned);return reply({pinned:input.data.pinned});}
  if(input.data.action==='remove'){await store.remove(user.userId,input.data.id);return reply({removed:input.data.id});}
  const feed=await cachedNbaRead('libreta:feed',notebookFeed),pick=feed.picks.find(p=>p.id===input.data.id);
  if(feed.dataStale)throw new PlanError(503,'Esperá a que se actualicen los datos antes de guardar esta selección.');

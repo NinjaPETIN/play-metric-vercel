@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/nba_schedule.mjs', 'collector/reconciliation.mjs', 'collector/sync_free.mjs', '.github/workflows/game-sync.yml']
+    paths: ['collector/free_source.mjs', 'collector/nba_boxscore.mjs', 'collector/nba_schedule.mjs', 'collector/reconciliation.mjs', 'collector/sync_free.mjs', 'collector/notebook_capture.mjs', '.github/workflows/game-sync.yml']
 permissions:
   contents: read
 concurrency:
@@ -29,7 +29,7 @@ jobs:
         run: |
           node --input-type=module <<'NODE'
           if((process.env.PLAY_METRIC_SERVICE_TOKEN??'').length<32)throw Error('Falta COLLECTOR_SECRET en Actions');
-          for(let i=0;i<20;i++){try{const r=await fetch(process.env.PLAY_METRIC_URL+'/api/status',{signal:AbortSignal.timeout(10000)});const d=await r.json();if(d.calendarReceipts===true&&d.historicalSyncVersion===2)process.exit(0);}catch{}await new Promise(r=>setTimeout(r,12000));}throw Error('No está publicada la API de sincronización');
+          for(let i=0;i<20;i++){try{const r=await fetch(process.env.PLAY_METRIC_URL+'/api/status',{signal:AbortSignal.timeout(10000)});const d=await r.json();if(d.calendarReceipts===true&&d.historicalSyncVersion===2&&d.notebookProspectiveVersion===1)process.exit(0);}catch{}await new Promise(r=>setTimeout(r,12000));}throw Error('No está publicada la API de sincronización');
           NODE
       # Rosters have their own half-hourly workflow.
       - name: Reconciliar partidos NBA y box scores de respaldo
@@ -44,3 +44,7 @@ jobs:
           echo "### Actualización pendiente: fallaron los tres intentos" >> "$GITHUB_STEP_SUMMARY"
           echo "Se conserva el historial; la siguiente ejecución reintentará los partidos pendientes." >> "$GITHUB_STEP_SUMMARY"
           exit 1
+
+      - name: Registrar lecturas previas al inicio
+        if: always()
+        run: node collector/notebook_capture.mjs
