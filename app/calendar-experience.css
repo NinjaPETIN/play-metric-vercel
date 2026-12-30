@@ -1,0 +1,99 @@
+/* Calendar-specific layout; shared control colors come from the product system. */
+.schedule-connection{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-height:28px;font:500 10px/1.5 var(--ui-font);color:var(--ui-muted)}
+.schedule-connection>i{width:6px;height:6px;border-radius:50%;background:var(--ui-muted);flex:none}
+.schedule-connection[data-state=ready]>i{background:var(--ui-positive)}
+.schedule-connection[data-state=reconnecting]>i,.schedule-connection[data-state=stale]>i{background:var(--ui-link)}
+.schedule-connection time{font-variant-numeric:tabular-nums;border-left:1px solid var(--ui-border);padding-left:7px}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar{
+ & .calendar-navigation{position:relative;margin-bottom:22px;padding:16px;border:1px solid var(--ui-border);border-radius:12px;background:var(--ui-panel)}
+ & .calendar-date-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+ & .calendar-date-tools>strong{font-size:12px;font-weight:650}
+ & .calendar-date-tools>div{display:flex;align-items:center;gap:8px;min-width:0}
+ & .calendar-date-tools label{display:flex;align-items:center;gap:7px;min-width:0;border:1px solid var(--ui-border);border-radius:8px;padding-left:10px;background:var(--ui-bg)}
+ & .calendar-date-tools input{min-width:0;width:150px;max-width:100%;border:0;background:transparent;min-height:44px;padding:8px;color:var(--ui-text);font:600 12px var(--ui-font)}
+ & .calendar-date-rail{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(76px,1fr);gap:7px;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px;min-width:0}
+ & .calendar-date-rail>button{display:grid;gap:4px;justify-items:center;align-content:center;min-height:90px;padding:9px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-bg);color:var(--ui-muted);font-family:var(--ui-font)}
+ & .calendar-date-rail small{font-size:11px;text-transform:capitalize}
+ & .calendar-date-rail b{font-size:23px;font-weight:700;color:var(--ui-text);font-variant-numeric:tabular-nums;line-height:1.2}
+ & .calendar-date-rail span{font-size:10px;white-space:nowrap}
+ & .calendar-date-rail [aria-pressed=true]{border-color:var(--ui-link);box-shadow:inset 0 -3px var(--ui-action);color:var(--ui-link);background:var(--ui-soft)}
+ & .calendar-date-rail button:focus-visible{outline-offset:-3px}
+ & .calendar-navigation>.schedule-connection{margin:8px 3px}
+ & .calendar-controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin:0;padding-top:12px;border-top:1px solid var(--ui-border)}
+ & .calendar-controls>.segmented{max-width:100%;overflow-x:auto;flex:1 1 100%;scrollbar-width:thin}
+ & .calendar-controls>.segmented>button{flex:none;white-space:nowrap}
+ & .calendar-inline-filters{display:flex;align-items:flex-end;gap:10px;flex:1;min-width:0}
+ & .calendar-inline-filters label{display:grid;gap:6px;flex:1;min-width:0;font-size:11px;font-weight:550;color:var(--ui-muted)}
+ & .calendar-inline-filters input,& .calendar-inline-filters select{width:100%;max-width:none;min-height:44px;padding:9px 12px;border-radius:8px;border:1px solid var(--ui-border);background:var(--ui-bg);color:var(--ui-text);font:500 13px var(--ui-font)}
+ & .calendar-mobile-filter{display:none}
+ & .calendar-active-filters{display:flex;gap:7px;flex-wrap:wrap;flex-basis:100%;order:4}
+ & .calendar-active-filters button{display:flex;align-items:center;gap:7px;min-height:36px;max-width:100%;overflow-wrap:anywhere;padding:7px 10px;border:1px solid var(--ui-border);border-radius:6px;background:var(--ui-soft);color:var(--ui-link);font:550 11px/1.4 var(--ui-font)}
+ & .calendar-group-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;padding:0 0 10px;border-bottom:1px solid var(--ui-border)}
+ & .calendar-group-heading h2{display:flex;align-items:center;gap:8px;margin:0;font-size:16px;line-height:1.5;font-weight:650}
+ & .calendar-group-heading>span{font-size:11px;color:var(--ui-muted)}
+ & [data-schedule-group=live]>.calendar-group-heading h2{color:var(--ui-positive)}
+ & [data-schedule-group=stale]>.calendar-group-heading h2{color:var(--ui-link)}
+ & .calendar-day+.calendar-day{margin-top:25px}
+ & .calendar-match-card{border-radius:10px}
+ & .calendar-match-card .schedule-top{min-height:30px;align-items:center;gap:8px}
+ & .calendar-match-card .schedule-top b{font-size:11px;font-weight:650;line-height:1.5}
+ & .calendar-match-card .schedule-top>span{font-size:10px;color:var(--ui-muted)}
+ & .calendar-team-row>b{font-size:13px;line-height:1.5;white-space:normal}
+ & .calendar-team-row>strong{font-size:26px;font-variant-numeric:tabular-nums;line-height:1.25}
+ & .calendar-team-row small{font-size:10px;color:var(--ui-muted)}
+ & .jornada-stage-label{display:flex;align-items:center;min-height:44px;padding:9px 12px;color:var(--ui-text);font-size:12px;font-weight:650}
+ & .calendar-loading-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;min-width:0}
+ & .calendar-loading-grid>i{display:block;min-height:220px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-panel)}
+ & .calendar-preview-loading{min-height:480px;border:1px solid var(--ui-border);border-radius:10px;background:var(--ui-panel)}
+}
+html[data-theme] body[data-generation=next] .calendar-filter-dialog{width:min(480px,calc(100vw - 28px));padding:0;border:1px solid var(--ui-border);border-radius:14px;background:var(--ui-panel);color:var(--ui-text);max-height:calc(var(--dialog-viewport-height,100dvh) - 24px);overflow:auto}
+.calendar-filter-dialog>header,.calendar-filter-dialog>footer{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px}
+.calendar-filter-dialog>header{border-bottom:1px solid var(--ui-border)}
+.calendar-filter-dialog h2{font:650 21px/1.4 var(--ui-font);margin:0}
+.calendar-filter-dialog>div{padding:18px;display:grid;gap:18px}
+.calendar-filter-dialog label{display:grid;gap:8px;font:550 12px/1.5 var(--ui-font)}
+.calendar-filter-dialog :is(input,select){width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-bg);color:var(--ui-text);font:500 16px var(--ui-font)}
+.calendar-filter-dialog>footer{border-top:1px solid var(--ui-border)}
+@media(max-width:760px){
+ html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar{
+  & .calendar-navigation{padding:12px;margin-bottom:18px}
+  & .calendar-date-tools>strong{font-size:11px}
+  & .calendar-date-tools>div{width:100%}
+  & .calendar-date-tools label{flex:1}
+  & .calendar-date-tools input{width:100%;font-size:14px}
+  & .calendar-date-rail{grid-auto-columns:72px;gap:6px}
+  & .calendar-date-rail>button{min-height:84px}
+  & .calendar-date-rail span{font-size:9px}
+  & .calendar-inline-filters{display:none}
+  & .calendar-mobile-filter{display:inline-flex;gap:7px;min-height:44px;margin-right:auto}
+  & .calendar-mobile-filter b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:4px;background:var(--ui-soft);font-size:10px}
+  & .calendar-group-heading h2{font-size:15px}
+  & .calendar-loading-grid{grid-template-columns:minmax(0,1fr)}
+  & .calendar-loading-grid>i{min-height:200px}
+  & .calendar-preview-loading{display:none}
+ }
+ html[data-theme] body[data-generation=next] .calendar-filter-dialog{inset:auto 0 max(0px,calc(var(--dialog-bottom,12px) - 12px));max-width:100%;width:100%;margin:0;border-radius:16px 16px 0 0;max-height:min(85dvh,calc(var(--dialog-viewport-height,100dvh) - 12px))}
+ .calendar-filter-dialog>footer{padding-bottom:max(16px,env(safe-area-inset-bottom))}
+ .calendar-filter-dialog>footer>button{flex:1}
+}
+/* Common, stable presentation for native controls, data tables and dialogs. */
+html[data-theme] body[data-generation=next] :where(select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=range]):not([type=file]):not([type=color])){min-height:44px;border-radius:8px;font-family:var(--ui-font)}
+html[data-theme] body[data-generation=next] :where(select,input,textarea):focus-visible{outline:2px solid var(--ui-link);outline-offset:2px}
+html[data-theme] body[data-generation=next] :where(table){font-variant-numeric:tabular-nums}
+html[data-theme] body[data-generation=next] :where(table th,table td){line-height:1.5}
+html[data-theme] body[data-generation=next] :where(table thead th){font-weight:650}
+html[data-theme] body[data-generation=next] :where(dialog){border-color:var(--ui-border);border-radius:14px;box-shadow:0 24px 80px #0004;font-family:var(--ui-font);color:var(--ui-text)}
+html[data-theme] body[data-generation=next] dialog::backdrop{background:#0008;backdrop-filter:blur(3px)}
+html[data-theme] body[data-generation=next] :where(dialog>header){gap:12px}
+html[data-theme] body[data-generation=next] :where(dialog h2){line-height:1.35;letter-spacing:-.025em}
+@media(hover:hover){html[data-theme] body[data-generation=next] :where(table tbody tr):hover{background:color-mix(in srgb,var(--ui-soft) 55%,transparent)}}
+
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .schedule-top>div{display:grid;gap:4px;min-width:0}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .schedule-top time{font-size:10px;color:var(--ui-muted);text-transform:capitalize}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .jornada-stage{min-height:480px}
+
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-match-card .schedule-top>div>b{background:transparent;color:var(--ui-text);padding:0}
+html[data-theme] body[data-generation=next] .section-surface.section-surface.statlane-calendar .calendar-match-card .schedule-top>div>b.positive{color:var(--ui-positive)}
+
+html[data-theme] body[data-generation=next] .statlane-calendar .calendar-tools-grid>.card>summary::after{content:'+'}
+html[data-theme] body[data-generation=next] .statlane-calendar .calendar-tools-grid>.card[open]>summary::after{content:'\2212'}

@@ -1,0 +1,11 @@
+'use client';
+import {useEffect,useRef} from 'react';
+import {CalendarDays,RotateCcw} from 'lucide-react';
+import {calendarDates} from '../lib/calendar-experience';
+import type {CalendarGame} from '../lib/calendar-live';
+const weekday=new Intl.DateTimeFormat('es-AR',{weekday:'short',timeZone:'UTC'}),fullDate=new Intl.DateTimeFormat('es-AR',{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+export default function CalendarDateRail({day,today,games,onDay,active=true,known=true}:{known?:boolean;active?:boolean;day:string;today:string;games:CalendarGame[];onDay:(day:string)=>void}){
+ const rail=useRef<HTMLDivElement>(null),dates=calendarDates(day,games);
+ useEffect(()=>{const node=rail.current,selected=node?.querySelector<HTMLElement>('[aria-pressed=true]');if(node&&selected){const focusInside=node.contains(document.activeElement);node.scrollTo({left:selected.offsetLeft-node.offsetLeft-(node.clientWidth-selected.clientWidth)/2,behavior:'instant'});if(focusInside)selected.focus({preventScroll:true});}},[day,active]);
+ return <div className="calendar-date-navigation"><div className="calendar-date-tools"><strong>{active?'Fecha seleccionada':'Ir a una fecha'}</strong><div><button type="button" className="button subtle" disabled={active&&day===today} onClick={()=>onDay(today)}><RotateCcw size={15}/>Hoy</button><label><CalendarDays size={16}/><span className="sr-only">Elegir fecha del calendario</span><input type="date" value={day} onChange={e=>{if(e.target.value)onDay(e.target.value);}}/></label></div></div><div className="calendar-date-rail" ref={rail} role="group" aria-label="Fechas de partidos">{dates.map(date=><button type="button" key={date.day} aria-pressed={active&&date.day===day} aria-label={fullDate.format(new Date(date.day+'T12:00:00Z'))+': '+(known?date.count+(date.count===1?' partido':' partidos'):'cantidad sin confirmar')} onClick={()=>onDay(date.day)} onKeyDown={e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const i=dates.findIndex(d=>d.day===date.day),next=dates[i+(e.key==='ArrowRight'?1:-1)];if(next)onDay(next.day);}}}><small>{date.day===today?'Hoy':weekday.format(new Date(date.day+'T12:00:00Z'))}</small><b>{date.day.slice(8)}</b><span>{known?date.count+' '+(date.count===1?'partido':'partidos'):'Sin confirmar'}</span></button>)}</div></div>;
+}
