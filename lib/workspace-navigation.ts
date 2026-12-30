@@ -9,7 +9,7 @@ export function workspaceSection(path:string){
  const pathname=path.split(/[?#]/)[0];
  if(pathname==='/a-ciegas'||pathname.startsWith('/seguimiento'))return '/seguimiento';
  if(pathname.startsWith('/comunidad')||pathname==='/perfil')return '/comunidad';
- if(pathname==='/jornada'||pathname.startsWith('/partidos'))return '/jornada';
+ if(pathname==='/jornada'||pathname==='/libreta'||pathname.startsWith('/partidos'))return '/jornada';
  if(['/explorar','/mesa','/comparador'].includes(pathname)||pathname.startsWith('/jugadores')||pathname.startsWith('/equipos'))return '/explorar';
  return '/inicio';
 }

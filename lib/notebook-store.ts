@@ -1,0 +1,19 @@
+import type {Client} from '@libsql/client';
+import {PlanError} from './account-plan';
+import type {NotebookPick} from './notebook';
+export class NotebookStore{
+ constructor(private db:Client){}
+ private prefix(user:string){return 'sl:notebook:v1:'+user+':';}
+ async list(user:string):Promise<{pick:NotebookPick;savedAt:string}[]>{
+  const prefix=this.prefix(user),result=await this.db.execute({sql:'select payload from provider_cache where key>=? and key<? order by json_extract(payload,\'$.savedAt\') desc limit 100',args:[prefix,prefix+'\uffff']});
+  return result.rows.map(row=>JSON.parse(String(row.payload)));
+ }
+ async save(user:string,pick:NotebookPick){
+  const prefix=this.prefix(user),row={pick,savedAt:new Date().toISOString()},key=prefix+pick.id;
+  await this.db.execute({sql:'insert into provider_cache(key,payload,expires_at) select ?,?,? where (select count(*) from provider_cache where key>=? and key<?)<100 on conflict(key) do nothing',args:[key,JSON.stringify(row),'9999-12-31T23:59:59.999Z',prefix,prefix+'\uffff']});
+  const saved=await this.db.execute({sql:'select payload from provider_cache where key=?',args:[key]});
+  if(!saved.rows[0])throw new PlanError(409,'Tu libreta llegó a 100 selecciones. Quitá una para guardar otra.');
+  return JSON.parse(String(saved.rows[0].payload)) as typeof row;
+ }
+ async remove(user:string,id:string){await this.db.execute({sql:'delete from provider_cache where key=?',args:[this.prefix(user)+id]});}
+}
