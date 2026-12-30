@@ -44,5 +44,5 @@ test('result metadata requires exact chronological alignment and complete displa
 });
 test('schedule keeps live games first and prioritizes followed teams within the same state',()=>{
  const games=[{id:'1',status:1,home:'BOS',away:'NYK'},{id:'2',status:1,home:'LAL',away:'MIA'},{id:'3',status:2,home:'DEN',away:'UTA'},{id:'4',status:3,home:'LAL',away:'CHI'}].map(g=>({...g,date:'2026-01-01',startsAt:'2026-01-01T22:00:00Z'})) as CalendarGame[];
- assert.deepEqual(homeGames(games,Date.parse('2026-01-01T23:00:00Z'),['LAL']).map(g=>g.id),['3','2','1']);
+ assert.deepEqual(homeGames(games,Date.parse('2026-01-01T23:00:00Z'),['LAL']).map(g=>g.id),['3','2','1','4']);
 });

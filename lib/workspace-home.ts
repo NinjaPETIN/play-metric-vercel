@@ -36,7 +36,7 @@ export function homeGameDay(game:Pick<CalendarGame,'date'|'startsAt'>){return ga
 export function homeGames(games:CalendarGame[],now:number,teams:string[]=[]){
  if(!now)return [];
  const today=new Date(now).toLocaleDateString('en-CA',{timeZone:'America/Argentina/Buenos_Aires'}),current=games.filter(g=>homeGameDay(g)===today);
- const priority=(sample:CalendarGame[])=>orderScoreboardGames(sample).sort((a,b)=>scoreboardPriority(a.status)-scoreboardPriority(b.status)||Number(teams.includes(b.home)||teams.includes(b.away))-Number(teams.includes(a.home)||teams.includes(a.away))).slice(0,3);
+ const priority=(sample:CalendarGame[])=>orderScoreboardGames(sample).sort((a,b)=>scoreboardPriority(a.status)-scoreboardPriority(b.status)||Number(teams.includes(b.home)||teams.includes(b.away))-Number(teams.includes(a.home)||teams.includes(a.away)));
  if(current.length)return priority(current);
  const previous=games.filter(g=>g.status===3&&homeGameDay(g)<today).sort((a,b)=>homeGameDay(b).localeCompare(homeGameDay(a))),day=previous[0]?homeGameDay(previous[0]):games.filter(g=>homeGameDay(g)>today).map(homeGameDay).sort()[0];
  return day?priority(games.filter(g=>homeGameDay(g)===day)):[];

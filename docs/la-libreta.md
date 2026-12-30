@@ -63,3 +63,7 @@ La selección destacada muestra los promedios de tiros de campo intentados (dobl
 La libreta tiene un acceso directo después de Partidos en la navegación principal, con icono de cuaderno y estado activo propio, también al abrir enlaces compartidos. En celular aparece en la barra inferior, junto a las otras cinco secciones.
 
 El acceso de navegación principal reemplaza los accesos anteriores de las cabeceras de Inicio y Partidos. La navegación móvil muestra un único enlace visible; los vínculos contextuales de análisis y partidos conservan su función específica.
+
+## Controles y jornada compartida
+
+La Jornada NBA del inicio muestra todos los encuentros de la fecha seleccionada por el día de Argentina, conservando la prioridad de partidos en vivo y equipos seguidos. La grilla se adapta desde cuatro columnas hasta una en teléfonos pequeños, sin carrusel ni recorte. La tira de marcadores de las demás secciones también conserva todos los partidos del proveedor. Los botones de acción comparten esquinas, altura mínima, foco de teclado y respuesta al pulsar, manteniendo la geometría independiente de los controles de gráficos.

@@ -24,3 +24,9 @@ test('home falls back to a complete recent day rather than mixing old and future
  assert.deepEqual(homeGames([future,old,recent],now).map(g=>g.id),['2']);
  assert.deepEqual(homeGames([future],now).map(g=>g.id),['3']);
 });
+
+test('the home game day includes every matchup without mixing Argentina dates',()=>{
+ const now=Date.parse('2026-12-30T18:00:00Z'),day=Array.from({length:15},(_,i)=>match(String(i+1),'2026-12-30T23:00:00Z',i===0?2:i===14?3:1));
+ const result=homeGames([...day,match('next','2026-12-31T23:00:00Z',1)],now);
+ assert.equal(result.length,15);assert.equal(new Set(result.map(g=>g.id)).size,15);assert.equal(result[0].status,2);assert.equal(result.at(-1)!.status,3);assert.ok(result.every(g=>homeGameDay(g)==='2026-12-30'));
+});

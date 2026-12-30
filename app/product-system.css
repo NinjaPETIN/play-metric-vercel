@@ -124,3 +124,36 @@ html[data-theme] body[data-generation=next] .bosque-latest-play{position:sticky;
 html[data-theme] body[data-generation=next] .bosque-live>header>span[data-state=stale]{color:var(--ui-negative);background:color-mix(in srgb,var(--ui-negative) 10%,var(--ui-panel))}
 html[data-theme] body[data-generation=next] .bosque-live>header>span[data-state=live]{color:var(--ui-positive);background:color-mix(in srgb,var(--ui-positive) 10%,var(--ui-panel))}
 html[data-theme] body[data-generation=next] .account-studio button.button:disabled{background:var(--ui-soft);border-color:var(--ui-border);color:var(--ui-muted);opacity:.6}
+
+/* Shared action contract. Chart bars and player portraits keep their own geometry. */
+html[data-theme]{--control-radius:8px;--control-height:44px;--control-shadow:0 1px 2px #0000000c}
+html[data-theme] body[data-generation=next] :where(button,[role=button]){cursor:pointer;touch-action:manipulation}
+html[data-theme] body[data-generation=next] :where(button:disabled,[aria-disabled=true]){cursor:not-allowed}
+html[data-theme] body[data-generation=next] :where(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--ui-link);outline-offset:3px}
+html[data-theme] body[data-generation=next] :is(button,a):is(.button,.primary,.secondary,.pm-auth-primary,.theme-toggle,.sl-follow-button,.icon,.auth-recovery-button,[class*="_primary"],[class*="_secondary"],[class*="_button"],[class*="_iconButton"],[class*="_icon_button"],[data-home-layout-open]){
+ min-height:var(--control-height);border-radius:var(--control-radius);font-weight:650;line-height:1.4;text-align:center;text-decoration:none;box-shadow:var(--control-shadow);-webkit-tap-highlight-color:transparent;
+}
+html[data-theme] body[data-generation=next] :is(button,a):is(.button:not(.subtle):not(.highlight),.primary,.pm-auth-primary,[class*="_primary"]):not(:disabled):not([aria-disabled=true]){
+ background:linear-gradient(180deg,color-mix(in srgb,var(--ui-action) 94%,white),var(--ui-action));border-color:var(--ui-action);color:#fff;
+}
+html[data-theme] body[data-generation=next] :is(button,a):is(.secondary,.button.subtle,[class*="_secondary"]){background:var(--ui-panel);border-color:var(--ui-border);color:var(--ui-text)}
+html[data-theme] body[data-generation=next] :where(button:disabled){opacity:.5;box-shadow:none}
+html[data-theme] body[data-generation=next] :where([role=tablist]>button){min-height:44px}
+html[data-theme] body[data-generation=next] :where(button>svg,a.button>svg){flex-shrink:0}
+@media(hover:hover){
+ html[data-theme] body[data-generation=next] :is(button,a):is(.button,.primary,.secondary,.pm-auth-primary,.theme-toggle,.sl-follow-button,.icon,[class*="_primary"],[class*="_secondary"],[class*="_button"],[class*="_iconButton"],[data-home-layout-open]):not(:disabled):not([aria-disabled=true]):hover{filter:brightness(1.06);box-shadow:0 2px 5px #00000014}
+}
+html[data-theme] body[data-generation=next] :is(button,a):is(.button,.primary,.secondary,.pm-auth-primary,.theme-toggle,.sl-follow-button,.icon,[class*="_primary"],[class*="_secondary"],[class*="_button"],[class*="_iconButton"],[data-home-layout-open]):not(:disabled):not([aria-disabled=true]):active{filter:brightness(.96);box-shadow:inset 0 1px 3px #0000001c}
+html[data-theme] body[data-generation=next] [role=tablist]>button:focus-visible{outline-offset:-3px}
+@media(prefers-reduced-motion:no-preference){
+ html[data-theme] body[data-generation=next] :where(button,a.button,[role=button]){transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,box-shadow 150ms ease,filter 150ms ease}
+}
+
+html[data-theme] body[data-generation=next] a[class*="_google"]{min-height:44px;border-radius:var(--control-radius);box-shadow:var(--control-shadow)}
+
+html[data-theme] body[data-generation=next] .calendar-controls>.segmented{gap:3px;padding:3px;border:1px solid var(--ui-border);border-radius:9px;background:var(--ui-panel)}
+html[data-theme] body[data-generation=next] .calendar-controls>.segmented>button{min-height:44px;padding:9px 12px;border-radius:6px;color:var(--ui-muted);font-weight:600}
+html[data-theme] body[data-generation=next] .calendar-controls>.segmented>button.selected{background:var(--ui-soft);color:var(--ui-text);box-shadow:inset 0 -2px var(--ui-action)}
+html[data-theme] body[data-generation=next] .calendar-controls button.icon{min-width:44px;min-height:44px;border-radius:8px}
+html[data-theme] body[data-generation=next] .calendar-team-stars>button{min-height:44px;padding:8px 12px;border:1px solid var(--ui-border);border-radius:8px;background:var(--ui-panel);color:var(--ui-muted);font-weight:600}
+html[data-theme] body[data-generation=next] .calendar-team-stars>button[aria-pressed=true]{background:var(--ui-soft);border-color:var(--ui-link);color:var(--ui-link)}
