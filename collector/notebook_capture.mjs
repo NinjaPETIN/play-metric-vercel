@@ -7,3 +7,5 @@ console.log(JSON.stringify(result));
 if(result.blocked)throw Error('Registro omitido: actualización de datos sin verificar.');
 
 if(result.capacity>0)throw Error('Registro prospectivo al límite de capacidad; se requiere revisión.');
+
+if(result.previews?.failed>0)throw Error('Falló el registro de una o más previas de partidos.');

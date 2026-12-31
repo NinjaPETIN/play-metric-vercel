@@ -12,6 +12,7 @@ import Portrait from '../catalog-table-portrait';
 import {fmt,useResearchCatalog,useResearchIdentity,useResearchCompact,type ResearchFeed} from './data';
 import {useRecentResearch} from './use-recent-research';
 import HomeSchedule from './home-schedule';
+const HomeForecast=dynamic(()=>import('../match-forecast'));
 import {HomeFilters,HomePinManager,HomeScopeFilters} from './home-personalization';
 import HomePlayerCard from './home-player-card';
 import HomeSignals from './home-signals';
@@ -60,10 +61,12 @@ export default function WorkspaceHome(){
  const comparisonPath='/comparador?'+new URLSearchParams({players:compare.join(','),stat:cardMarket,last:String(last),...(feed?.season?{season:String(feed.season)}:{})});
  const games=homeGames(merged,live.now,[...watch.watch.teams,...allPlayers.filter(p=>watch.watch.players.includes('nba:'+p.id)).map(p=>p.currentTeam??p.team)]),day=games[0]?homeGameDay(games[0]):null,dayGames=day?merged.filter(g=>homeGameDay(g)===day):[],liveCount=dayGames.filter(g=>g.status===2&&g.live&&!g.live.stale).length;
  const dayLabel=day?new Date(day+'T12:00:00Z').toLocaleDateString('es-AR',{day:'numeric',month:'long',timeZone:'UTC'}):null;
+ const upcomingForecast=games.find(g=>g.status===1&&g.startsAt&&Date.parse(g.startsAt)>live.now)??merged.filter(g=>g.status===1&&g.startsAt&&Date.parse(g.startsAt)>live.now).sort((a,b)=>a.startsAt!.localeCompare(b.startsAt!))[0];
  return <div className={ui.page} data-workspace-page="home" data-comparing={compare.length>0||undefined} onClickCapture={returning.remember}>
   <header className={ui.heading}><div><h1>Hoy en la NBA</h1><p>Tus jugadores y lo que vale la pena revisar.</p></div><div className={ui.headingActions}><HomeLayoutControls key={identity.scope} controller={layout} compareActive={compare.length>0} onSetup={()=>setSetupOpen(true)}/><div className={ui.freshness} role="status">{feed&&<HomeDataDetails feed={feed} last={last} busy={catalog.busy} error={catalog.error} pending={pending} onRefresh={catalog.reload} onAccept={()=>{if(catalog.data)setAccepted({last,data:catalog.data});}}/>}{pending&&<button className={ui.updateButton} type="button" onClick={()=>{if(catalog.data)setAccepted({last,data:catalog.data});}}><RefreshCw size={14}/>Nuevos datos · Actualizar</button>}</div></div></header>
   <HomeSchedule connection={{fetchedAt:live.feed?.fetchedAt,status:live.feed?.status,failed:live.failed,now:live.now}} games={games} dayLabel={dayLabel} liveCount={liveCount} loading={calendar.busy} error={calendar.error} onRetry={calendar.reload}/>
   {identity.name&&setup===null&&!watch.loading&&<section className={ui.setupInvite} aria-label="Bienvenida personalizada"><div><strong>Prepará tu inicio</strong><span>Tus jugadores y equipos, a mano.</span></div><button type="button" className={ui.button} onClick={()=>setSetupOpen(true)}>Elegir favoritos</button><button type="button" className={ui.textButton} onClick={()=>setSetup('dismissed')}>Ahora no</button></section>}
+  {upcomingForecast&&<HomeForecast key={upcomingForecast.id} compact match={upcomingForecast}/>}
   {identity.name&&setupOpen&&<HomeSetup key={identity.scope} players={allPlayers} pins={pins} onClose={()=>setSetupOpen(false)} onSave={ids=>{setPins(ids.join(','));setSetup('done');setSetupOpen(false);setSource('following');}}/>}
   <HomeVisitNews players={allPlayers} rows={saved.rows} tracked={[...pins,...watch.watch.players.filter(id=>id.startsWith("nba:")).map(id=>id.slice(4)),...players.filter(p=>watch.watch.teams.includes(p.currentTeam??p.team)).map(p=>p.id),...saved.rows.flatMap(row=>row.selection.players),...picks.map(row=>row.player.id)]} season={feed?.season} now={live.now} loaded={!!feed&&!saved.busy&&!saved.error}/>
   <HomeScopeFilters source={source} onSource={setSource} count={players.length} busy={filtering||!feed} last={last} onLast={n=>setStoredLast(String(n))}/>

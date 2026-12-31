@@ -18,7 +18,7 @@ export default function MatchPreview({match,onHistorical,onPlayers,pending=false
  const [data,setData]=useState<MatchPreviewData|null>(null),[failed,setFailed]=useState(false);
  useEffect(()=>{let active=true;loadCachedData<MatchPreviewData>('/api/nba/preview/'+match.id+(venue==='split'?'?venue=split':'')).then(d=>{if(active)setData(d);}).catch(()=>{if(active)setFailed(true);});return()=>{active=false;};},[match.id,venue]);
  const teams=[match.away,match.home],time=match.startsAt?new Date(match.startsAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' ARG':'Horario a confirmar';
- return <section className="prematch-preview" aria-label="Previa del encuentro">
+ return <section className="prematch-preview" aria-label="Previa del encuentro"><details className="forecast-legacy-context"><summary>Forma, plantillas e historial</summary>
  <div className="prematch-notice"><Clock3 size={22}/><b>{pending?'Todo listo para el salto inicial':'El encuentro, en contexto'}</b><span>{pending?'El marcador y las jugadas aparecerán aquí cuando comience el partido.':'Resultados históricos anteriores a este encuentro.'}</span></div>
  {failed&&<p className="prematch-data-note" role="status">El historial no está disponible por el momento. El seguimiento del partido se actualiza automáticamente.</p>}
  <div className="prematch-board"><div className="prematch-main">
@@ -45,5 +45,5 @@ export default function MatchPreview({match,onHistorical,onPlayers,pending=false
   leaders={data?Object.fromEntries(data.teams.map(team=>[team.team,team.leader??undefined])):undefined}/>
  <section className="card prematch-court"><svg viewBox="0 0 94 50" aria-hidden="true"><g fill="none" stroke="currentColor" strokeWidth=".4"><rect x="2" y="2" width="90" height="46"/><path d="M47 2v46M2 17h18v16H2M92 17H74v16h18"/><circle cx="47" cy="25" r="6"/><path d="M2 5h10a24 24 0 0 1 0 40H2M92 5H82a24 24 0 0 0 0 40h10"/></g></svg><div><i/><b>{pending?<MatchCountdown startsAt={match.startsAt}/>: 'El juego, en contexto'}</b><small>{pending?'Seguí el partido desde este panel':'Explorá el historial del encuentro'}</small></div></section>
  </aside></div>{(onHistorical||onPlayers)&&<div className="match-preview-actions">{onHistorical&&<button className="button subtle" onClick={onHistorical}>Resumen histórico</button>}{onPlayers&&<button className="button subtle" onClick={onPlayers}>Explorador</button>}</div>}
- </section>;
+ </details></section>;
 }
