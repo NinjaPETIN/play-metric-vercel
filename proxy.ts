@@ -1,9 +1,10 @@
 import {createServerClient} from '@supabase/ssr';
 import {NextResponse,type NextRequest} from 'next/server';
-import {contentSecurityPolicy} from './lib/content-security';
+import {contentSecurityPolicy,ticketOcrAsset,ticketOcrPolicy} from './lib/content-security';
 import {publicLiveRead} from './lib/live-refresh';
 const enforce=true;
 export async function proxy(request:NextRequest){
+ if(ticketOcrAsset(request.nextUrl.pathname,request.method)){const response=NextResponse.next();response.headers.set('Content-Security-Policy',ticketOcrPolicy());response.headers.set('Cache-Control','public, max-age=0, must-revalidate');return response;}
  const nonce=Buffer.from(crypto.randomUUID()).toString('base64'),policy=contentSecurityPolicy(nonce,process.env.NODE_ENV!=='production'),forward=new Headers(request.headers);
  forward.set('x-nonce',nonce);forward.set('content-security-policy',policy);forward.set('x-statlane-path',request.nextUrl.pathname);
  const next=()=>NextResponse.next({request:{headers:forward}});let response=next();
