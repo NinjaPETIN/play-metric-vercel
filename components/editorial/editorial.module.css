@@ -125,3 +125,5 @@
 .fullCourt{min-width:0;padding:20px 0}.fullCourt :global(.profile-shot-map)>svg{max-height:480px;margin:20px auto}.fullCourt :global(.shot-court-selects){grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px}@media(max-width:760px){.fullCourt :global(.profile-shot-map)>svg{max-height:360px}.fullCourt :global(.shot-court-selects){grid-template-columns:minmax(0,1fr)}}
 
 .deskTop>div{min-width:0;max-width:100%;flex-wrap:wrap}.sheet{box-sizing:border-box;max-width:min(520px,100dvw)}.noteForm{min-width:0}.noteForm>*{box-sizing:border-box;min-width:0;max-width:100%}@media(max-width:760px){.sheet.sheet{width:100dvw;max-width:100dvw}.deskTop>div{gap:8px}.deskTop .member{width:28px;min-width:28px;height:28px}}
+
+.exportToolbar :global(.button){background:var(--e-bg)!important;color:var(--e-text)!important;border:1px solid var(--e-line)!important;box-shadow:none!important}

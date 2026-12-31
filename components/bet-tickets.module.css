@@ -23,3 +23,5 @@
 .personRow{display:flex;align-items:center;gap:5px;min-width:0}.personRow>.person{flex:1}.personRow>button{flex:0 0 36px;min-width:36px;width:36px;border:0;background:none;padding:5px}.personRow>button span{display:none}@media(max-width:760px){.personRow{grid-column:1;grid-row:1}.personRow>button{width:30px;min-width:30px;flex-basis:30px}.personRow .person>span:first-child{width:28px;height:32px;flex-basis:28px}}
 
 .support{display:block;font-size:11px;font-weight:400;color:var(--ui-muted);line-height:1.6;margin-top:5px;white-space:normal}
+
+.status{min-height:64px;display:grid;grid-template-columns:minmax(0,1fr) 134px;gap:2px 10px;align-items:center;box-sizing:border-box}.status>span:first-child{grid-column:1;grid-row:1}.status>span:nth-child(2){grid-column:1;grid-row:2}.status>[data-ticket-update]{grid-column:2;grid-row:1/3;display:flex;gap:7px;width:134px;min-height:44px;padding:8px;font-size:11px;justify-content:center}.progress{min-height:88px}.support{min-height:18px}

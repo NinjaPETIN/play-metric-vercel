@@ -1,0 +1,3 @@
+'use client';
+import {useEffect,useRef,type ReactNode} from 'react';
+export default function UpdatedNumber({value,children}:{value:number|null|undefined;children:ReactNode}){const node=useRef<HTMLSpanElement>(null),previous=useRef(value);useEffect(()=>{const old=previous.current;previous.current=value;if(old==null||value==null||old===value||document.hidden||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const animation=node.current?.animate?.([{backgroundColor:'var(--ui-soft)'},{backgroundColor:'transparent'}],{duration:800,easing:'ease-out'});return()=>animation?.cancel();},[value]);return <span ref={node} className="updated-number">{children}</span>;}

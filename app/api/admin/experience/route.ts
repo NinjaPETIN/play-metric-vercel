@@ -1,0 +1,4 @@
+import {requireCodeAdmin} from '../../../../lib/pro-codes';
+import {databaseClient} from '../../../../lib/database-env';
+import {ExperiencePerformanceStore} from '../../../../lib/experience-performance-store';
+export async function GET(){const headers={'Cache-Control':'private, no-store','Vary':'Cookie'};try{await requireCodeAdmin();const db=databaseClient(),[performance,status]=await Promise.all([new ExperiencePerformanceStore(db).overview(),db.execute({sql:'select payload from provider_cache where key=?',args:['sl:notification-health:v1']})]);return Response.json({performance,notifications:status.rows[0]?JSON.parse(String(status.rows[0].payload)):null},{headers});}catch(e){return Response.json({error:'No pudimos consultar la calidad de experiencia.'},{status:(e as {status?:number}).status??503,headers});}}

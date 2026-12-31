@@ -3,3 +3,7 @@
 @media(max-width:760px){.quickDialog,.activityDialog,.shareDialog{inset:auto 0 0;width:100%;height:auto;max-height:calc(var(--dialog-viewport-height,100dvh) - 12px);border:1px solid var(--ui-border);border-bottom:0;border-radius:15px 15px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}.quickPerson h2{font-size:21px}.quickPerson>:first-child{width:66px;flex-basis:66px;height:80px}.quickMetrics dd,.ticketSummary dd,.comparisonSummary dd{font-size:21px}.quickMetrics>div,.ticketSummary>div,.comparisonSummary>div{padding:10px}.activityLauncher{width:38px}.outcomeGrid b{font-size:16px}}
 .quickChart{overflow-x:auto;overflow-y:hidden}.quickChart>div{min-width:18px}
 .quickPerson h2{display:flex;align-items:center;gap:6px}.quickPerson h2>span:first-child{min-width:0;overflow-wrap:anywhere}.quickPerson :global(.player-injury-badge){flex:none}.quickPerson :global(.player-injury-badge)>button{display:inline-flex;min-width:26px;min-height:30px;width:26px;height:30px;padding:0;border:0;background:transparent;color:var(--ui-negative)}.quickDialog .action:link,.quickDialog .action:visited,.shareDialog .action:link,.shareDialog .action:visited{color:var(--ui-action-text)}.quickMetrics dt{font-size:11px}.quickChart b{font-size:11px}.quickChart small{font-size:9px}
+
+.activityDialog>header{position:sticky;top:-24px;z-index:3;background:var(--ui-panel);padding-top:18px;padding-bottom:12px;border-bottom:1px solid var(--ui-border)}
+
+.activityDialog>header{top:0}

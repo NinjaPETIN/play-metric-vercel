@@ -1,0 +1,13 @@
+import {z} from 'zod';
+import {getChatGPTUser} from '../../../chatgpt-auth';
+import {accountJson} from '../../../../lib/account-security';
+import {PlanError} from '../../../../lib/account-plan';
+import {accountRequestBudget} from '../../../../lib/account-request-budget';
+import {databaseClient} from '../../../../lib/database-env';
+import {notificationPreferences,pushSubscription} from '../../../../lib/background-notifications';
+import {BackgroundNotificationStore} from '../../../../lib/background-notification-store';
+const reply=(data:unknown,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'private, no-store','Vary':'Cookie'}});
+const fail=(e:unknown)=>reply({error:e instanceof PlanError?e.message:'No pudimos actualizar tus avisos.'},e instanceof PlanError?e.status:503);
+async function actor(){const u=await getChatGPTUser();if(!u)throw new PlanError(401,'Ingresá para configurar los avisos.');await accountRequestBudget(u.userId,'references');return u;}
+export async function GET(){try{const u=await actor(),store=new BackgroundNotificationStore(databaseClient()),[prefs,events]=await Promise.all([store.preferences(u.userId),store.list(u.userId)]);return reply({scope:u.userId,...prefs,events,pushAvailable:!!process.env.WEB_PUSH_PUBLIC_KEY&&!!process.env.WEB_PUSH_PRIVATE_KEY,publicKey:process.env.WEB_PUSH_PUBLIC_KEY??null});}catch(e){return fail(e);}}
+export async function POST(request:Request){try{const u=await actor(),a=z.discriminatedUnion('action',[z.object({action:z.literal('preferences'),preferences:notificationPreferences,revision:z.number().int().nonnegative()}).strict(),z.object({action:z.literal('subscribe'),subscription:pushSubscription}).strict(),z.object({action:z.literal('unsubscribe'),endpoint:z.string().max(2000)}).strict()]).safeParse(await accountJson(request,5000));if(!a.success)throw new PlanError(400,'Revisá las preferencias y este dispositivo.');const store=new BackgroundNotificationStore(databaseClient());if(a.data.action==='preferences')return reply(await store.save(u.userId,a.data.preferences,a.data.revision));if(a.data.action==='unsubscribe'){await store.unsubscribe(u.userId,a.data.endpoint);return reply({ok:true});}const prefs=await store.preferences(u.userId);if(!prefs.preferences.enabled||!prefs.preferences.push)throw new PlanError(409,'Activá y guardá los avisos fuera de la web antes de vincular el dispositivo.');if(!process.env.WEB_PUSH_PUBLIC_KEY||!process.env.WEB_PUSH_PRIVATE_KEY)throw new PlanError(503,'Los avisos push todavía no están configurados.');return reply({binding:await store.subscribe(u.userId,a.data.subscription)});}catch(e){return fail(e);}}

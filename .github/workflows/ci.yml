@@ -12,7 +12,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEXT_TELEMETRY_DISABLED: '1'
     steps:
@@ -59,3 +59,9 @@ jobs:
 
       - name: Probar acceso y recuperación de contraseña
         run: npm run check:auth
+
+      - name: Probar jerarquía, estabilidad en vivo, continuidad y avisos optativos
+        run: node --import tsx scripts/verify-flow-quality.mjs
+
+      - name: Verificar recepción push y bloqueo al cambiar de cuenta
+        run: node --import tsx scripts/verify-notification-worker.mjs
