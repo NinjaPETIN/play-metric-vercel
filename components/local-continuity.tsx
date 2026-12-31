@@ -21,6 +21,6 @@ export function useChartSelection(key:string){
  const get=useCallback(()=>{try{return sessionStorage.getItem(storageKey);}catch{return null;}},[storageKey]);
  const listen=useCallback((notify:()=>void)=>subscribe(storageKey,notify),[storageKey]);
  const raw=useSyncExternalStore(listen,get,()=>null),selected=fallback?.key===storageKey?fallback.value:readDraft(raw,100)?.text??null;
- function select(value:string|null){try{if(value===null)sessionStorage.removeItem(storageKey);else sessionStorage.setItem(storageKey,JSON.stringify({text:value,at:Date.now()}));setFallback(null);window.dispatchEvent(new CustomEvent('statlane:draft',{detail:storageKey}));}catch{setFallback({key:storageKey,value});}}
+ const select=useCallback((value:string|null)=>{try{if(value===null)sessionStorage.removeItem(storageKey);else sessionStorage.setItem(storageKey,JSON.stringify({text:value,at:Date.now()}));setFallback(null);window.dispatchEvent(new CustomEvent('statlane:draft',{detail:storageKey}));}catch{setFallback({key:storageKey,value});}},[storageKey]);
  return [selected,select] as const;
 }

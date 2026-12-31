@@ -1,3 +1,4 @@
+import {forecastChanges} from './forecast-experience';
 import {databaseClient} from './database-env';
 import {cachedNbaRead} from './read-cache';
 import {loadCalendar,loadDashboard} from './provider';
@@ -20,7 +21,8 @@ export async function matchForecastFeed(id:string,includeHistory=true):Promise<F
  const eligible=current.basis==='estimate'&&quality==='ready'&&current.teams.every(t=>t.projection!==null)&&Date.parse(match.startsAt??'')>now&&Date.parse(match.startsAt??'')<=now+86400000;
  const recorded=saved??await store.capture(current,eligible,now).catch(()=>null),forecast=recorded??current;
  const history=recordedForecastHistory(includeHistory?await store.recent().catch(()=>[]):[],calendar);
- return {forecast,outcome:forecastOutcome(forecast,match,data.players),history,quality,recording:recorded?'recorded':eligible?'unavailable':'not-eligible'};
+ const previous=includeHistory?await store.previous(calendar.season,match).catch(()=>null):null,changes=forecastChanges(forecast,match,quality==='ready'?data.players:[],injuries?.players??null,injuries?.fetchedAt??null,now,previous,calendar.games);
+ return {forecast,changes,outcome:forecastOutcome(forecast,match,data.players),history,quality,recording:recorded?'recorded':eligible?'unavailable':'not-eligible'};
 }
 export async function captureMatchForecasts(){
  const calendar=await cachedNbaRead<Calendar|null>('calendar',loadCalendar),now=Date.now();

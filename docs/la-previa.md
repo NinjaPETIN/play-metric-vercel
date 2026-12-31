@@ -14,4 +14,9 @@ Al finalizar se exige el partido exacto (identificador, equipos, fecha, hora y c
 
 Cada tarjeta conserva rival, jugador, temporada, estadística y fin de muestra al abrir el análisis. La libreta recibe el contexto del encuentro; los tiros intentados abren ese contexto sin inventar una selección en un mercado que La libreta no ofrece. El usuario puede abrir el análisis completo desde allí.
 
-Las cifras se actualizan al recuperar visibilidad y cada minuto. Un fallo conserva la última lectura y ofrece reintento. Los controles son manuales, funcionan con teclado y no modifican la nieve animada.
+Se comprueban novedades al recuperar visibilidad y cada minuto. Las novedades semánticas se ofrecen para revisar y aplicar sin reemplazar la lectura visible. Un fallo conserva la última lectura y ofrece reintento. Los controles son manuales, funcionan con teclado y no modifican la nieve animada.
+
+
+La comparación final presenta Previsto, Real y Diferencia (Real menos Previsto). Un valor faltante permanece pendiente y un jugador sin participación no se trata como cero. Los cambios de horario, disponibilidad y minutos se muestran como avisos sobre la lectura inmutable; las bajas requieren un reporte fresco y los minutos requieren historial verificado. El duelo mantiene una escala común y permite abrir la muestra del jugador. La estadística, el duelo y la selección del gráfico se conservan por cuenta durante la sesión.
+
+En celular, el marcador inferior empieza compacto incluso con partidos en vivo, respeta la expansión manual y se oculta junto con la navegación al abrir el teclado. El retorno desde perfiles conserva filtros, selección y posición de lectura en las vistas compatibles. La nieve permanece activa.
