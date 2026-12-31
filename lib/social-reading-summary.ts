@@ -1,0 +1,7 @@
+import {notebookMarkets,type NotebookMarket,type NotebookPick} from './notebook';
+export function publicReadingPick(pick:NotebookPick):NotebookPick{
+ return {id:pick.id,version:pick.version,player:{id:pick.player.id,name:pick.player.name,team:pick.player.team},game:{id:pick.game.id,home:pick.game.home,away:pick.game.away,date:pick.game.date,startsAt:pick.game.startsAt},market:pick.market,side:pick.side,line:pick.line,projection:pick.projection,range:pick.range,average:pick.average,hits:pick.hits,n:pick.n,minutes:pick.minutes,recent:pick.recent.map(r=>({value:r.value,date:r.date,opponent:r.opponent,...(r.fieldGoalsAttempted===undefined?{}:{fieldGoalsAttempted:r.fieldGoalsAttempted}),...(r.threeAttempts===undefined?{}:{threeAttempts:r.threeAttempts})})),notes:[],caution:'',defense:null,generatedAt:pick.generatedAt,sourceAt:pick.sourceAt,season:pick.season,...(pick.reference?{reference:pick.reference}:{}),...(pick.referenceLine===undefined?{}:{referenceLine:pick.referenceLine})};
+}
+export function socialReadingMetrics(rows:{market:NotebookMarket;pre:boolean;verified:boolean;difference:number|null}[]){
+ return notebookMarkets.map(market=>{const selected=rows.filter(r=>r.market===market&&r.pre&&r.verified&&r.difference!==null&&Number.isFinite(r.difference));return {market,n:selected.length,mae:selected.length?selected.reduce((s,r)=>s+Math.abs(r.difference!),0)/selected.length:null};});
+}

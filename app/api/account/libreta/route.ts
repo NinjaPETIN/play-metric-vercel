@@ -1,3 +1,5 @@
+import {attachReadingReviews} from '../../../../lib/reading-reviews';
+export const maxDuration=60;
 import {notebookAction} from '../../../../lib/notebook-action';
 import {getChatGPTUser} from '../../../chatgpt-auth';
 import {accountJson} from '../../../../lib/account-security';
@@ -16,13 +18,13 @@ async function actor(){const user=await getChatGPTUser();if(!user)throw new Plan
 export async function GET(){try{
  const user=await actor(),rows=await new NotebookStore(databaseClient()).list(user.userId);
  if(!rows.length)return reply({rows:[]});
- const {data,calendar,injuries,quality}=await notebookInputs();
+ const inputs=await notebookInputs(),{data,calendar,injuries,quality}=inputs;
  const defense=rankTeamDefense(data.teamGames,data.players);
  const seasons=await Promise.all([...new Set(rows.map(row=>row.pick.season))].map(async season=>{
   try{return {season,data:season===data.season?data:await cachedNbaRead('libreta:history:'+season,()=>loadDashboard(season,'regular',true))};}
   catch{return {season,data:null};}
  }));
- return reply({rows:rows.map(row=>{const source=seasons.find(s=>s.season===row.pick.season)?.data,fixture=calendar.games.find(g=>g.id===row.pick.game.id),latest=currentNotebookEstimate(row.pick,data.players.find(p=>p.id===row.pick.player.id),fixture,defense);return {...row,verification:quality.status==='ready'&&injuries?'ready':'unverified',result:settleNotebook(row.pick,source?.players??[],calendar.games,source?.teamGames??[]),changes:notebookUpdates(row.pick,latest??undefined,fixture,injuries?.players??null),current:latest};})});
+ const enriched=rows.map(row=>{const source=seasons.find(s=>s.season===row.pick.season)?.data,fixture=calendar.games.find(g=>g.id===row.pick.game.id),latest=currentNotebookEstimate(row.pick,data.players.find(p=>p.id===row.pick.player.id),fixture,defense);return {...row,verification:quality.status==='ready'&&injuries?'ready':'unverified',result:settleNotebook(row.pick,source?.players??[],calendar.games,source?.teamGames??[]),changes:notebookUpdates(row.pick,latest??undefined,fixture,injuries?.players??null),current:latest};});return reply({rows:await attachReadingReviews(user.userId,enriched as import('../../../../lib/notebook').NotebookSaved[],inputs,seasons)});
 }catch(e){return fail(e);}}
 export async function POST(request:Request){try{
  const user=await actor(),input=notebookAction.safeParse(await accountJson(request));

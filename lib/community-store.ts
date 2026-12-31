@@ -1,3 +1,7 @@
+import {NotebookStore} from './notebook-store';
+import {publicReadingPick} from './social-reading-summary';
+import {originalReadingTime,readingKey} from './reading-journal';
+import {notebookAnalysis} from './notebook';
 import {canonicalPlayContext} from './play-context';
 import {createHash} from 'node:crypto';
 import {z} from 'zod';
@@ -12,6 +16,8 @@ export class CommunityError extends Error{constructor(public status:number,messa
 let initialized:Promise<unknown>|undefined;
 export async function communitySchema(){
  initialized??=databaseClient().executeMultiple(`
+ CREATE TABLE IF NOT EXISTS social_readings(entry_id INTEGER PRIMARY KEY,author TEXT NOT NULL,selection_key TEXT NOT NULL,payload TEXT NOT NULL,UNIQUE(author,selection_key));
+ CREATE INDEX IF NOT EXISTS social_readings_author ON social_readings(author);
  CREATE TABLE IF NOT EXISTS social_profiles(user_id TEXT PRIMARY KEY,handle TEXT NOT NULL COLLATE NOCASE UNIQUE,name TEXT NOT NULL,bio TEXT NOT NULL DEFAULT '',joined INTEGER NOT NULL,last_seen INTEGER NOT NULL DEFAULT 0,muted INTEGER NOT NULL DEFAULT 0);
  CREATE TABLE IF NOT EXISTS social_entries(id INTEGER PRIMARY KEY AUTOINCREMENT,author TEXT NOT NULL,kind TEXT NOT NULL CHECK(kind IN ('post','comment','chat')),body TEXT NOT NULL,link TEXT,parent INTEGER,channel TEXT,created INTEGER NOT NULL,deleted INTEGER NOT NULL DEFAULT 0);
  CREATE INDEX IF NOT EXISTS social_entries_feed ON social_entries(kind,deleted,id);
@@ -39,7 +45,7 @@ const id=z.number().int().positive().max(Number.MAX_SAFE_INTEGER),target=z.strin
 const handle=z.string().regex(/^[a-z][a-z0-9_]{2,23}$/).refine(v=>!['admin','statlane','soporte','moderador','support','staff'].includes(v),'Nombre de usuario reservado.');
 export const socialActionSchema=z.discriminatedUnion('action',[
  z.object({action:z.literal('profile'),name:text(60,2),bio:text(180,0),handle,favoriteTeam:z.string().refine(v=>Object.hasOwn(teamNames,v)).nullable().optional(),specialties:z.array(z.enum(Object.keys(profileSpecialties) as [ProfileSpecialty,...ProfileSpecialty[]])).max(4).refine(v=>new Set(v).size===v.length).optional(),avatar:z.string().max(300000).nullable().optional(),banner:z.string().max(700000).nullable().optional()}).strict(),
- z.object({action:z.literal('post'),body:text(600),link:z.string().max(12000).optional()}).strict(),
+ z.object({action:z.literal('post'),body:text(600),link:z.string().max(12000).optional(),notebookKey:readingKey.optional()}).strict(),
  z.object({action:z.literal('comment'),entryId:id,body:text(300)}).strict(),
  z.object({action:z.literal('chat'),channel:z.enum(['general','nba','ayuda']),body:text(400)}).strict(),
  z.object({action:z.literal('channel-preference'),channel:z.enum(['general','nba','ayuda']),muted:z.boolean()}).strict(),
@@ -65,7 +71,9 @@ async function profile(viewer:string,userId:string):Promise<SocialProfile>{
 type EntryRow={id:number;parent:number|null;kind:SocialEntry['kind'];body:string;link:string|null;created:number;author:string;handle:string;name:string;granted_roles:string;avatar:string|null;likes:number;comments:number;liked:number;saved:number};
 async function entries(viewer:string,where:string,args:InValue[],before=0){
  const found=await rows<EntryRow>(`SELECT e.id,e.parent,e.kind,e.body,e.link,e.created,e.author,p.handle,p.name,(SELECT group_concat(role) FROM social_roles WHERE user_id=p.user_id) granted_roles,(SELECT revision FROM social_media WHERE owner=p.user_id AND slot='avatar') avatar,(SELECT count(*) FROM social_reactions WHERE entry_id=e.id AND kind='like') likes,(SELECT count(*) FROM social_entries WHERE parent=e.id AND kind='comment' AND deleted=0) comments,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='like') liked,EXISTS(SELECT 1 FROM social_reactions WHERE actor=? AND entry_id=e.id AND kind='save') saved FROM social_entries e JOIN social_profiles p ON p.user_id=e.author WHERE e.deleted=0 AND ${blockSql('e.author')} AND (${where}) ${before?'AND e.id<?':''} ORDER BY e.id DESC LIMIT 31`,[viewer,viewer,viewer,viewer,...args,...(before?[before]:[])]);
- const next=found.length>30?found[29].id:null;return {entries:found.slice(0,30).map(r=>({id:r.id,parentId:r.parent,kind:r.kind,body:r.body,link:r.link,created:r.created,author:{id:r.author,handle:r.handle,name:r.name,badges:publicBadges(r.author,r.granted_roles),avatar:mediaPath(r.avatar)},likes:r.likes,comments:r.comments,liked:!!r.liked,saved:!!r.saved})),next};
+ const readingRows=found.length?await rows<{entry_id:number;payload:string}>('SELECT entry_id,payload FROM social_readings WHERE entry_id IN ('+found.map(()=>'?').join(',')+')',found.map(r=>r.id)):[];
+ const attached=new Map(readingRows.flatMap(r=>{try{return [[r.entry_id,JSON.parse(r.payload) as import('./community-types').SocialReading] as const];}catch{return [];}}));
+ const next=found.length>30?found[29].id:null;return {entries:found.slice(0,30).map(r=>({...(attached.has(r.id)?{reading:attached.get(r.id)}:{}),id:r.id,parentId:r.parent,kind:r.kind,body:r.body,link:r.link,created:r.created,author:{id:r.author,handle:r.handle,name:r.name,badges:publicBadges(r.author,r.granted_roles),avatar:mediaPath(r.avatar)},likes:r.likes,comments:r.comments,liked:!!r.liked,saved:!!r.saved})),next};
 }
 async function visibleEntry(viewer:string,entryId:number){const r=await rows<{id:number;author:string;kind:string}>(`SELECT e.id,e.author,e.kind FROM social_entries e WHERE e.id=? AND e.deleted=0 AND ${blockSql('e.author')}`,[entryId,viewer,viewer]);if(!r[0])throw new CommunityError(404,'La publicación ya no está disponible.');return r[0];}
 async function allowedTarget(viewer:string,targetId:string){if(viewer===targetId)throw new CommunityError(400,'Elegí otro usuario.');const p=await rows(`SELECT user_id FROM social_profiles WHERE user_id=? AND ${blockSql('user_id')}`,[targetId,viewer,viewer]);if(!p.length)throw new CommunityError(404,'Perfil no disponible.');}
@@ -151,6 +159,17 @@ export async function writeCommunity(viewer:string,input:unknown){
    changes.push(database.prepare('INSERT INTO social_media(owner,slot,revision,payload) VALUES (?,?,?,?) ON CONFLICT(owner,slot) DO UPDATE SET revision=excluded.revision,payload=excluded.payload').bind(viewer,slot,image.revision,image.bytes));
   }
   try{await database.batch(changes);}catch{throw new CommunityError(409,'No pudimos guardar ese nombre de usuario. Probá con otro.');}return;
+ }
+ if(a.action==='post'&&a.notebookKey){
+  const saved=(await new NotebookStore(databaseClient()).list(viewer)).find(r=>r.key===a.notebookKey);
+  if(!saved||!originalReadingTime(saved.pick,saved.savedAt)||Date.parse(saved.pick.sourceAt)>Date.parse(saved.savedAt))throw new CommunityError(400,'Elegí una lectura propia guardada antes del inicio.');
+  if((await rows('SELECT entry_id FROM social_readings WHERE author=? AND selection_key=?',[viewer,a.notebookKey])).length)return;
+  const reading={pick:publicReadingPick(saved.pick),savedAt:saved.savedAt,publishedAt:now};
+  try{await databaseClient().batch([
+   {sql:"INSERT INTO social_entries(author,kind,body,link,parent,channel,created) VALUES (?,'post',?,?,NULL,NULL,?)",args:[viewer,a.body,notebookAnalysis(saved.pick),now]},
+   {sql:'INSERT INTO social_readings(entry_id,author,selection_key,payload) VALUES (last_insert_rowid(),?,?,?)',args:[viewer,a.notebookKey,JSON.stringify(reading)]}
+  ],'write');}catch(e){if(!(await rows('SELECT entry_id FROM social_readings WHERE author=? AND selection_key=?',[viewer,a.notebookKey])).length)throw e;}
+  return;
  }
  if(a.action==='post'||a.action==='chat'||a.action==='comment'){
   if(a.action==='comment'){const p=await visibleEntry(viewer,a.entryId);if(p.kind!=='post')throw new CommunityError(400,'Elegí una publicación.');}

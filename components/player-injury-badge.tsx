@@ -6,14 +6,14 @@ import {loadCachedData} from '../lib/client-data-cache';
 import {returnEstimate,type PlayerInjury} from '../lib/player-injuries';
 type Feed={players:PlayerInjury[];fetchedAt:string;dataStale?:boolean};
 export default function PlayerInjuryBadge({playerId,team}:{playerId:string;team?:string|null}){
- const [feed,setFeed]=useState<Feed|null>(null),[open,setOpen]=useState(false),[position,setPosition]=useState({left:0,top:0});
+ const [feed,setFeed]=useState<Feed|null>(null),[open,setOpen]=useState(false),[portal,setPortal]=useState<HTMLElement|null>(null),[position,setPosition]=useState({left:0,top:0});
  const button=useRef<HTMLButtonElement>(null),popup=useRef<HTMLDivElement>(null),pinned=useRef(false),id=useId();
  const closeTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
  useEffect(()=>{let active=true;void loadCachedData<Feed>('/api/nba/injuries').then(d=>{if(active)setFeed(d);}).catch(()=>{});return()=>{active=false;};},[]);
  const injury=feed?.players.find(p=>p.playerId===playerId&&(!team||!p.team||p.team===team));
  function cancelClose(){if(closeTimer.current!==null){clearTimeout(closeTimer.current);closeTimer.current=null;}}
  function close(){cancelClose();pinned.current=false;setOpen(false);}
- function show(){cancelClose();setOpen(true);}
+ function show(){cancelClose();setPortal(button.current?.closest('dialog')??document.body);setOpen(true);}
  function leave(){cancelClose();if(!pinned.current)closeTimer.current=setTimeout(()=>{setOpen(false);closeTimer.current=null;},180);}
  useEffect(()=>()=>{if(closeTimer.current!==null)clearTimeout(closeTimer.current);},[]);
  useLayoutEffect(()=>{
@@ -45,5 +45,5 @@ export default function PlayerInjuryBadge({playerId,team}:{playerId:string;team?
    {injury.note&&<p className="injury-source-note">{injury.note}</p>}
    <dl><dt>Regreso estimado</dt><dd>{returnEstimate(injury.returnDate)}</dd><dt>Inicio de la lesión</dt><dd>No publicado; la fecha del reporte no indica el inicio.</dd><dt>Último reporte</dt><dd>{new Date(injury.reportedAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'})} ARG</dd></dl>
    {feed?.dataStale&&<small>Última información disponible; pendiente de actualización.</small>}<small>Fuente: ESPN · Estimación, sujeta a cambios.</small>
-  </div>,button.current?.closest('dialog')??document.body)}</span>;
+  </div>,portal??document.body)}</span>;
 }

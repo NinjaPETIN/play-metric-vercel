@@ -1,3 +1,4 @@
+import {ReadingJournalStore} from './reading-journal-store';
 import type {Client} from '@libsql/client';
 import {PlanError} from './account-plan';
 import {notebookSelectionKey,type NotebookPick} from './notebook';
@@ -22,5 +23,5 @@ export class NotebookStore{
   const result=await this.db.execute({sql:"update provider_cache set payload=json_set(payload,'$.pinned',json(?)) where key=?",args:[JSON.stringify(pinned),this.prefix(user)+id]});
   if(!result.rowsAffected)throw new PlanError(404,'Selección no encontrada.');
  }
- async remove(user:string,id:string){await this.db.execute({sql:'delete from provider_cache where key=?',args:[this.prefix(user)+id]});}
+ async remove(user:string,id:string){await this.db.execute({sql:'delete from provider_cache where key=?',args:[this.prefix(user)+id]});await new ReadingJournalStore(this.db).remove(user,id);}
 }
