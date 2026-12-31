@@ -21,3 +21,6 @@ pm-regular.json
 pm-snapshot*.json
 
 .test-results/
+
+# Rebuilt from pinned OCR dependencies before dev/build.
+public/ocr/
