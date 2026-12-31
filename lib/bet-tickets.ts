@@ -13,7 +13,8 @@ export type BetLegInput=z.infer<typeof legInput>;
 export type BetResult='won'|'lost'|'void'|'push';
 export type BetLeg=BetLegInput&{playerName:string;team:string;game:{id:string;season:number;date:string;startsAt:string|null;home:string;away:string;competition:'regular'|'preseason'|'playoffs'};manual?:BetResult|null};
 export type BetTicket={id:string;revision:number;title:string;legs:BetLeg[];savedAt:string;updatedAt:string};
-export type BetLegProgress={state:'scheduled'|'live'|'reached'|'exceeded'|'won'|'lost'|'push'|'review'|'void';value:number|null;target:number;remaining:number|null;percent:number|null;stale:boolean;at:string|null;manual:boolean;detail:string;score:string|null};
+export type BetSupport={minutes:number|null;attempts:number|null;fouls:number|null};
+export type BetLegProgress={context?:BetSupport;state:'scheduled'|'live'|'reached'|'exceeded'|'won'|'lost'|'push'|'review'|'void';value:number|null;target:number;remaining:number|null;percent:number|null;stale:boolean;at:string|null;manual:boolean;detail:string;score:string|null};
 export type BetTicketView=BetTicket&{progress:BetLegProgress[]};
 export type BetFeed={tickets:BetTicketView[];checkedAt:string};
 export type BetOptions={season:number;players:{id:string;name:string;team:string;teams:string[]}[];games:BetLeg['game'][]};
@@ -35,7 +36,8 @@ export function betBoxProgress(leg:BetLeg,feed:BoxFeed|null,now=Date.now()):BetL
  const p=matches[0],pair=(v:string|null,n:number)=>{const a=/^(\d+)-(\d+)$/.exec(v??'');return a?Number(a[n+1]):null;};
  const stats:Record<BetMarket,number|null>={points:p.points,rebounds:p.rebounds,assists:p.assists,threes:pair(p.threes,0),pa:add(p.points,p.assists),pr:add(p.points,p.rebounds),ra:add(p.rebounds,p.assists),pra:add(p.points,p.rebounds,p.assists),steals:p.steals,blocks:p.blocks,turnovers:p.turnovers,fieldGoalsAttempted:pair(p.fieldGoals,1),threeAttempts:pair(p.threes,1)};
  const age=now-Date.parse(feed!.fetchedAt??''),final=g.state==='final',stale=!final&&(feed!.status!=='ready'||!Number.isFinite(age)||age< -5000||age>90000);
- return betProgress(leg,{value:p.didNotPlay?null:stats[leg.market],dnp:final&&p.didNotPlay,state:final?'final':g.state==='live'?'live':'review',stale,at:feed!.fetchedAt,detail:g.detail,score:g.away+' '+(g.awayScore??'—')+' – '+(g.homeScore??'—')+' '+g.home});
+ const progress=betProgress(leg,{value:p.didNotPlay?null:stats[leg.market],dnp:final&&p.didNotPlay,state:final?'final':g.state==='live'?'live':'review',stale,at:feed!.fetchedAt,detail:g.detail,score:g.away+' '+(g.awayScore??'—')+' – '+(g.homeScore??'—')+' '+g.home});
+ const m=/^(\d{1,2})(?::([0-5]\d))?$/.exec(p.minutes??'');if(!p.didNotPlay)progress.context={minutes:m?Number(m[1])+Number(m[2]??0)/60:null,attempts:pair(p.fieldGoals,1),fouls:p.fouls};return progress;
 }
 export function betTicketStatus(progress:BetLegProgress[]){
  if(progress.some(p=>p.state==='lost'))return 'lost' as const;

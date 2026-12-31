@@ -26,7 +26,7 @@ export async function betFeed(user:string):Promise<BetFeed>{
   const box=betBoxProgress(leg,boxes.get(leg.gameId)??null);if(box)return box;
   const source=sources.get(leg.game.season+':'+leg.game.competition),record=source?.players.find(p=>p.id===leg.playerId)?.games.find(g=>g.gameId===leg.gameId&&g.date===leg.game.date&&(!g.team||g.team===leg.team)&&g.opponent===(leg.team===leg.game.home?leg.game.away:leg.game.home)&&g.home===(leg.team===leg.game.home));
   const confirmed=exact&&match.status===3&&source?.teamGames.some(g=>g.id===leg.gameId&&g.home===match.home&&g.away===match.away&&g.homeScore===match.homeScore&&g.awayScore===match.awayScore)&&record?.played&&record.minutes>0;
-  if(confirmed)return betProgress(leg,{state:'final',value:value(record!,leg.market),at:source!.fetchedAt,detail:'Final',score:match.away+' '+match.awayScore+' – '+match.homeScore+' '+match.home});
+  if(confirmed)return {...betProgress(leg,{state:'final',value:value(record!,leg.market),at:source!.fetchedAt,detail:'Final',score:match.away+' '+match.awayScore+' – '+match.homeScore+' '+match.home}),context:{minutes:record!.minutes,attempts:record!.fieldGoalsAttempted??null,fouls:null}};
   if(old?.[index]){const prior=old[index];return {...prior,...(leg.manual?{state:leg.manual,manual:true}:{}),stale:!['won','lost','push','void'].includes(prior.state)};}
   const scheduled=exact&&match.status===1&&Date.parse(match.startsAt??'')>Date.now();
   return betProgress(leg,{state:scheduled?'scheduled':'review',value:null,at:null,detail:!exact?'Horario o encuentro por revisar':match?.statusText??'Sin planilla disponible',stale:!scheduled});

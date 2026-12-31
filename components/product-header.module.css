@@ -11,3 +11,5 @@
 
 .chatMenu{display:none}@media(max-width:760px){.account>div>.chatMenu{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:0;border-radius:5px;background:transparent;color:var(--ui-text);font:500 12px/1.5 var(--ui-font);width:100%;text-align:left}.account>div>.chatMenu:hover{background:var(--ui-soft)}}
 @media(max-width:760px){.top{flex-wrap:nowrap}.brand{flex-shrink:1;min-width:98px}.search{min-width:30px}.actions{flex-shrink:0}}
+
+.account>div>.menuButton{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:0;border-radius:5px;background:transparent;color:var(--ui-text);font:500 12px/1.5 var(--ui-font);width:100%;text-align:left;cursor:pointer}.account>div>.menuButton:hover{background:var(--ui-soft)}
