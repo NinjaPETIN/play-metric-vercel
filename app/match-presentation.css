@@ -70,3 +70,51 @@ html[data-theme] .app.editorial .live-game-main .live-box-teams.live-box-paired.
 @container(max-width:1950px) {
  html[data-theme] .app.editorial .live-game-main .live-box-teams.live-box-paired.live-box-unified.is-expanded {grid-template-columns:minmax(0,1fr)}
 }
+/* Broadcast summary: court and event stream beside a compact data column. */
+html[data-theme] .app.editorial .match-live-center .live-game-layout.is-overview{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.25fr);gap:24px;align-items:start}
+html[data-theme] .app.editorial .match-live-center .live-game-timeline{min-width:0;grid-row:auto}
+html[data-theme] .app.editorial .match-live-center .live-recent-panel{padding:16px;border-radius:14px;box-shadow:none;background:var(--panel)}
+html[data-theme] .app.editorial .match-live-center .match-play-workspace{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+html[data-theme] .app.editorial .match-live-center .live-game-top{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;container-type:inline-size}
+html[data-theme] .app.editorial .match-live-center .live-game-top>*{order:initial;width:auto;min-width:0;margin:0}
+html[data-theme] .app.editorial .match-live-center .live-game-top>.card{padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+html[data-theme] .app.editorial .match-live-center .live-summary h3{font-size:13px;margin:0 0 12px}
+html[data-theme] .app.editorial .match-live-center .live-summary table{width:100%;min-width:280px;table-layout:fixed;font-variant-numeric:tabular-nums}
+html[data-theme] .app.editorial .match-live-center .live-summary :is(th,td){font-size:12px;padding:10px 8px;text-align:right}
+html[data-theme] .app.editorial .match-live-center .live-summary th:first-child{text-align:left;width:35%}
+html[data-theme] .app.editorial .match-live-center .live-summary thead th{font-size:10px;font-weight:500;color:var(--muted)}
+html[data-theme] .app.editorial .match-live-center .live-summary tbody th{display:table-cell;min-width:0}
+.match-period-team{display:flex;align-items:center;gap:8px;min-width:0}
+html[data-theme] .app.editorial .match-live-center .live-summary tbody th span{font-size:12px;line-height:1.4}
+html[data-theme] .app.editorial .match-live-center .live-summary abbr{display:none;text-decoration:none}
+html[data-theme] .app.editorial .match-live-center .live-summary td:last-child{font-size:17px;color:var(--text)}
+html[data-theme] .app.editorial .match-live-center .live-comparison>header,.match-on-court>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+html[data-theme] .app.editorial .match-live-center .live-comparison-title,.match-on-court h3{font-size:13px;margin:0}
+.match-comparison-legend{display:flex;gap:14px}.match-comparison-legend span{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted)}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison>div{display:grid;grid-template-columns:minmax(0,1fr) 100px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border:0}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison strong{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums;min-width:0}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison strong:last-child{text-align:left}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison>div>span{font-size:10px;color:var(--muted);text-align:center;line-height:1.5}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison meter{display:block;width:100%;height:8px;margin:0}
+.match-on-court{padding:18px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+.match-on-court>header small{font-size:10px;color:var(--muted)}.match-on-court-teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.match-on-court-teams section{min-width:0}.match-on-court h4{display:flex;align-items:center;gap:7px;font-size:11px;margin:0 0 12px;min-height:32px}.match-on-court ul{list-style:none;padding:0;margin:0}.match-on-court li{border-top:1px solid var(--border)}.match-on-court li button,.match-court-player-head{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,26px);align-items:center;gap:5px;text-align:right}.match-on-court li button{position:relative;width:100%;min-height:52px;padding:8px 0 8px 34px;background:transparent;color:var(--text);border:0;font-size:11px;cursor:pointer}.match-on-court li button>span:first-of-type{text-align:left;overflow-wrap:anywhere;line-height:1.4}.match-on-court .live-box-portrait{position:absolute;left:0;top:12px;width:28px;height:32px;min-width:28px}.match-court-player-head{font-size:9px;color:var(--muted);padding:8px 0}.match-court-player-head span:first-child{text-align:left}.match-on-court p{font-size:12px;color:var(--muted);line-height:1.6}.match-on-court button:hover{background:var(--soft)}.match-on-court button:focus-visible{outline:2px solid var(--brand-link);outline-offset:2px}
+.match-summary-detail{border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:0 16px}.match-summary-detail>summary{display:flex;align-items:center;min-height:48px;cursor:pointer;font-size:12px;font-weight:600}.match-summary-detail>summary:after{content:'+';margin-left:auto;color:var(--muted)}.match-summary-detail[open]>summary:after{content:'−'}.match-summary-detail>section{margin-bottom:16px}
+html[data-theme] .app.editorial .match-live-center .match-play-feed .recent-action-list{max-height:460px;scrollbar-gutter:stable}
+html[data-theme] .app.editorial .match-live-center .match-play-feed .recent-action-list li{min-height:72px}
+.match-live-center .recent-play-replay[aria-pressed=true]{color:var(--brand-link);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+@container(max-width:650px){html[data-theme] .app.editorial .match-live-center .live-summary .match-period-team>span:not(.team-logo){display:none}html[data-theme] .app.editorial .match-live-center .live-summary abbr{display:inline}}
+@container(max-width:500px){.match-on-court-teams{grid-template-columns:minmax(0,1fr)}}
+.match-on-court li button>.match-court-player-name{text-align:left;overflow-wrap:anywhere;line-height:1.4}
+html[data-theme] .app.editorial .match-live-center .live-rate-comparison strong{color:var(--text)}
+.match-live-center .live-rate-comparison strong:first-child meter{accent-color:var(--match-away)}
+.match-live-center .live-rate-comparison strong:last-child meter{accent-color:var(--match-home)}
+.match-live-center .live-rate-comparison strong:first-child meter::-webkit-meter-optimum-value{background:var(--match-away)}
+.match-live-center .live-rate-comparison strong:last-child meter::-webkit-meter-optimum-value{background:var(--match-home)}
+.match-auxiliary-tools{display:flex;align-items:flex-start;flex-wrap:wrap;gap:10px;margin:12px 0}
+.match-auxiliary-tools>.match-alerts,.match-auxiliary-tools>.match-utility-row{flex:1;min-width:min(100%,220px);margin:0}
+html[data-theme] .app.editorial .match-auxiliary-tools .match-alerts{padding:0;border-radius:12px}
+.match-auxiliary-tools .match-alerts>summary{padding:12px 14px;min-height:44px;box-sizing:border-box;font-size:12px}
+.match-auxiliary-tools .match-alerts[open]{padding:0 14px 14px}
+.match-auxiliary-tools:has(details[open]){display:block}
+@media(max-width:1000px){html[data-theme] .app.editorial .match-live-center .live-game-layout.is-overview{grid-template-columns:minmax(0,1fr);gap:16px}html[data-theme] .app.editorial .match-live-center .live-game-top{grid-template-columns:repeat(2,minmax(0,1fr))}html[data-theme] .app.editorial .match-live-center .live-game-top>:is(.match-on-court,.match-summary-detail,.live-box-leaders,.match-open-boxscore){grid-column:1/-1}}
+@media(max-width:640px){html[data-theme] .app.editorial .match-live-center .live-game-top{grid-template-columns:minmax(0,1fr)}html[data-theme] .app.editorial .match-live-center .live-recent-panel,html[data-theme] .app.editorial .match-live-center .live-game-top>.card,.match-on-court{padding:12px}html[data-theme] .app.editorial .match-live-center .live-summary table{min-width:280px}html[data-theme] .app.editorial .match-live-center .live-summary :is(th,td){padding:9px 5px}html[data-theme] .app.editorial .match-live-center .live-rate-comparison>div{grid-template-columns:minmax(0,1fr) 86px minmax(0,1fr);gap:8px}html[data-theme] .app.editorial .match-live-center .match-play-feed .recent-action-list{max-height:340px}.match-on-court-teams{grid-template-columns:minmax(0,1fr)}.match-open-boxscore{min-height:44px}}

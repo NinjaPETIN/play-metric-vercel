@@ -15,3 +15,13 @@ Las tarjetas compactas priorizan equipos, marcador y estado. Dos columnas aprove
 La vista rápida es lateral y fija en PC; hasta 1100 px usa un diálogo inferior nativo, con bloqueo del fondo, cierre por Escape/fondo y restitución del foco. Las flechas siguen el orden visible de los grupos. Se consultan parciales, líderes y cinco jugadas recientes con datos de la fuente; las estadísticas faltantes no se inventan. El historial y descanso son desplegables.
 
 Una barra compacta mantiene fecha, cantidad y acceso a los filtros durante el desplazamiento. Desde el detalle se puede elegir otro encuentro del mismo día de Argentina y competición. Los filtros de la Mesa acompañan al perfil completo; los gráficos de Inicio, Mesa y ficha añaden el resultado verificado cuando está disponible. Las transiciones respetan la preferencia de movimiento reducido y no alteran la nieve.
+
+## Resumen del partido
+
+La vista Resumen adopta una distribución de transmisión deportiva: cancha de madera con una sola jugada y actividad reciente a la izquierda; parciales, comparación de equipos y quintetos confirmados a la derecha. Hasta 1000 px las columnas se apilan; las tablas mantienen su desplazamiento interno. La planilla completa permanece en Estadísticas, con formatos Esenciales/Todas y ficha del jugador.
+
+Los quintetos solo aparecen con los cinco jugadores confirmados y datos vigentes; los titulares no se usan para adivinar quién está en cancha. La evolución del marcador y el historial/planteles se consultan en desplegables; el contexto histórico se carga al abrirlo. Las jugadas seleccionadas se distinguen y conservan la función de regresar al directo/final. En partidos terminados se abre el último cuarto disponible del historial.
+
+Los porcentajes se calculan sobre aciertos e intentos acumulados. Una estadística faltante se muestra como desconocida; 0/0 no se transforma en 0%. Se mantienen los tiros sin coordenadas sin inventar una posición, los tiempos muertos y los estados de tiro anotado/fallado.
+
+`node --import tsx scripts/verify-match-broadcast.mjs` utiliza un servidor de producción local, base desechable y respuestas sintéticas. Revisa 320, 390, 768 y 1440 px, temas claro/oscuro, distribución, quintetos, planilla completa, ficha individual, reproducción, actualización y fin de partido. No consulta ni modifica cuentas reales.

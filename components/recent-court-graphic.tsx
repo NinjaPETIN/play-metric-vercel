@@ -1,6 +1,6 @@
 'use client';
 
-import {useRef,useState} from 'react';
+import {useId,useRef,useState} from 'react';
 import type {BoxData} from '../lib/live-boxscore';
 import type {recentCourt} from '../lib/recent-court';
 import VisualMarkupEditor from './visual-markup';
@@ -15,6 +15,7 @@ const coordinateNumber = new Intl.NumberFormat('es-AR', {maximumFractionDigits: 
 
 export default function RecentCourtGraphic({event,teams,game,onPlayer,frame,onSelect}:{event:ReturnType<typeof recentCourt>;teams:BoxData['teams'];game:BoxData['game'];onPlayer:(id:string)=>void;frame?:{plays:CourtPlay[];throughId:string};onSelect?:(play:CourtPlay)=>void}){
  const {action,timeout,timeoutTeam,shot}=event;
+ const floorId='court-floor-'+useId().replace(/:/g,'');
  const markupSurface=useRef<HTMLDivElement>(null);
  const [replay,setReplay]=useState(0),[perspective,setPerspective]=useState(false);
  const details=courtShotDetails(shot,teams),rightBasket=details?.team?.code===game.home;
@@ -37,7 +38,8 @@ export default function RecentCourtGraphic({event,teams,game,onPlayer,frame,onSe
   <div className={styles.cameraControls} role="group" aria-label="Vista de la cancha"><button type="button" aria-pressed={perspective} onClick={()=>setPerspective(true)}>Perspectiva</button><button type="button" aria-pressed={!perspective} onClick={()=>setPerspective(false)}>Desde arriba</button></div>
   <div className={styles.stage+(perspective?' '+styles.perspective:'')}>
   <div ref={markupSurface} className={styles.markupSurface}><svg key={shot?`${shot.play.id}:${shot.made}:${startX}:${startY}:${replay}`:'court-idle'} viewBox="0 0 94 50" data-basket-state={basketState} role="img" data-current-play={action?.id} aria-label={timeout?'Cancha durante el tiempo muerto':[outcome,coordinates].filter(Boolean).join(' · ')}>
-   <rect width="94" height="50" rx="1" fill="var(--bosque-live,#14253d)"/><rect x="3" y="17" width="18" height="16" fill="#8cab7055"/><rect x="73" y="17" width="18" height="16" fill="#527b5555"/>
+   <defs><linearGradient id={floorId} x1="0" y1="0" x2="1" y2="1"><stop stopColor="#c99a65"/><stop offset=".5" stopColor="#e4bf8a"/><stop offset="1" stopColor="#c8945d"/></linearGradient><pattern id={floorId+'-boards'} width="12" height="5" patternUnits="userSpaceOnUse"><path d="M0 0h12M0 5h12M6 0v5" stroke="#825d35" strokeWidth=".12" opacity=".3"/></pattern></defs>
+   <rect width="94" height="50" rx="1" fill={'url(#'+floorId+')'}/><rect width="94" height="50" rx="1" fill={'url(#'+floorId+'-boards)'}/><rect x="3" y="17" width="18" height="16" fill="#20345255"/><rect x="73" y="17" width="18" height="16" fill="#20345255"/>
    <g fill="none" stroke="white" strokeWidth=".45" opacity=".85">
     <rect x="3" y="2" width="88" height="46"/><path d="M47 2v46"/><circle cx="47" cy="25" r="6"/>
     <path d="M3 17h18v16H3M91 17H73v16h18"/><circle cx="21" cy="25" r="6"/><circle cx="73" cy="25" r="6"/>
