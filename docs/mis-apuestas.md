@@ -8,7 +8,7 @@ Admite tickets simples y combinados de hasta 12 selecciones, hasta 50 tickets po
 
 PNG, JPEG y WebP, hasta 8 MB y 24 megapíxeles. El navegador verifica tipo y firma, decodifica y redimensiona la captura antes de leerla con Tesseract.js. El worker, el motor WASM y el modelo inglés se sirven desde `/ocr`; `prebuild` y `predev` los copian de dependencias fijadas. No se envía la imagen ni el texto OCR al servidor; solo se guardan las selecciones confirmadas. Se puede pegar o corregir texto cuando la lectura no resulte suficiente. Las coincidencias ambiguas no se completan y los mercados parciales/especiales no se importan como apuestas de partido completo.
 
-El formulario exige revisar jugadores, encuentros, líneas y mercados antes de guardar una captura. El OCR propone un borrador y puede equivocarse; no garantiza reconocer todos los formatos de las casas. Se puede cancelar la lectura o cargar manualmente.
+La importación vincula jugadores, mercados, líneas, equipos y fechas con el calendario. Cuando todas las selecciones tienen un único encuentro coherente, se guarda automáticamente sin completar formularios ni marcar confirmaciones. Si falta un dato, aparecen solo sus opciones pendientes. Las fechas y los cruces explícitos se priorizan; sin fecha se exige un único encuentro cercano (desde 6 horas antes hasta 36 horas después). Las selecciones sin identificar, los mercados incompatibles y los recuentos inconsistentes bloquean la importación automática para evitar guardar tickets parciales. El OCR puede equivocarse y no reconoce todos los formatos; se puede corregir el texto o usar la carga manual.
 
 ## Seguimiento
 
