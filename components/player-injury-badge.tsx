@@ -45,5 +45,5 @@ export default function PlayerInjuryBadge({playerId,team}:{playerId:string;team?
    {injury.note&&<p className="injury-source-note">{injury.note}</p>}
    <dl><dt>Regreso estimado</dt><dd>{returnEstimate(injury.returnDate)}</dd><dt>Inicio de la lesión</dt><dd>No publicado; la fecha del reporte no indica el inicio.</dd><dt>Último reporte</dt><dd>{new Date(injury.reportedAt).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'})} ARG</dd></dl>
    {feed?.dataStale&&<small>Última información disponible; pendiente de actualización.</small>}<small>Fuente: ESPN · Estimación, sujeta a cambios.</small>
-  </div>,document.body)}</span>;
+  </div>,button.current?.closest('dialog')??document.body)}</span>;
 }

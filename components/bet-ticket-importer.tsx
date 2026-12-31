@@ -3,7 +3,8 @@ import {useEffect,useRef,useState} from 'react';
 import Image from 'next/image';
 import {Upload,X,Check,RefreshCw} from 'lucide-react';
 import {markets} from '../lib/analytics';
-import {betMarkets,type BetOptions,type BetMarket} from '../lib/bet-tickets';
+import {betMarkets,type BetFeed,type BetOptions,type BetMarket} from '../lib/bet-tickets';
+import {ticketFingerprint} from '../lib/ticket-experience';
 import {importBetTicket,importedInputs,type ImportedLeg} from '../lib/bet-ticket-import';
 import {researchRequest,fmt} from './editorial/data';
 import css from './bet-tickets.module.css';
@@ -13,7 +14,7 @@ export default function BetTicketImporter({onClose,onSaved,onManual}:{onClose:()
  useEffect(()=>{dialog.current?.showModal();return()=>controller.current?.abort();},[]);
  useEffect(()=>{if(!preview)return;return()=>URL.revokeObjectURL(preview);},[preview]);
  useEffect(()=>{const c=new AbortController();researchRequest<BetOptions>('/api/account/bets/options',undefined,c.signal).then(data=>{setOptions(data);setOptionError('');}).catch(e=>{if(!c.signal.aborted)setOptionError(e.message);});return()=>c.abort();},[retry]);
- async function persist(selected:ImportedLeg[]){const legs=importedInputs(selected);if(!legs||saving.current)return;saving.current=true;setBusy(true);setError('');try{await researchRequest('/api/account/bets',{action:'save',id:id.current,revision:0,title:'',legs});onSaved();onClose();}catch(e){setError(e instanceof Error?e.message:'No pudimos importar el ticket. Podés reintentar sin volver a subirlo.');}finally{saving.current=false;setBusy(false);}}
+ async function persist(selected:ImportedLeg[]){const legs=importedInputs(selected);if(!legs||saving.current)return;saving.current=true;setBusy(true);setError('');try{const existing=await researchRequest<BetFeed>('/api/account/bets');if(existing.tickets.some(t=>t.id!==id.current&&ticketFingerprint(t.legs)===ticketFingerprint(legs))){setError('Este ticket ya está cargado. Encontralo en Mis apuestas; no se creó un duplicado.');return;}await researchRequest('/api/account/bets',{action:'save',id:id.current,revision:0,title:'',legs});onSaved();onClose();}catch(e){setError(e instanceof Error?e.message:'No pudimos importar el ticket. Podés reintentar sin volver a subirlo.');}finally{saving.current=false;setBusy(false);}}
  async function resolve(value:string){if(!options)return;const result=importBetTicket(value,options);setRows(result.rows);setWarnings(result.warnings);if(result.automatic)await persist(result.rows);}
  async function read(file:File){if(saving.current)return;controller.current?.abort();const c=new AbortController();controller.current=c;setReading(true);setError('');setRows([]);setWarnings([]);setPercent(0);try{const {readTicketImage}=await import('../lib/ticket-ocr');const value=await readTicketImage(file,setPercent,c.signal);if(c.signal.aborted)return;setText(value);setPreview(URL.createObjectURL(file));await resolve(value);}catch(e){if(!c.signal.aborted)setError(e instanceof Error?e.message:'No pudimos leer la captura.');}finally{if(!c.signal.aborted)setReading(false);}}
  function patch(index:number,value:Partial<ImportedLeg>){setError('');setRows(old=>old.map((row,i)=>i===index?{...row,...value}:row));}

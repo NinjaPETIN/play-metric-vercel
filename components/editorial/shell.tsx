@@ -11,6 +11,7 @@ import {orderScoreboardGames} from '../../lib/scoreboard-order';
 import type {PlanTier} from '../../lib/plan-catalog';
 import {ResearchIdentity} from './data';
 import ProductHeader from '../product-header';
+import PlayerQuickViewProvider from '../player-quick-view';
 import WorkspaceReturn from '../workspace-return';
 import WorkspaceMobileNavigation from '../workspace-mobile-navigation';
 import styles from './editorial.module.css';
@@ -23,5 +24,5 @@ function ScoreTicker(){
 
 export default function EditorialShell({children,name,tier,accountScope='guest'}:{children:React.ReactNode;name:string|null;tier:PlanTier;accountScope?:string}){
  const path=usePathname();useLayoutEffect(()=>{document.body.dataset.design='editorial';return()=>{document.body.dataset.design='studio';};},[]);
- return <ResearchIdentity.Provider value={{name,tier,scope:accountScope}}><div className={styles.shell+' '+chrome.frame} data-product-workspace><a className={styles.skip} href="#research-content">Saltar al contenido</a><ProductHeader path={path} name={name} tier={tier} accountScope={accountScope} chat/>{!['/jornada','/inicio'].includes(path)&&<ScoreTicker/>}<main key={path} className={styles.main+' '+chrome.body} id="research-content">{children}</main><WorkspaceReturn scope={accountScope} path={path}/><footer className={styles.footer+' '+chrome.pageFooter}><span>STATLANE / NBA</span><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><Link href="/ayuda">Ayuda</Link><Link href="/partners">Afiliados</Link></div></footer><WorkspaceMobileNavigation path={path} chatAvailable/></div></ResearchIdentity.Provider>;
+ return <ResearchIdentity.Provider value={{name,tier,scope:accountScope}}><PlayerQuickViewProvider key={accountScope}><div className={styles.shell+' '+chrome.frame} data-product-workspace><a className={styles.skip} href="#research-content">Saltar al contenido</a><ProductHeader path={path} name={name} tier={tier} accountScope={accountScope} chat/>{!['/jornada','/inicio'].includes(path)&&<ScoreTicker/>}<main key={path} className={styles.main+' '+chrome.body} id="research-content">{children}</main><WorkspaceReturn scope={accountScope} path={path}/><footer className={styles.footer+' '+chrome.pageFooter}><span>STATLANE / NBA</span><div><Link href="/privacidad">Privacidad</Link><Link href="/terminos">Términos</Link><Link href="/ayuda">Ayuda</Link><Link href="/partners">Afiliados</Link></div></footer><WorkspaceMobileNavigation path={path} chatAvailable/></div></PlayerQuickViewProvider></ResearchIdentity.Provider>;
 }

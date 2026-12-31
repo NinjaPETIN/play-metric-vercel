@@ -10,3 +10,4 @@
 @media(max-width:360px){.top{padding-inline:12px}.brand{font-size:23px}.actions{gap:4px}.brand>svg{width:17px}}
 
 .chatMenu{display:none}@media(max-width:760px){.account>div>.chatMenu{display:flex;align-items:center;min-height:44px;padding:9px 11px;border:0;border-radius:5px;background:transparent;color:var(--ui-text);font:500 12px/1.5 var(--ui-font);width:100%;text-align:left}.account>div>.chatMenu:hover{background:var(--ui-soft)}}
+@media(max-width:760px){.top{flex-wrap:nowrap}.brand{flex-shrink:1;min-width:98px}.search{min-width:30px}.actions{flex-shrink:0}}

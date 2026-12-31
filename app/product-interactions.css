@@ -1,0 +1,14 @@
+/* Shared interaction language, inherited by existing sections without moving them. */
+body[data-generation=next] :where(button.button,button.primary,button.secondary,button.icon,[data-product-header] button,dialog button,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]),select,textarea){font-family:var(--ui-font);border-radius:7px}
+body[data-generation=next] :where(button.button,button.primary,button.secondary,button.icon,.sl-workspace-links button,[data-product-header] button,dialog button,select,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file])){min-height:44px}
+body[data-generation=next] :where(button,summary,a,input,select,textarea):focus-visible{outline:2px solid var(--ui-link);outline-offset:3px}
+body[data-generation=next] :where(button:disabled,select:disabled,input:disabled){cursor:not-allowed;opacity:.55}
+body[data-generation=next] :where(button,a,summary){touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body[data-generation=next] :where(dialog){color:var(--ui-text);scrollbar-gutter:stable;overscroll-behavior:contain}
+body[data-generation=next] :where(dialog)::backdrop{background:#0009;backdrop-filter:blur(4px)}
+body[data-generation=next] :where(button,summary)>svg{flex-shrink:0;vertical-align:middle}
+body[data-generation=next] :where([role=alert]){overflow-wrap:anywhere}
+@media(hover:hover){body[data-generation=next] :where(button:not(:disabled),summary):hover{filter:brightness(1.06)}}
+@media(prefers-reduced-motion:no-preference){body[data-generation=next] :where(button,select,input){transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}body[data-generation=next] [data-product-workspace]>main{animation:workspaceArrival 160ms ease-out}@keyframes workspaceArrival{from{opacity:.85;transform:translateY(3px)}to{opacity:1;transform:none}}}
+@media(max-width:760px){body[data-generation=next] :where(dialog input,dialog select,dialog textarea){font-size:16px}body[data-generation=next] [data-product-workspace] main{scroll-padding-bottom:90px}body[data-generation=next] :where(dialog){scroll-padding-block:18px}}
+@media(max-width:760px){html[data-theme] body[data-generation=next] dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=file]),select,textarea){font-size:16px}}

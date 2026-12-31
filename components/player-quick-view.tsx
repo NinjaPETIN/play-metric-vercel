@@ -1,0 +1,28 @@
+'use client';
+import {createContext,useContext,useEffect,useRef,useState,type ReactNode} from 'react';
+import Link from 'next/link';
+import {Eye,X,ArrowUpRight,RefreshCw} from 'lucide-react';
+import {markets,value} from '../lib/analytics';
+import {parseResearchSelection,researchPath,researchSummary,type ResearchSelection} from '../lib/editorial-research';
+import {useResearchPlayers,fmt,gameDate} from './editorial/data';
+import useWorkspaceCalendar from './editorial/use-workspace-calendar';
+import Portrait from './catalog-table-portrait';
+import PlayerInjuryBadge from './player-injury-badge';
+import {FollowButton} from './watchlist-provider';
+import ui from './workspace-tools.module.css';
+const Preview=createContext<((path:string)=>void)|null>(null);
+export function QuickPlayerButton({path,name,onOpen}:{path:string;name:string;onOpen?:()=>void}){
+ const open=useContext(Preview);if(!open)return null;
+ return <button type="button" className={ui.quickButton} aria-label={'Vista rápida de '+name} title="Vista rápida" onClick={()=>{onOpen?.();open(path);}}><Eye size={17}/><span>Vista rápida</span></button>;
+}
+function QuickDialog({initial,onClose}:{initial:ResearchSelection;onClose:()=>void}){
+ const dialog=useRef<HTMLDialogElement>(null),[selection,setSelection]=useState(initial),[now]=useState(()=>Date.now()),id=selection.players[0],data=useResearchPlayers([id],selection.season,selection.competition),calendar=useWorkspaceCalendar(),player=data.players[0],summary=player?researchSummary(player,selection):null,team=player?.currentTeam??player?.team;
+ const upcoming=calendar.data?.games.filter(g=>g.status===1&&g.startsAt&&Date.parse(g.startsAt)>now&&[g.home,g.away].includes(team??'')).sort((a,b)=>(a.startsAt??'').localeCompare(b.startsAt??''))[0];
+ useEffect(()=>{dialog.current?.showModal();},[]);
+ const games=[...(summary?.games??[])].reverse(),max=Math.max(1,summary?.line??0,...games.map(g=>value(g,selection.market)??0));
+ return <dialog ref={dialog} className={ui.quickDialog} aria-label="Vista rápida del jugador" onClose={onClose}><header><span>VISTA RÁPIDA</span><button type="button" aria-label="Cerrar vista rápida" onClick={()=>dialog.current?.close()}><X size={20}/></button></header>{data.busy?<p role="status">Cargando jugador…</p>:!player?<div role="alert"><p>{data.errors[0]?.message??'No pudimos cargar el jugador.'}</p><button type="button" onClick={data.reload}><RefreshCw size={16}/>Reintentar</button><Link href={researchPath(selection)}>Abrir análisis</Link></div>:<><div className={ui.quickPerson}><Portrait card id={id} name={player.name}/><div><h2 aria-label={player.name}><span>{player.name}</span><PlayerInjuryBadge playerId={id} team={team}/></h2><p>{team} · {player.position}</p></div><FollowButton item={'nba:'+id} name={player.name}/></div>{data.errors.length>0&&<p role="status">Se conserva la última lectura. <button onClick={data.reload}>Reintentar</button></p>}<div className={ui.quickControls}><label>Estadística<select aria-label="Estadística de vista rápida" value={selection.market} onChange={e=>setSelection(s=>({...s,market:e.target.value as ResearchSelection['market'],line:null}))}>{Object.entries(markets).map(([m,label])=><option key={m} value={m}>{label}</option>)}</select></label><label>Muestra<select aria-label="Muestra de vista rápida" value={selection.last} onChange={e=>setSelection(s=>({...s,last:Number(e.target.value)}))}>{[5,10,20,30,0].map(n=><option key={n} value={n}>{n?'Últimos '+n:'Temporada'}</option>)}</select></label></div><dl className={ui.quickMetrics}><div><dt>Promedio</dt><dd>{fmt(summary?.average)}</dd></div><div><dt>{selection.side==='under'?'Bajo':'Sobre'} {fmt(summary?.line)}</dt><dd>{summary?.rate==null?'—':Math.round(summary.rate*100)+'%'}</dd></div><div><dt>Partidos</dt><dd>{summary?.games.length??0}</dd></div></dl>{games.length?<div className={ui.quickChart} tabIndex={0} role="img" aria-label={'Resultados de '+player.name+': '+games.map(g=>gameDate(g.date)+' '+fmt(value(g,selection.market))).join('; ')}>{games.map((g,i)=>{const n=value(g,selection.market);return <div key={(g.gameId??g.date)+i}><b>{fmt(n)}</b><i style={{height:(n===null?0:Math.max(2,n/max*100))+'%'}} data-hit={n===null?undefined:selection.side==='under'?n<(summary?.line??0):n>(summary?.line??0)}/><small>{g.opponent}</small></div>;})}</div>:<p role="status">No hay partidos con estos filtros.</p>}<div className={ui.nextGame}><strong>Próximo partido</strong>{upcoming?<Link href={'/partidos/'+upcoming.id}>{upcoming.away} vs. {upcoming.home}<small>{new Date(upcoming.startsAt!).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} ARG</small><ArrowUpRight size={16}/></Link>:<p>{calendar.busy?'Consultando calendario…':calendar.error?'Calendario no disponible':'Sin encuentro confirmado'}</p>}</div><footer><button type="button" onClick={()=>dialog.current?.close()}>Volver al listado</button><Link className={ui.action} href={researchPath(selection)} onClick={onClose}>Análisis completo<ArrowUpRight size={16}/></Link></footer></>}</dialog>;
+}
+export default function PlayerQuickViewProvider({children}:{children:ReactNode}){
+ const [selection,setSelection]=useState<ResearchSelection|null>(null);
+ return <Preview value={path=>{const url=new URL(path,location.origin);if(url.origin!==location.origin)return;const next=parseResearchSelection(url.searchParams);if(next.players.length)setSelection({...next,players:next.players.slice(0,1)});}}>{children}{selection&&<QuickDialog key={researchPath(selection)} initial={selection} onClose={()=>setSelection(null)}/>}</Preview>;
+}
