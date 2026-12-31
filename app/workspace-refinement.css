@@ -17,3 +17,5 @@
 .shared-chart-clear{cursor:pointer}.shared-chart-clear:disabled{opacity:.45;cursor:not-allowed}
 .shared-chart-clear{min-height:44px;padding:7px 10px;border:0;background:none;color:var(--ui-link);font:600 11px var(--ui-font)}
 html[data-theme] body[data-generation=next] .recoverable-section{min-width:0}
+
+@media(max-width:760px){html[data-theme] body[data-generation=next] .live-score-dock .dock-toggle{position:absolute!important;grid-column:1/-1!important}html[data-theme] body[data-generation=next] .live-score-dock.is-collapsed:after{display:none!important}}
