@@ -12,19 +12,17 @@ export async function verifyVisualRepairs({page,width,origin,output}){
  const logos=page.locator('.bosque-workbench .team-logo img');await logos.first().waitFor();
  assert.ok(await logos.evaluateAll(es=>es.every(e=>new URL(e.src).origin===location.origin)),'Team marks stay on the allowed origin');
  await page.waitForFunction(()=>[...document.querySelectorAll('.bosque-workbench .team-logo img')].every(e=>e.complete&&e.naturalWidth>0));
- const notice=page.locator('.live-notice-wrap');await notice.waitFor();
+ const notice=page.locator('.live-notice-wrap');if(width>=761)await notice.waitFor();else{assert.equal(await notice.count(),0,'Mobile uses the compact scoreboard instead of a duplicate live notice');const toggle=page.locator('.dock-toggle');await toggle.waitFor();if(await toggle.getAttribute('aria-expanded')==='false')await toggle.click();}
  if(width<761){
   assert.ok((await page.locator('.catalog-command-bar').boundingBox()).height<=140,'Mobile filters use two compact rows');
   assert.ok((await page.locator('.catalog-command-actions').boundingBox()).height<=56);assert.ok(await page.locator('.catalog-command-actions .segmented button').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height<52&&getComputedStyle(e).whiteSpace==='nowrap')),'Sample labels stay on one line');
   const controls=await page.locator('.catalog-command-actions').evaluate(e=>[...e.children].map(c=>{const r=c.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom};}));
   for(let i=1;i<controls.length;i++)assert.ok(controls[i-1].right<=controls[i].left+1,'Filter controls never overlap');
-  assert.equal(await notice.evaluate(e=>e.parentElement.classList.contains('live-score-dock')),true);
-  assert.equal(await notice.evaluate(e=>getComputedStyle(e).position),'relative');
-  assert.ok((await notice.boundingBox()).y+(await notice.boundingBox()).height<=(await page.locator('.dock-games').boundingBox()).y+1,'Notice occupies its own row');
+  assert.equal(await page.locator('.dock-toggle').getAttribute('aria-expanded'),'true','Mobile games open through the compact scoreboard');
   const kpi=await page.locator('.bosque-primary-numbers').boundingBox(),name=await page.locator('.bosque-name').boundingBox();assert.ok(kpi.y>=name.y+name.height,'Statistics stay below identity on mobile');
  }
  await page.waitForFunction(()=>{const app=document.querySelector('.app'),dock=document.querySelector('.live-score-dock');return parseFloat(app.style.getPropertyValue('--dock-space'))>=innerHeight-dock.getBoundingClientRect().top-1;});
- await notice.getByRole('button',{name:'Cerrar aviso de partidos en vivo'}).click();await notice.waitFor({state:'hidden'});
+ if(width>=761){await notice.getByRole('button',{name:'Cerrar aviso de partidos en vivo'}).click();await notice.waitFor({state:'hidden'});}
  await page.getByLabel('Partido para seguir',{exact:true}).selectOption(game.id);await page.locator('.dock-followed-game').waitFor();
  await page.waitForFunction(()=>{const app=document.querySelector('.app'),dock=document.querySelector('.live-score-dock'),followed=document.querySelector('.dock-followed-game');return parseFloat(app.style.getPropertyValue('--dock-space'))>=innerHeight-Math.min(dock.getBoundingClientRect().top,followed.getBoundingClientRect().top)-1;});
  await page.locator('.dock-toggle').click();await page.locator('.live-score-dock.is-collapsed').waitFor();await page.locator('.dock-toggle').click();
