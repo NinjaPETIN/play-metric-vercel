@@ -50,7 +50,7 @@ html[data-theme] body[data-generation=next] .button.subtle{background:var(--ui-p
 html[data-theme] body[data-generation=next] :is(input,select,textarea){accent-color:var(--ui-action)}
 html[data-theme] body[data-generation=next] :is(input,textarea):focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--ui-action) 10%,transparent)}
 html[data-theme] body[data-generation=next] .holiday-ribbon{background:var(--ui-rail);border-bottom:1px solid var(--ui-border);min-height:28px;box-shadow:none;color:var(--ui-text)}
-html[data-theme] body[data-generation=next] .holiday-greeting{font:650 8px/1.5 var(--ui-font);letter-spacing:.16em}
+html[data-theme] body[data-generation=next] .holiday-greeting{font:650 10px/1.5 var(--ui-font);letter-spacing:.16em}
 /* Legacy deep links keep their full functionality within the same horizontal frame. */
 html[data-theme] body[data-generation=next] .app.editorial.statlane-next{display:block;width:100%;max-width:none;margin:0;padding:0 0 var(--dock-space,0px);font-family:var(--ui-font);background:var(--ui-bg);color:var(--ui-text);--bosque-rail:var(--ui-rail);--bosque-live:var(--ui-panel);--bosque-live-text:var(--ui-text)}
 html[data-theme] body[data-generation=next] .app.editorial.statlane-next>.topbar{position:relative;inset:auto;display:flex;align-items:center;gap:20px;min-height:77px;margin:0;padding:13px clamp(20px,3vw,48px);background:var(--ui-rail);border:0;box-shadow:none;color:var(--ui-text)}
