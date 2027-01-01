@@ -22,3 +22,20 @@ test('shot positions reject sentinel coordinates and require consistency with th
  const c=normalizeLiveContext({plays:[{...base,coordinate:{x:7,y:19}},{...base,id:'s2',coordinate:{x:-214748340,y:-214748365}},{...base,id:'s3',coordinate:{x:25,y:0}},{...base,id:'s4',text:'Player defensive rebound',coordinate:{x:7,y:19}}]},'PHI','CHA');
  assert.deepEqual(c.plays[0].shotLocation,{x:7,y:19});assert.ok(c.plays.slice(1).every(p=>p.shotLocation===null));
 });
+
+test('reported rebound coordinates stay separate from shot origins and reject missing/sentinel positions',()=>{
+ const base={id:'rebound',text:'Player defensive rebound',period:{number:2},clock:{displayValue:'3:21'},awayScore:32,homeScore:30,shootingPlay:false};
+ const coordinates=[{x:36,y:6},{x:0,y:-1},{x:0,y:0},{x:-214748340,y:-214748365},{x:51,y:4},{x:25,y:41},null];
+ const context=normalizeLiveContext({plays:coordinates.map((coordinate,i)=>({...base,id:String(i),coordinate}))},'PHI','CHA');
+ assert.deepEqual(context.plays[0].playLocation,{x:36,y:6});
+ assert.ok(context.plays.every(play=>play.shotLocation===null&&play.shot===null));
+ assert.ok(context.plays.slice(1).every(play=>play.playLocation===null));
+});
+
+test('layups without a written distance use only valid near-basket source locations',()=>{
+ const base={id:'layup',text:'Player makes layup',period:{number:2},clock:{displayValue:'3:21'},awayScore:32,homeScore:30,shootingPlay:true,scoringPlay:true,scoreValue:2};
+ const context=normalizeLiveContext({plays:[{...base,coordinate:{x:27,y:3}},{...base,id:'far',coordinate:{x:7,y:19}},{...base,id:'unknown',coordinate:{x:-214748340,y:-214748365}}]},'PHI','CHA');
+ assert.deepEqual(context.plays[0].shotLocation,{x:27,y:3});assert.deepEqual(context.plays[0].shot,{made:true,value:2});
+ assert.ok(context.plays.slice(1).every(play=>play.shotLocation===null));
+ assert.ok(context.plays.every(play=>play.playLocation===null));
+});

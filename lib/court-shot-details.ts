@@ -1,11 +1,15 @@
 import type {BoxData} from './live-boxscore';
 import type {recentCourt} from './recent-court';
 import {shootingAt,type CourtPlay} from './court-playback';
+export function courtParticipant(play:CourtPlay,teams:BoxData['teams']){
+ const team=teams.find(t=>t.code===play.team);
+ const matches=(team?[team]:teams).flatMap(t=>t.players.filter(p=>p.id===play.athleteId).map(player=>({player,team:t})));
+ const person=matches.length===1?matches[0]:null;
+ return {person,team:team??person?.team??null};
+}
 export function courtShotDetails(shot:ReturnType<typeof recentCourt>['shot'],teams:BoxData['teams'],frame?:{plays:CourtPlay[];throughId:string}){
  if(!shot)return null;
- const team=teams.find(t=>t.code===shot.play.team);
- const matches=(team?[team]:teams).flatMap(t=>t.players.filter(p=>p.id===shot.play.athleteId).map(player=>({player,team:t})));
- const person=matches.length===1?matches[0]:null;
+ const {person,team}=courtParticipant(shot.play,teams);
  const pair=(s:string|null|undefined)=>{const m=/^(\d+)-(\d+)$/.exec(s??'');return m&&+m[1]<=+m[2]?[+m[1],+m[2]]:null;};
  const p=person?.player;
  let attempts=shot.value===1?pair(p?.freeThrows):shot.value===3?pair(p?.threes):null;

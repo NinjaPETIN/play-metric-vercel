@@ -13,7 +13,7 @@ export default function CourtPlayback({data,selection,onSelect,onPlayer}:{data:B
  const dialog=useRef<HTMLDialogElement>(null),expandButton=useRef<HTMLButtonElement>(null);
  const all=data.context?.plays??[],frame=playbackFrame(all,selection),active=frame.action,index=active?all.findIndex(p=>p.id===active.id):-1;
  const current=recentCourt(frame.plays,data.teams.map(t=>t.code));
- const event=!selection&&data.game.state==='final'?{...current,shot:null,timeout:false}:current;
+ const event=!selection&&data.game.state==='final'?{...current,shot:null,activity:null,timeout:false}:current;
  const game=selection&&active?{...data.game,awayScore:active.awayScore,homeScore:active.homeScore,clock:active.clock,period:active.period,state:active.id===all.at(-1)?.id&&data.game.state==='final'?'final' as const:'live' as const}:data.game;
  useEffect(()=>{if(!expanded)return;const el=dialog.current;el?.showModal();const previous=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{el?.close();document.body.style.overflow=previous;};},[expanded]);
  const closeExpanded=()=>{setExpanded(false);requestAnimationFrame(()=>expandButton.current?.focus());};
