@@ -22,7 +22,7 @@ export async function verifyWorkspaceArchitecture({page,width,origin,output}){
  const tray=page.getByRole('complementary',{name:'Selección para comparar',exact:true});assert.ok(await tray.evaluate(e=>{const r=e.getBoundingClientRect();return r.x>=0&&r.right<=innerWidth&&r.bottom<=innerHeight-(innerWidth<=760?65:0);}));assert.equal(await tray.getByRole('link',{name:'Comparar con Pro',exact:true}).getAttribute('href'),'/planes');
  await page.screenshot({path:join(output,'architecture-selection-'+width+'.png')});await page.getByRole('button',{name:'Limpiar selección del comparador',exact:true}).click();
  await rows.getByRole('link',{name:/^LeBron James/}).click();await page.waitForURL(/\/mesa\?players=2544/);await page.getByRole('heading',{name:'LeBron James',exact:true}).waitFor();
- const sections=page.getByRole('tablist',{name:'Secciones de la ficha',exact:true});assert.equal(await sections.getByRole('tab').count(),5);await sections.getByRole('tab',{name:'Comparables',exact:true}).waitFor();
+ const sections=page.getByRole('tablist',{name:'Secciones de la ficha',exact:true});await sections.getByRole('tab',{name:'Comparables',exact:true}).waitFor();assert.equal(await sections.getByRole('tab').count(),5);
  await sections.getByRole('tab',{name:'Tiros',exact:true}).click();await page.locator('.profile-shot-map').waitFor();assert.equal(await page.locator('.profile-shot-map').count(),1);
  await page.getByRole('button',{name:'L5',exact:true}).click();await page.locator('.profile-shot-map').getByText(/5 partidos/).first().waitFor();
  await sections.getByRole('tab',{name:'Contexto',exact:true}).click();await page.getByRole('tabpanel',{name:'Contexto del jugador',exact:true}).waitFor();
